@@ -26,8 +26,22 @@ def rounding_demo() -> None:
     print(f"math.isclose(0.1 + 0.2, 0.3)? {math.isclose(total, 0.3)}")
 
 
+def math_tools_demo() -> None:
+    print(f"sqrt(2) = {math.sqrt(2):.6f}, isqrt(17) = {math.isqrt(17)}")
+    print(f"gcd(48, 36) = {math.gcd(48, 36)}, lcm(4, 6) = {math.lcm(4, 6)}")
+    # comb = ways to choose k items when order does not matter.
+    print(f"ways to pick 2 toppings from 5: {math.comb(5, 2)}")
+    print(f"ways to line up 3 runners: {math.perm(3)}")
+    print(f"product of [2, 3, 4]: {math.prod([2, 3, 4])}")
+    # fsum adds floats more carefully than sum().
+    tenths = [0.1] * 10
+    print(f"sum(tenths)={sum(tenths)!r}, fsum(tenths)={math.fsum(tenths)!r}")
+
+
 def main() -> None:
     rounding_demo()
+    print()
+    math_tools_demo()
 
 
 if __name__ == "__main__":
