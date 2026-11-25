@@ -142,7 +142,7 @@ Every exercise file has a matching file in [`exercises/solutions/`](exercises/so
 - **[`advanced/`](advanced/)**: 38 dense single-file deep dives for readers who know the basics, such as descriptors, metaclasses, the GIL, weakrefs, bytecode, and a mini event loop.
 - **Algorithms**: 29 categories, each with one algorithm per file and a `main()` that checks it. Each category also has a `*_kit` package that puts its samples together behind a clean API.
 
-`arrays/` · `sorts/` · `searches/` · `strings/` · `maths/` · `recursion/` · `data_structures/` · `linked_lists/` · `trees/` · `matrix/` · `dynamic_programming/` · `graphs/` · `greedy/` · `backtracking/` · `bit_manipulation/` · `number_theory/` · `numeric/` · `geometry/` · `conversions/` · `ciphers/` · `crypto/` · `compression/` · `concurrency/` · `distributed/` · `machine_learning/` · `probabilistic/` · `parsers/` · `project_euler/` · `puzzles/`
+`arrays/` · `sorts/` · `searches/` · `strings/` · `maths/` · `recursion/` · `data_structures/` · `linked_lists/` · `trees/` · `matrix/` · `dynamic_programming/` · `graphs/` · `greedy/` · `backtracking/` · `bit_manipulation/` · `number_theory/` · `numeric/` · `geometry/` · `conversions/` · `ciphers/` · `crypto/` · `data_compression/` · `concurrency/` · `distributed/` · `machine_learning/` · `probabilistic/` · `parsers/` · `project_euler/` · `puzzles/`
 
 ## A taste of the code
 
