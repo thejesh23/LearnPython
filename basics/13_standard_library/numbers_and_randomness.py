@@ -10,6 +10,7 @@ For passwords and tokens use `secrets`, not `random`.
 
 
 import math
+import random
 import statistics
 
 
@@ -54,12 +55,32 @@ def statistics_demo() -> None:
           f"median {statistics.median(skewed)}")
 
 
+def random_demo() -> None:
+    # A Random instance with a seed gives the same "random" results every run.
+    rng = random.Random(42)
+    colours = ["red", "green", "blue", "yellow"]
+    print(f"randint(1, 6): {rng.randint(1, 6)}")
+    print(f"choice: {rng.choice(colours)}")
+    print(f"sample of 2 (no repeats): {rng.sample(colours, 2)}")
+    deck = list(range(1, 9))
+    rng.shuffle(deck)  # shuffles in place and returns None
+    print(f"shuffled: {deck}")
+    # choices picks WITH repeats, and weights make some picks likelier.
+    picks = rng.choices(["common", "rare"], weights=[9, 1], k=10)
+    print(f"weighted picks: {picks}")
+
+    same = random.Random(42).randint(1, 6)
+    print(f"re-seeding with 42 gives the same first roll: {same}")
+
+
 def main() -> None:
     rounding_demo()
     print()
     math_tools_demo()
     print()
     statistics_demo()
+    print()
+    random_demo()
 
 
 if __name__ == "__main__":
