@@ -39,7 +39,7 @@ Most tutorials either bury you in features before you can write a program, or ha
 - **Build**: complete programs in [`projects/`](projects/) that combine many chapters.
 - **Go deeper**: dense deep dives in [`advanced/`](advanced/) and 29 categories of classic algorithms.
 
-Every file runs, and CI runs every one of them on Python 3.12 and 3.13 on each push.
+Every file runs, and CI runs every one of them on Python 3.12, 3.13 and 3.14 on each push.
 
 ## Quick start
 
