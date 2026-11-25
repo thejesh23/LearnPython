@@ -10,6 +10,7 @@ For passwords and tokens use `secrets`, not `random`.
 
 
 import math
+import statistics
 
 
 def rounding_demo() -> None:
@@ -38,10 +39,27 @@ def math_tools_demo() -> None:
     print(f"sum(tenths)={sum(tenths)!r}, fsum(tenths)={math.fsum(tenths)!r}")
 
 
+def statistics_demo() -> None:
+    scores = [72, 85, 85, 90, 64, 78, 99, 85, 70]
+    print(f"scores: {scores}")
+    print(f"mean   {statistics.mean(scores):.2f}  (the average)")
+    print(f"median {statistics.median(scores)}  (the middle value)")
+    print(f"mode   {statistics.mode(scores)}  (the most common value)")
+    print(f"stdev  {statistics.stdev(scores):.2f}  (how spread out)")
+    # quantiles(n=4) gives the three cut points between quarters.
+    print(f"quartiles: {statistics.quantiles(scores, n=4)}")
+    # One outlier moves the mean a lot but the median barely.
+    skewed = scores + [1000]
+    print(f"with an outlier: mean {statistics.mean(skewed):.1f}, "
+          f"median {statistics.median(skewed)}")
+
+
 def main() -> None:
     rounding_demo()
     print()
     math_tools_demo()
+    print()
+    statistics_demo()
 
 
 if __name__ == "__main__":
