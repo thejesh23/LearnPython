@@ -11,6 +11,7 @@ For passwords and tokens use `secrets`, not `random`.
 
 import math
 import random
+import secrets
 import statistics
 
 
@@ -73,6 +74,16 @@ def random_demo() -> None:
     print(f"re-seeding with 42 gives the same first roll: {same}")
 
 
+def secrets_demo() -> None:
+    # random is predictable by design: anyone who learns the seed can
+    # replay it. secrets uses the operating system's secure source.
+    token = secrets.token_hex(16)
+    print(f"a secure token has {len(token)} hex characters (value not shown)")
+    print(f"secrets.choice works like random.choice: "
+          f"{secrets.choice(['a', 'b']) in ('a', 'b')}")
+    print("rule: random for games and simulations, secrets for passwords")
+
+
 def main() -> None:
     rounding_demo()
     print()
@@ -81,6 +92,8 @@ def main() -> None:
     statistics_demo()
     print()
     random_demo()
+    print()
+    secrets_demo()
 
 
 if __name__ == "__main__":
