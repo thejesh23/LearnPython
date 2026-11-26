@@ -38,10 +38,22 @@ def priority_queue_demo() -> None:
         print(f"priority {priority}: {name}")
 
 
+def top_n_demo() -> None:
+    scores = {"ana": 91, "ben": 78, "cy": 85, "di": 97, "ed": 66}
+    print(f"top 3 scores: {heapq.nlargest(3, scores.values())}")
+    print(f"bottom 2 names: {heapq.nsmallest(2, scores, key=scores.get)}")
+    # merge lazily combines lists that are already sorted.
+    morning = [1, 4, 9]
+    evening = [2, 3, 10]
+    print(f"merged: {list(heapq.merge(morning, evening))}")
+
+
 def main() -> None:
     heap_basics_demo()
     print()
     priority_queue_demo()
+    print()
+    top_n_demo()
 
 
 if __name__ == "__main__":
