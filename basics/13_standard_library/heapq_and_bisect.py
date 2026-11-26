@@ -7,6 +7,7 @@ Both work on ordinary lists, so there is no special class to learn.
 """
 
 
+import bisect
 import heapq
 
 
@@ -48,12 +49,28 @@ def top_n_demo() -> None:
     print(f"merged: {list(heapq.merge(morning, evening))}")
 
 
+def bisect_demo() -> None:
+    ages = [18, 21, 30, 45, 60]
+    # bisect_left finds where a value would go to keep the list sorted.
+    print(f"33 would go at index {bisect.bisect_left(ages, 33)}")
+    bisect.insort(ages, 33)  # insert and stay sorted
+    print(f"after insort(33): {ages}")
+
+    # A lookup table: cut points and the label for each band.
+    cutoffs = [60, 70, 80, 90]
+    grades = "FDCBA"
+    for score in [55, 70, 89, 90, 100]:
+        print(f"score {score} -> {grades[bisect.bisect_right(cutoffs, score)]}")
+
+
 def main() -> None:
     heap_basics_demo()
     print()
     priority_queue_demo()
     print()
     top_n_demo()
+    print()
+    bisect_demo()
 
 
 if __name__ == "__main__":
