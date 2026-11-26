@@ -23,8 +23,18 @@ async def basic_group() -> None:
     print(f"results: {a.result()}, {b.result()}")
 
 
+async def many_tasks() -> None:
+    names = ["red", "green", "blue"]
+    async with asyncio.TaskGroup() as tg:
+        tasks = [tg.create_task(fetch(n, 0.01 * i)) for i, n in enumerate(names)]
+    # Results stay in the order the tasks were created.
+    print([t.result() for t in tasks])
+
+
 def main() -> None:
     asyncio.run(basic_group())
+    print()
+    asyncio.run(many_tasks())
 
 
 if __name__ == "__main__":
