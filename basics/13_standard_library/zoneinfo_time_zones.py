@@ -32,8 +32,20 @@ def zone_basics_demo() -> None:
     print(f"utcoffset: {meeting.utcoffset()}, tzname: {meeting.tzname()}")
 
 
+def converting_demo() -> None:
+    # One moment, three wall clocks.
+    moment = datetime(2024, 6, 1, 12, 0, tzinfo=timezone.utc)
+    for name in ["Europe/London", "America/New_York", "Asia/Tokyo"]:
+        local = moment.astimezone(get_zone(name))
+        print(f"{name:17} {local:%Y-%m-%d %H:%M} ({local.utcoffset()})")
+    back = moment.astimezone(get_zone("Asia/Tokyo")).astimezone(timezone.utc)
+    print(f"converted back to UTC, still equal? {back == moment}")
+
+
 def main() -> None:
     zone_basics_demo()
+    print()
+    converting_demo()
 
 
 if __name__ == "__main__":
