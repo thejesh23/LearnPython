@@ -42,10 +42,30 @@ def converting_demo() -> None:
     print(f"converted back to UTC, still equal? {back == moment}")
 
 
+def dst_demo() -> None:
+    london = get_zone("Europe/London")
+    if not isinstance(london, ZoneInfo):
+        print("fixed offsets have no daylight saving; skipping this part")
+        return
+    # Clocks went forward at 01:00 on 31 March 2024: 01:30 never happened.
+    # Adding wall-clock time across the gap is safest done in UTC.
+    before = datetime(2024, 3, 31, 0, 30, tzinfo=london)
+    later = (before.astimezone(timezone.utc) + timedelta(hours=1)).astimezone(london)
+    print(f"{before:%H:%M %Z} + 1 real hour = {later:%H:%M %Z}")
+
+    # Clocks went back at 02:00 on 27 October 2024: 01:30 happened twice.
+    # fold=0 means the first time, fold=1 the second.
+    first = datetime(2024, 10, 27, 1, 30, tzinfo=london)
+    second = first.replace(fold=1)
+    print(f"01:30 fold=0 is {first.tzname()}, fold=1 is {second.tzname()}")
+
+
 def main() -> None:
     zone_basics_demo()
     print()
     converting_demo()
+    print()
+    dst_demo()
 
 
 if __name__ == "__main__":
