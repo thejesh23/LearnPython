@@ -25,8 +25,23 @@ def heap_basics_demo() -> None:
     print(f"heapified: {data}")
 
 
+def priority_queue_demo() -> None:
+    # Tuples compare item by item, so (priority, order, task) sorts by
+    # priority first. The counter breaks ties in arrival order.
+    tasks: list[tuple[int, int, str]] = []
+    for order, (priority, name) in enumerate(
+        [(2, "write report"), (1, "fix outage"), (3, "tidy desk"), (1, "call boss")]
+    ):
+        heapq.heappush(tasks, (priority, order, name))
+    while tasks:
+        priority, _, name = heapq.heappop(tasks)
+        print(f"priority {priority}: {name}")
+
+
 def main() -> None:
     heap_basics_demo()
+    print()
+    priority_queue_demo()
 
 
 if __name__ == "__main__":
