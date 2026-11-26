@@ -60,12 +60,24 @@ def dst_demo() -> None:
     print(f"01:30 fold=0 is {first.tzname()}, fold=1 is {second.tzname()}")
 
 
+def store_utc_demo() -> None:
+    # Store UTC; it never jumps for daylight saving, so sorting and
+    # subtracting just work. Convert to a viewer's zone only at the end.
+    saved = datetime(2024, 10, 27, 0, 15, tzinfo=timezone.utc).isoformat()
+    print(f"stored: {saved}")
+    loaded = datetime.fromisoformat(saved)
+    shown = loaded.astimezone(get_zone("America/New_York"))
+    print(f"shown to a New York user: {shown:%d %b %H:%M}")
+
+
 def main() -> None:
     zone_basics_demo()
     print()
     converting_demo()
     print()
     dst_demo()
+    print()
+    store_utc_demo()
 
 
 if __name__ == "__main__":
