@@ -42,8 +42,25 @@ def name_suggestions_demo() -> None:
     run_and_show("misspelled attribute:", "'abc'.uper()")
 
 
+def import_and_self_demo() -> None:
+    # 3.12 added suggestions for names imported from a module...
+    run_and_show("import typo:", "from math import sqr")
+    # ...and a nudge when a method forgets `self.` in front of an attribute.
+    source = (
+        "class Counter:\n"
+        "    def __init__(self):\n"
+        "        self.count = 0\n"
+        "    def bump(self):\n"
+        "        count += 1\n"
+        "Counter().bump()\n"
+    )
+    run_and_show("forgot self.:", source)
+
+
 def main() -> None:
     name_suggestions_demo()
+    print()
+    import_and_self_demo()
 
 
 if __name__ == "__main__":
