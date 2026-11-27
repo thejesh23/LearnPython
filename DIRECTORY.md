@@ -3,7 +3,7 @@
 Every `.py` file in this repo, grouped by category. Any file can be run with `python3 <path>`.
 Packages (folders with a `__main__.py`) are run with `python3 -m <dotted.path>`.
 
-_507 runnable samples across 57 directories._
+_506 runnable samples across 56 directories._
 
 ## advanced
 - [argparse_cli](advanced/argparse_cli.py)
@@ -245,9 +245,6 @@ _507 runnable samples across 57 directories._
 - [project_layout_and_tests](basics/22_packaging_and_projects/project_layout_and_tests.py)
 - [pyproject_and_packages](basics/22_packaging_and_projects/pyproject_and_packages.py)
 - [virtual_environments](basics/22_packaging_and_projects/virtual_environments.py)
-
-## basics/25_text_formats_and_the_web
-- [scraping_a_page](basics/25_text_formats_and_the_web/scraping_a_page.py)
 
 ## bit_manipulation
 - [bit_basics](bit_manipulation/bit_basics.py)
