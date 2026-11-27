@@ -1,0 +1,50 @@
+"""Better error messages: how recent Pythons help you fix mistakes faster.
+
+Every release since 3.10 has made error messages friendlier:
+
+    3.10+   "Did you mean: 'print'?" for misspelled names and attributes
+    3.12+   suggestions for `from module import nmae` and missing `self.`
+    3.13    coloured tracebacks in the terminal, and a hint when your own
+            file shadows a standard library module (see naming_clashes.py)
+    3.14    "Did you mean 'while'?" for misspelled keywords, and a clear
+            message when `elif` comes after `else`
+
+Each demo catches an error and prints only its message line with
+traceback.format_exception_only(), so you can compare versions side by side.
+The exact wording depends on which Python runs this file.
+"""
+
+
+import sys
+import traceback
+
+
+def last_line(error: BaseException) -> str:
+    """The final line of the message Python would print for this error."""
+    return traceback.format_exception_only(error)[-1].rstrip()
+
+
+def run_and_show(label: str, source: str) -> None:
+    """Run a snippet, catch whatever it raises, and print the message."""
+    try:
+        exec(source, {})
+    except Exception as error:
+        print(f"{label:<22} {last_line(error)}")
+    else:
+        print(f"{label:<22} (no error)")
+
+
+def name_suggestions_demo() -> None:
+    version = ".".join(str(part) for part in sys.version_info[:3])
+    print(f"Running on Python {version}")
+    run_and_show("misspelled builtin:", "prnt('hi')")
+    run_and_show("misspelled variable:", "total = 3\nprint(totl)")
+    run_and_show("misspelled attribute:", "'abc'.uper()")
+
+
+def main() -> None:
+    name_suggestions_demo()
+
+
+if __name__ == "__main__":
+    main()
