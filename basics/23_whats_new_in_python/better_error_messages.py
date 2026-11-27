@@ -82,12 +82,23 @@ def keyword_typos_demo() -> None:
         print("    SyntaxError: 'elif' block follows an 'else' block")
 
 
+def colour_demo() -> None:
+    # Colour is only used when the output is a real terminal, so a log file
+    # or a pipe never fills up with escape codes.
+    print("3.13 colours tracebacks when printing to a terminal.")
+    print("Turn colour off with the environment variable NO_COLOR=1,")
+    print("or force it on (for example in CI) with FORCE_COLOR=1.")
+    print(f"Is this output a terminal right now? {sys.stdout.isatty()}")
+
+
 def main() -> None:
     name_suggestions_demo()
     print()
     import_and_self_demo()
     print()
     keyword_typos_demo()
+    print()
+    colour_demo()
 
 
 if __name__ == "__main__":
