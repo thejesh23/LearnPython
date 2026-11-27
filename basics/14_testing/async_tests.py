@@ -39,6 +39,28 @@ def run_suite() -> None:
     print(f"ran {result.testsRun} tests, {failed} failed")
 
 
+class Inbox:
+    def __init__(self) -> None:
+        self.messages: list[str] = []
+
+    async def load(self) -> None:
+        await asyncio.sleep(0)
+        self.messages = ["hi", "meeting at 3"]
+
+
+class SetUpTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self) -> None:
+        # Runs before every test, and may await things.
+        self.inbox = Inbox()
+        await self.inbox.load()
+
+    async def test_loaded(self) -> None:
+        self.assertEqual(len(self.inbox.messages), 2)
+
+
+TEST_CASES.append(SetUpTests)
+
+
 def main() -> None:
     run_suite()
 
