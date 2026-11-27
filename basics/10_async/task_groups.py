@@ -57,12 +57,25 @@ async def failing_group() -> None:
     print(f"sibling: {log}")
 
 
+async def timeout_demo() -> None:
+    # asyncio.timeout (3.11+) cancels everything inside if time runs out.
+    try:
+        async with asyncio.timeout(0.05):
+            async with asyncio.TaskGroup() as tg:
+                tg.create_task(fetch("quick", 0.01))
+                tg.create_task(fetch("too slow", 1))
+    except TimeoutError:
+        print("timed out: the whole group was cancelled")
+
+
 def main() -> None:
     asyncio.run(basic_group())
     print()
     asyncio.run(many_tasks())
     print()
     asyncio.run(failing_group())
+    print()
+    asyncio.run(timeout_demo())
 
 
 if __name__ == "__main__":
