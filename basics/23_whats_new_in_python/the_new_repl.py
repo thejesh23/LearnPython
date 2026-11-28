@@ -17,6 +17,7 @@ features and checks what your Python has. Try them yourself in `python3`.
 
 
 import importlib.util
+import os
 import sys
 
 
@@ -45,10 +46,22 @@ def which_repl() -> None:
         print(f"Python {version} has only the classic REPL; 3.13+ has the new one.")
 
 
+def basic_repl_switch() -> None:
+    # Some terminals and screen readers work better with the old REPL.
+    print("To get the classic REPL back, set PYTHON_BASIC_REPL before starting:")
+    print("    PYTHON_BASIC_REPL=1 python3")
+    setting = os.environ.get("PYTHON_BASIC_REPL")
+    state = "set" if setting else "not set"
+    print(f"PYTHON_BASIC_REPL is {state} in this environment.")
+    print("NO_COLOR=1 keeps the new REPL but turns off its colours.")
+
+
 def main() -> None:
     keys_table()
     print()
     which_repl()
+    print()
+    basic_repl_switch()
 
 
 if __name__ == "__main__":
