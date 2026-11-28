@@ -87,10 +87,36 @@ def safe_html_demo() -> None:
     run_on_314(SAFE_HTML, SAFE_HTML_OUTPUT)
 
 
+COMPARE = """
+comment = "<b>bold</b>"
+print("f-string:", f"<p>{comment}</p>")   # already a str: too late to escape
+template = t"<p>{comment}</p>"
+print("t-string:", type(template).__name__, "(you decide how to join it)")
+try:
+    print(template + "!")
+except TypeError as error:
+    print("Template + str:", error)
+"""
+
+COMPARE_OUTPUT = """
+f-string: <p><b>bold</b></p>
+t-string: Template (you decide how to join it)
+Template + str: can only concatenate string.templatelib.Template
+    (not "str") to string.templatelib.Template
+"""
+
+
+def compare_demo() -> None:
+    # A Template is deliberately not a str, so it cannot leak out unescaped.
+    run_on_314(COMPARE, COMPARE_OUTPUT)
+
+
 def main() -> None:
     anatomy_demo()
     print()
     safe_html_demo()
+    print()
+    compare_demo()
 
 
 if __name__ == "__main__":
