@@ -1,0 +1,69 @@
+"""Template strings (t-strings), new in Python 3.14 (PEP 750).
+
+An f-string is turned into a finished `str` immediately:
+
+    f"Hello {name}!"   ->   'Hello Ada!'
+
+A t-string looks the same but starts with `t`, and gives you a Template
+object instead: the fixed text and the interpolated values, kept apart.
+
+    t"Hello {name}!"   ->   Template(strings=('Hello ', '!'),
+                                     interpolations=(Interpolation('Ada', 'name'),))
+
+Because you see each value before it is joined in, you can process it first:
+escape HTML, quote SQL, redact secrets. The types live in string.templatelib.
+
+The t"..." syntax does not even parse on 3.12 or 3.13, so the examples are
+kept in source strings and only run on 3.14+. Older versions print what they
+would show instead.
+"""
+
+
+import sys
+
+
+def run_on_314(source: str, would_print: str) -> None:
+    """Run source on Python 3.14+, otherwise explain what it would print."""
+    if sys.version_info >= (3, 14):
+        exec(source, {})
+    else:
+        version = f"{sys.version_info.major}.{sys.version_info.minor}"
+        print(f"(t-strings need Python 3.14; this is {version}. It would print:)")
+        print(would_print.strip("\n"))
+
+
+ANATOMY = """
+from string.templatelib import Interpolation, Template
+
+name = "Ada"
+greeting = t"Hello {name}!"
+print(type(greeting).__name__, isinstance(greeting, Template))
+print("strings:", greeting.strings)
+print("values: ", greeting.values)
+for part in greeting:
+    if isinstance(part, Interpolation):
+        print(f"  Interpolation: value={part.value!r} expression={part.expression!r}")
+    else:
+        print(f"  str: {part!r}")
+"""
+
+ANATOMY_OUTPUT = """
+Template True
+strings: ('Hello ', '!')
+values:  ('Ada',)
+  str: 'Hello '
+  Interpolation: value='Ada' expression='name'
+  str: '!'
+"""
+
+
+def anatomy_demo() -> None:
+    run_on_314(ANATOMY, ANATOMY_OUTPUT)
+
+
+def main() -> None:
+    anatomy_demo()
+
+
+if __name__ == "__main__":
+    main()
