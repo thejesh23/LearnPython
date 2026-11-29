@@ -99,12 +99,32 @@ def self_reference_demo() -> None:
     run_on_314(SELF_REFERENCE, SELF_REFERENCE_OUTPUT)
 
 
+FUTURE = """
+from __future__ import annotations
+
+def connect(left: Node, right: Node) -> Edge:
+    return None
+
+print(connect.__annotations__)
+"""
+
+
+def future_import_demo() -> None:
+    # The old opt-in (PEP 563) works on every version, but turns every hint
+    # into a plain string. 3.14's lazy annotations give real objects instead,
+    # and the __future__ import is expected to be deprecated eventually.
+    print("with `from __future__ import annotations` (any version):")
+    exec(FUTURE, {})
+
+
 def main() -> None:
     forward_reference_demo()
     print()
     formats_demo()
     print()
     self_reference_demo()
+    print()
+    future_import_demo()
 
 
 if __name__ == "__main__":
