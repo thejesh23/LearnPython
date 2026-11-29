@@ -54,10 +54,25 @@ def except_demo() -> None:
         print("(Using `as error` still needs the parentheses, even on 3.14.)")
 
 
+def map_strict_demo() -> None:
+    names = ["ada", "grace", "linus"]
+    ages = [36, 45]
+    try:
+        pairs = list(map(lambda n, a: f"{n}={a}", names, ages, strict=True))
+        print(pairs)
+    except ValueError as error:
+        print(f"map(strict=True) caught the length mismatch: {error}")
+    except TypeError:
+        print(f"map(strict=True) needs 3.14 (this is {version_text()});")
+        print("plain map() would silently drop 'linus'.")
+
+
 def main() -> None:
     copy_replace_demo()
     print()
     except_demo()
+    print()
+    map_strict_demo()
 
 
 if __name__ == "__main__":
