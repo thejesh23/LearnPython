@@ -67,12 +67,27 @@ def map_strict_demo() -> None:
         print("plain map() would silently drop 'linus'.")
 
 
+def zstd_demo() -> None:
+    try:
+        from compression import zstd
+    except ImportError:
+        print(f"compression.zstd needs 3.14 (this is {version_text()}).")
+        print("gzip, bz2 and lzma (chapter 18) work everywhere.")
+        return
+    data = b"hello zstandard! " * 100
+    packed = zstd.compress(data)
+    print(f"zstd: {len(data)} bytes -> {len(packed)} bytes")
+    print(f"round trip ok: {zstd.decompress(packed) == data}")
+
+
 def main() -> None:
     copy_replace_demo()
     print()
     except_demo()
     print()
     map_strict_demo()
+    print()
+    zstd_demo()
 
 
 if __name__ == "__main__":
