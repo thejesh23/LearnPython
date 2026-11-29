@@ -86,8 +86,37 @@ def check_suggest_name() -> None:
     report("1. suggest_name", test_suggest_name, suggest_name)
 
 
+# --- Exercise 2 -------------------------------------------------------------
+
+def clashes_with_stdlib(filename: str) -> bool:
+    """True if a file or folder with this name would hide a stdlib module.
+
+    Drop a trailing ".py", keep only the part before the first "." (for
+    "email.parser" that is "email"), and look it up in
+    sys.stdlib_module_names.
+
+    >>> clashes_with_stdlib("random.py")
+    True
+    >>> clashes_with_stdlib("my_game.py")
+    False
+    """
+    raise NotImplementedError
+
+
+def test_clashes_with_stdlib(impl: Callable[[str], bool]) -> None:
+    for name in ["random.py", "json", "email.parser", "string.py", "csv.py"]:
+        assert impl(name) is True, f"{name!r} clashes with the standard library"
+    for name in ["my_game.py", "data_compression", "utils.py", "randomness.py"]:
+        assert impl(name) is False, f"{name!r} is a safe name"
+
+
+def check_clashes_with_stdlib() -> None:
+    report("2. clashes_with_stdlib", test_clashes_with_stdlib, clashes_with_stdlib)
+
+
 def main() -> None:
     check_suggest_name()
+    check_clashes_with_stdlib()
 
 
 if __name__ == "__main__":
