@@ -114,9 +114,44 @@ def check_clashes_with_stdlib() -> None:
     report("2. clashes_with_stdlib", test_clashes_with_stdlib, clashes_with_stdlib)
 
 
+# --- Exercise 3 -------------------------------------------------------------
+
+def split_template(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Split "Hi {name}!" into its fixed strings and its field names.
+
+    This is how a t-string is stored: always one more string than fields,
+    with "" where two fields touch or a field is at either end. Fields are
+    a name made of letters, digits and _ inside braces. re.split() with a
+    capturing group around the name returns strings and names alternately.
+
+    >>> split_template("Hi {name}!")
+    (('Hi ', '!'), ('name',))
+    """
+    raise NotImplementedError
+
+
+def test_split_template(
+    impl: Callable[[str], tuple[tuple[str, ...], tuple[str, ...]]],
+) -> None:
+    got = impl("Hi {name}!")
+    assert got == (("Hi ", "!"), ("name",)), f"got {got}"
+    got = impl("{a}{b}")
+    assert got == (("", "", ""), ("a", "b")), f"touching fields: got {got}"
+    got = impl("no fields")
+    assert got == (("no fields",), ()), f"plain text: got {got}"
+    strings, names = impl("x={x}, y={y_2}")
+    assert len(strings) == len(names) + 1, "one more string than names"
+    assert names == ("x", "y_2"), f"names: got {names}"
+
+
+def check_split_template() -> None:
+    report("3. split_template", test_split_template, split_template)
+
+
 def main() -> None:
     check_suggest_name()
     check_clashes_with_stdlib()
+    check_split_template()
 
 
 if __name__ == "__main__":
