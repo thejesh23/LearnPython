@@ -55,10 +55,25 @@ def shadowing_demo() -> None:
         print(f"with random.py:  {Path(found).name} from {where}")
 
 
+def protection_demo() -> None:
+    with tempfile.TemporaryDirectory() as folder:
+        (Path(folder) / "random.py").write_text("# an impostor\n")
+        # -P (3.11+) leaves the script/current folder out of sys.path.
+        found = run_in(folder, "-P").split()[-1]
+        safe = Path(found).parent != Path(folder).resolve()
+        print(f"with python -P:  the real random module is used: {safe}")
+    print("Python 3.13 also adds a hint to the error when this happens:")
+    print("  consider renaming '.../random.py' since it has the same name")
+    print("  as the standard library module named 'random' ...")
+    print("Best fix: give your files names that are not in the standard library.")
+
+
 def main() -> None:
     stdlib_names_demo()
     print()
     shadowing_demo()
+    print()
+    protection_demo()
 
 
 if __name__ == "__main__":
