@@ -148,10 +148,47 @@ def check_split_template() -> None:
     report("3. split_template", test_split_template, split_template)
 
 
+# --- Exercise 4 -------------------------------------------------------------
+
+def render_escaped(strings: tuple[str, ...], values: tuple[object, ...]) -> str:
+    """Join template parts, HTML-escaping every value but not the strings.
+
+    This is what a t-string HTML renderer does: strings[0], escaped
+    values[0], strings[1], ... strings[-1]. Convert each value with str()
+    and escape it with html.escape(). If there is not exactly one more
+    string than values, raise ValueError.
+
+    >>> render_escaped(("<p>", "</p>"), ("<b>hi</b>",))
+    '<p>&lt;b&gt;hi&lt;/b&gt;</p>'
+    """
+    raise NotImplementedError
+
+
+def test_render_escaped(
+    impl: Callable[[tuple[str, ...], tuple[object, ...]], str],
+) -> None:
+    got = impl(("<p>", "</p>"), ("<b>hi</b>",))
+    assert got == "<p>&lt;b&gt;hi&lt;/b&gt;</p>", f"got {got!r}"
+    got = impl(("Total: ", " & ", ""), (3, "A&B"))
+    assert got == "Total: 3 & A&amp;B", f"our own text stays as is, got {got!r}"
+    assert impl(("plain",), ()) == "plain", "no values: just the string"
+    try:
+        impl(("a", "b"), ())
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("2 strings and 0 values should raise ValueError")
+
+
+def check_render_escaped() -> None:
+    report("4. render_escaped", test_render_escaped, render_escaped)
+
+
 def main() -> None:
     check_suggest_name()
     check_clashes_with_stdlib()
     check_split_template()
+    check_render_escaped()
 
 
 if __name__ == "__main__":
