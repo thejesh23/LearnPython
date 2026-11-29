@@ -1,0 +1,94 @@
+"""Practice: what's new in Python 3.13 and 3.14 (chapter 23).
+
+How to work through this file:
+  1. Read an exercise's docstring, then replace each `raise NotImplementedError`
+     line in it with your own code.
+  2. Run the file:  python exercises/ch23_whats_new_in_python.py
+  3. Every exercise prints one line:
+         [solved]                 all checks passed
+         [not yet] <message>      a check failed; the message says which one
+         [todo] not attempted     the stub still raises NotImplementedError
+  4. Aim for all [solved]. The test_... function under each exercise shows
+     exactly what is checked; read it when a message is unclear, but do not
+     edit it.
+
+Every exercise works on Python 3.12 and newer: they rebuild small pieces of
+the new features with tools that already exist. Stuck? Worked solutions are
+in exercises/solutions/ch23_whats_new_in_python.py: try first, peek second.
+The lessons for this chapter are in basics/23_whats_new_in_python/.
+"""
+
+
+from collections.abc import Callable
+from typing import Any
+
+
+def verdict(error: BaseException) -> str:
+    """Turn the exception a test raised into a short status."""
+    # A stub raises NotImplementedError. Other errors may wrap it, so follow
+    # the chain of causes (and look inside exception groups) before deciding.
+    link: BaseException | None = error
+    for _ in range(20):
+        if link is None:
+            break
+        if isinstance(link, NotImplementedError):
+            return "[todo] not attempted"
+        if isinstance(link, BaseExceptionGroup) and link.subgroup(
+            NotImplementedError
+        ):
+            return "[todo] not attempted"
+        link = link.__cause__ or link.__context__
+    if isinstance(error, AssertionError):
+        return f"[not yet] {str(error) or 'a check failed'}"
+    return f"[not yet] {type(error).__name__}: {error}"
+
+
+def report(title: str, test: Callable[[Any], None], impl: Any) -> None:
+    """Run one test against one implementation and print a one-line status."""
+    try:
+        test(impl)
+        status = "[solved]"
+    except KeyboardInterrupt:
+        raise
+    except BaseException as error:  # never crash: one line per exercise
+        status = verdict(error)
+    print(f"{title:<40} {status}")
+
+
+# --- Exercise 1 -------------------------------------------------------------
+
+def suggest_name(name: str, known: list[str]) -> str | None:
+    """Suggest the closest known name, the way "Did you mean...?" does.
+
+    difflib.get_close_matches(name, known, n=1, cutoff=0.6) returns a list
+    with at most one close match. Return that match, or None if there is
+    none. An exact match is its own best suggestion.
+
+    >>> suggest_name("prnt", ["print", "input", "len"])
+    'print'
+    """
+    raise NotImplementedError
+
+
+def test_suggest_name(impl: Callable[[str, list[str]], str | None]) -> None:
+    builtins = ["print", "input", "len", "range", "sorted"]
+    got = impl("prnt", builtins)
+    assert got == "print", f"'prnt' should suggest 'print', got {got!r}"
+    got = impl("rnage", builtins)
+    assert got == "range", f"'rnage' should suggest 'range', got {got!r}"
+    got = impl("xyz", builtins)
+    assert got is None, f"'xyz' is close to nothing, got {got!r}"
+    assert impl("len", builtins) == "len", "an exact match suggests itself"
+    assert impl("prnt", []) is None, "no known names means no suggestion"
+
+
+def check_suggest_name() -> None:
+    report("1. suggest_name", test_suggest_name, suggest_name)
+
+
+def main() -> None:
+    check_suggest_name()
+
+
+if __name__ == "__main__":
+    main()
