@@ -36,8 +36,28 @@ def copy_replace_demo() -> None:
         print("dataclasses.replace(start, y=5) does the same for dataclasses.")
 
 
+EXCEPT_WITHOUT_PARENS = """
+for text in ["12", "twelve", None]:
+    try:
+        print(f"{text!r} -> {int(text)}")
+    except ValueError, TypeError:
+        print(f"{text!r} -> not a number")
+"""
+
+
+def except_demo() -> None:
+    if sys.version_info >= (3, 14):
+        exec(EXCEPT_WITHOUT_PARENS, {})
+    else:
+        print(f"`except ValueError, TypeError:` needs 3.14 (this is {version_text()}).")
+        print("Before 3.14 write `except (ValueError, TypeError):`, which still works.")
+        print("(Using `as error` still needs the parentheses, even on 3.14.)")
+
+
 def main() -> None:
     copy_replace_demo()
+    print()
+    except_demo()
 
 
 if __name__ == "__main__":
