@@ -15,6 +15,7 @@ line by line; if the tests pass, it is a valid solution.
 
 
 import difflib
+import re
 import runpy
 import sys
 from pathlib import Path
@@ -52,9 +53,21 @@ def check_clashes_with_stdlib() -> None:
     )
 
 
+def split_template(text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    # With a capturing group, re.split keeps the captured names in the
+    # result: [string, name, string, name, ..., string].
+    pieces = re.split(r"\{(\w+)\}", text)
+    return tuple(pieces[0::2]), tuple(pieces[1::2])
+
+
+def check_split_template() -> None:
+    report("3. split_template", EXERCISES["test_split_template"], split_template)
+
+
 def main() -> None:
     check_suggest_name()
     check_clashes_with_stdlib()
+    check_split_template()
 
 
 if __name__ == "__main__":
