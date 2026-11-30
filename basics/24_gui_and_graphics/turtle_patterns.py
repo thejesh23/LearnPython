@@ -95,8 +95,27 @@ def spiral_demo() -> None:
     print(render(t.segments, width=31))
 
 
+def star(t: RecordingTurtle, points: int, size: float) -> None:
+    # A 5-pointed star turns 144 degrees at each tip: 5 x 144 = 720, so the
+    # turtle spins round twice. In general: 180 - 180 / points (odd points).
+    for _ in range(points):
+        t.forward(size)
+        t.right(180 - 180 / points)
+
+
+def star_demo() -> None:
+    for points in (5, 7):
+        t = RecordingTurtle()
+        star(t, points, 100)
+        turn = 180 - 180 / points
+        print(f"{points}-pointed star: turn {turn:.1f}, total {points * turn:.0f}")
+        print(render(t.segments, width=41))
+
+
 def main() -> None:
     spiral_demo()
+    print()
+    star_demo()
 
 
 if __name__ == "__main__":
