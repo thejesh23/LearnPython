@@ -83,8 +83,46 @@ def moving_demo() -> None:
         print(f"  {colour} line from {start} to {end}")
 
 
+def render(segments: list[Segment], width: int = 41) -> str:
+    """Draw the recorded lines as ASCII art, `width` characters wide."""
+    if not segments:
+        return "(nothing drawn)"
+    xs = [x for seg in segments for x, _ in seg[:2]]
+    ys = [y for seg in segments for _, y in seg[:2]]
+    left, bottom = min(xs), min(ys)
+    span = max(max(xs) - left, max(ys) - bottom, 1.0)
+    cols = width
+    rows = width // 2 + 1  # a character is about twice as tall as it is wide
+    grid = [[" "] * cols for _ in range(rows)]
+    for (x1, y1), (x2, y2), _ in segments:
+        steps = 4 * width
+        for i in range(steps + 1):
+            x = x1 + (x2 - x1) * i / steps
+            y = y1 + (y2 - y1) * i / steps
+            col = round((x - left) / span * (cols - 1))
+            row = rows - 1 - round((y - bottom) / span * (rows - 1))
+            grid[row][col] = "#"
+    return "\n".join("".join(line).rstrip() for line in grid)
+
+
+def square(t: RecordingTurtle, size: float) -> None:
+    for _ in range(4):
+        t.forward(size)
+        t.left(90)
+
+
+def square_demo() -> None:
+    t = RecordingTurtle()
+    square(t, 100)
+    print(f"a square is 4 x (forward, left 90): {len(t.segments)} lines")
+    print(f"back where it started: ({t.x}, {t.y}), heading {t.heading}")
+    print(render(t.segments, width=21))
+
+
 def main() -> None:
     moving_demo()
+    print()
+    square_demo()
 
 
 if __name__ == "__main__":
