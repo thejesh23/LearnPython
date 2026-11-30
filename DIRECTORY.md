@@ -3,7 +3,7 @@
 Every `.py` file in this repo, grouped by category. Any file can be run with `python3 <path>`.
 Packages (folders with a `__main__.py`) are run with `python3 -m <dotted.path>`.
 
-_506 runnable samples across 56 directories._
+_515 runnable samples across 57 directories._
 
 ## advanced
 - [argparse_cli](advanced/argparse_cli.py)
@@ -246,6 +246,15 @@ _506 runnable samples across 56 directories._
 - [pyproject_and_packages](basics/22_packaging_and_projects/pyproject_and_packages.py)
 - [virtual_environments](basics/22_packaging_and_projects/virtual_environments.py)
 
+## basics/23_whats_new_in_python
+- [better_error_messages](basics/23_whats_new_in_python/better_error_messages.py)
+- [free_threading](basics/23_whats_new_in_python/free_threading.py)
+- [lazy_annotations](basics/23_whats_new_in_python/lazy_annotations.py)
+- [naming_clashes](basics/23_whats_new_in_python/naming_clashes.py)
+- [smaller_changes](basics/23_whats_new_in_python/smaller_changes.py)
+- [template_strings](basics/23_whats_new_in_python/template_strings.py)
+- [the_new_repl](basics/23_whats_new_in_python/the_new_repl.py)
+
 ## bit_manipulation
 - [bit_basics](bit_manipulation/bit_basics.py)
 - [bit_kit](bit_manipulation/bit_kit/) (package)
@@ -381,6 +390,7 @@ _506 runnable samples across 56 directories._
 - [ch20_performance](exercises/ch20_performance.py)
 - [ch21_pythonic_code](exercises/ch21_pythonic_code.py)
 - [ch22_packaging_and_projects](exercises/ch22_packaging_and_projects.py)
+- [ch23_whats_new_in_python](exercises/ch23_whats_new_in_python.py)
 
 ## exercises/solutions
 - [ch01_variables](exercises/solutions/ch01_variables.py)
@@ -405,6 +415,7 @@ _506 runnable samples across 56 directories._
 - [ch20_performance](exercises/solutions/ch20_performance.py)
 - [ch21_pythonic_code](exercises/solutions/ch21_pythonic_code.py)
 - [ch22_packaging_and_projects](exercises/solutions/ch22_packaging_and_projects.py)
+- [ch23_whats_new_in_python](exercises/solutions/ch23_whats_new_in_python.py)
 
 ## geometry
 - [closest_pair](geometry/closest_pair.py)
