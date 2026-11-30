@@ -21,6 +21,7 @@ only calls those methods works with either turtle (this is "duck typing").
 
 
 import math
+import sys
 
 
 Point = tuple[float, float]
@@ -135,12 +136,54 @@ def polygon_demo() -> None:
         print(render(t.segments, width=25))
 
 
+def house(t: RecordingTurtle) -> None:
+    """Uses only turtle methods, so a real turtle can draw it too."""
+    t.color("blue")
+    square(t, 100)
+    t.penup()
+    t.goto(0, 100)
+    t.pendown()
+    t.color("red")
+    t.left(60)
+    t.forward(100)
+    t.right(120)
+    t.forward(100)
+
+
+def draw_for_real() -> None:
+    try:
+        import turtle
+    except ImportError as exc:  # no Tk in this Python
+        print(f"turtle needs Tk, which this Python lacks ({exc}).")
+        print("See the README for how to install it.")
+        return
+    screen = turtle.Screen()
+    pen = turtle.Turtle()
+    house(pen)  # the very same function as below
+    print("Close the window (or click it) to finish.")
+    screen.exitonclick()
+
+
+def house_demo() -> None:
+    if "--draw" in sys.argv:
+        draw_for_real()
+        return
+    t = RecordingTurtle()
+    house(t)
+    colours = sorted({colour for _, _, colour in t.segments})
+    print(f"house: {len(t.segments)} lines in colours {colours}")
+    print(render(t.segments, width=31))
+    print("Run with --draw to see the same house drawn by the real turtle.")
+
+
 def main() -> None:
     moving_demo()
     print()
     square_demo()
     print()
     polygon_demo()
+    print()
+    house_demo()
 
 
 if __name__ == "__main__":
