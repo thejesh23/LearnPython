@@ -13,6 +13,7 @@ plain class, tested here without a window. Pass --gui to open the form.
 
 
 from collections.abc import Callable
+from dataclasses import dataclass
 
 
 def sketch_grid(cells: list[tuple[int, int, str]], width: int = 14) -> str:
@@ -69,10 +70,50 @@ def stringvar_demo() -> None:
     print(f"a Label(textvariable=name) would now show {name.get()!r}")
 
 
+PLANS = ["Free", "Student", "Pro"]
+
+
+@dataclass
+class SignupForm:
+    """The model: what the widgets hold, as plain Python values."""
+
+    name: str = ""
+    email: str = ""
+    plan_index: int | None = None  # what Listbox.curselection() picked
+    newsletter: bool = False  # the Checkbutton's BooleanVar
+
+    def errors(self) -> list[str]:
+        problems = []
+        if not self.name.strip():
+            problems.append("name is empty")
+        if "@" not in self.email or self.email.startswith("@"):
+            problems.append("email needs a name before an @")
+        if self.plan_index is None:
+            problems.append("pick a plan")
+        return problems
+
+    def summary(self) -> str:
+        plan = PLANS[self.plan_index] if self.plan_index is not None else "?"
+        news = "with" if self.newsletter else "without"
+        return f"{self.name.strip()} <{self.email}>, {plan} plan, {news} newsletter"
+
+
+def form_demo() -> None:
+    form = SignupForm()
+    print(f"empty form: {form.errors()}")
+    form.name, form.email = "Ada", "ada.example.com"
+    print(f"no @ yet:   {form.errors()}")
+    form.email, form.plan_index, form.newsletter = "ada@example.com", 1, True
+    assert form.errors() == []
+    print(f"valid:      {form.summary()}")
+
+
 def main() -> None:
     layout_demo()
     print()
     stringvar_demo()
+    print()
+    form_demo()
 
 
 if __name__ == "__main__":
