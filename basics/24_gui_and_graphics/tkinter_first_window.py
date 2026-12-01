@@ -84,12 +84,33 @@ def model_demo() -> None:
     print("reset works; the model is tested without any window")
 
 
+def run_fake_mainloop(events: list[str],
+                      handlers: dict[str, Callable[[], None]]) -> None:
+    """What mainloop does, in miniature: take each event, call its handler."""
+    for event in events:
+        handler = handlers.get(event)
+        print(f"  event {event!r:<14} -> {handler.__name__ if handler else 'ignored'}")
+        if handler:
+            handler()
+
+
+def event_loop_demo() -> None:
+    counter = ClickCounter()
+    handlers = {"click Add": counter.click, "click Reset": counter.reset}
+    events = ["click Add", "click Add", "mouse move", "click Add",
+              "click Reset", "click Add"]
+    run_fake_mainloop(events, handlers)
+    print(f"final label: {counter.label_text()!r}")
+
+
 def main() -> None:
     availability_demo()
     print()
     callbacks_demo()
     print()
     model_demo()
+    print()
+    event_loop_demo()
 
 
 if __name__ == "__main__":
