@@ -13,6 +13,7 @@ freezes the window. The logic below runs without a screen; --gui opens it.
 """
 
 
+import sys
 from dataclasses import dataclass
 
 
@@ -148,6 +149,45 @@ def animation_demo() -> None:
     print(canvas.ascii())
 
 
+def run_window() -> None:
+    import tkinter as tk
+
+    root = tk.Tk()
+    root.title("Arrows move the paddle, click to place a dot")
+    canvas = tk.Canvas(root, width=400, height=300, bg="white")
+    canvas.pack()
+    ball = Ball(20, 20, 4, 3, 16, 400, 300)
+    ball_id = canvas.create_oval(*ball.box(), fill="tomato")
+    paddle_id = canvas.create_rectangle(170, 280, 230, 290, fill="navy")
+
+    def on_key(event: tk.Event) -> None:
+        dx = {"Left": -20, "Right": 20}.get(event.keysym, 0)
+        canvas.move(paddle_id, dx, 0)
+
+    def on_click(event: tk.Event) -> None:
+        canvas.create_oval(event.x - 3, event.y - 3, event.x + 3, event.y + 3)
+
+    def tick() -> None:
+        ball.step()
+        canvas.coords(ball_id, *ball.box())
+        root.after(20, tick)  # schedule the next frame; do not loop or sleep
+
+    root.bind("<Key>", on_key)
+    canvas.bind("<Button-1>", on_click)
+    tick()
+    root.mainloop()
+
+
+def gui_demo() -> None:
+    if "--gui" not in sys.argv:
+        print("Run with --gui for a bouncing ball, arrow keys and mouse clicks.")
+        return
+    try:
+        run_window()
+    except ImportError as exc:
+        print(f"No tkinter here ({exc}); see the README.")
+
+
 def main() -> None:
     keyboard_demo()
     print()
@@ -156,6 +196,8 @@ def main() -> None:
     canvas_demo()
     print()
     animation_demo()
+    print()
+    gui_demo()
 
 
 if __name__ == "__main__":
