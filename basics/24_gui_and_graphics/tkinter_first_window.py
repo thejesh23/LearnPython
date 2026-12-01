@@ -16,6 +16,7 @@ default. Pass --gui to open the real window.
 
 import importlib.util
 import sys
+from collections.abc import Callable
 
 
 def tk_available() -> bool:
@@ -39,8 +40,26 @@ def availability_demo() -> None:
     print("Either way, this file only opens a window when you pass --gui.")
 
 
+def say_hello() -> None:
+    print("  callback ran: hello!")
+
+
+def callbacks_demo() -> None:
+    # A function is an object: you can store it and call it later.
+    handler: Callable[[], None] = say_hello  # no () -> not called yet
+    print(f"stored {handler.__name__}, nothing has happened yet")
+    handler()  # now it runs
+    # tk.Button(command=say_hello) stores it the same way. A classic bug is
+    # command=say_hello() : that calls it ONCE while building the window and
+    # stores its return value, None.
+    wrong = say_hello()
+    print(f"  command=say_hello() would have stored {wrong!r}")
+
+
 def main() -> None:
     availability_demo()
+    print()
+    callbacks_demo()
 
 
 if __name__ == "__main__":
