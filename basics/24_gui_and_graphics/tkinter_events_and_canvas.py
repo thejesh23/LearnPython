@@ -49,8 +49,31 @@ def keyboard_demo() -> None:
     print("canvas y grows DOWNWARDS: Up makes y smaller; the edges stop it")
 
 
+class Clicks:
+    """Remember where the mouse was clicked, like a <Button-1> handler."""
+
+    def __init__(self) -> None:
+        self.points: list[tuple[int, int]] = []
+
+    def on_click(self, event: FakeEvent) -> None:
+        self.points.append((event.x, event.y))
+
+    def nearest(self, x: int, y: int) -> tuple[int, int]:
+        return min(self.points, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2)
+
+
+def mouse_demo() -> None:
+    clicks = Clicks()
+    for x, y in [(10, 10), (200, 40), (120, 150)]:
+        clicks.on_click(FakeEvent(x=x, y=y))
+    print(f"clicked at {clicks.points}")
+    print(f"closest click to (190, 60): {clicks.nearest(190, 60)}")
+
+
 def main() -> None:
     keyboard_demo()
+    print()
+    mouse_demo()
 
 
 if __name__ == "__main__":
