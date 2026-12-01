@@ -56,10 +56,40 @@ def callbacks_demo() -> None:
     print(f"  command=say_hello() would have stored {wrong!r}")
 
 
+class ClickCounter:
+    """The model: pure logic, no tkinter anywhere."""
+
+    def __init__(self) -> None:
+        self.clicks = 0
+
+    def click(self) -> None:
+        self.clicks += 1
+
+    def reset(self) -> None:
+        self.clicks = 0
+
+    def label_text(self) -> str:
+        word = "time" if self.clicks == 1 else "times"
+        return f"Clicked {self.clicks} {word}"
+
+
+def model_demo() -> None:
+    counter = ClickCounter()
+    print(f"window opens showing: {counter.label_text()!r}")
+    for _ in range(3):
+        counter.click()
+        print(f"after a click the label shows: {counter.label_text()!r}")
+    counter.reset()
+    assert counter.label_text() == "Clicked 0 times"
+    print("reset works; the model is tested without any window")
+
+
 def main() -> None:
     availability_demo()
     print()
     callbacks_demo()
+    print()
+    model_demo()
 
 
 if __name__ == "__main__":
