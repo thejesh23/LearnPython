@@ -64,10 +64,37 @@ def model_demo() -> None:
     print(f"history: {model.history}")
 
 
+def test_model() -> int:
+    """Check the model the way a button press would use it."""
+    cases = [
+        (True, "0", "0 C = 32.0 F"),
+        (True, "-40", "-40 C = -40.0 F"),
+        (True, "abc", "'abc' is not a number"),
+        (True, "-300", "colder than absolute zero"),
+        (False, "212", "212 F = 100.0 C"),
+        (False, "98.6", "98.6 F = 37.0 C"),
+    ]
+    for to_f, typed, expected in cases:
+        model = ConverterModel()
+        model.to_fahrenheit = to_f
+        got = model.convert(typed)
+        assert got == expected, f"{typed!r}: expected {expected!r}, got {got!r}"
+    model = ConverterModel()
+    model.convert("oops")
+    assert model.history == [], "bad input must not go into the history"
+    return len(cases) + 1
+
+
+def tests_demo() -> None:
+    print(f"model tests: {test_model()} checks passed, no window needed")
+
+
 def main() -> None:
     formulas_demo()
     print()
     model_demo()
+    print()
+    tests_demo()
 
 
 if __name__ == "__main__":
