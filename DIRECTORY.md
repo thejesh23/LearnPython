@@ -3,7 +3,7 @@
 Every `.py` file in this repo, grouped by category. Any file can be run with `python3 <path>`.
 Packages (folders with a `__main__.py`) are run with `python3 -m <dotted.path>`.
 
-_515 runnable samples across 57 directories._
+_523 runnable samples across 58 directories._
 
 ## advanced
 - [argparse_cli](advanced/argparse_cli.py)
@@ -255,6 +255,14 @@ _515 runnable samples across 57 directories._
 - [template_strings](basics/23_whats_new_in_python/template_strings.py)
 - [the_new_repl](basics/23_whats_new_in_python/the_new_repl.py)
 
+## basics/24_gui_and_graphics
+- [gui_app_structure](basics/24_gui_and_graphics/gui_app_structure.py)
+- [tkinter_events_and_canvas](basics/24_gui_and_graphics/tkinter_events_and_canvas.py)
+- [tkinter_first_window](basics/24_gui_and_graphics/tkinter_first_window.py)
+- [tkinter_layout_and_widgets](basics/24_gui_and_graphics/tkinter_layout_and_widgets.py)
+- [turtle_first_steps](basics/24_gui_and_graphics/turtle_first_steps.py)
+- [turtle_patterns](basics/24_gui_and_graphics/turtle_patterns.py)
+
 ## bit_manipulation
 - [bit_basics](bit_manipulation/bit_basics.py)
 - [bit_kit](bit_manipulation/bit_kit/) (package)
@@ -391,6 +399,7 @@ _515 runnable samples across 57 directories._
 - [ch21_pythonic_code](exercises/ch21_pythonic_code.py)
 - [ch22_packaging_and_projects](exercises/ch22_packaging_and_projects.py)
 - [ch23_whats_new_in_python](exercises/ch23_whats_new_in_python.py)
+- [ch24_gui_and_graphics](exercises/ch24_gui_and_graphics.py)
 
 ## exercises/solutions
 - [ch01_variables](exercises/solutions/ch01_variables.py)
@@ -416,6 +425,7 @@ _515 runnable samples across 57 directories._
 - [ch21_pythonic_code](exercises/solutions/ch21_pythonic_code.py)
 - [ch22_packaging_and_projects](exercises/solutions/ch22_packaging_and_projects.py)
 - [ch23_whats_new_in_python](exercises/solutions/ch23_whats_new_in_python.py)
+- [ch24_gui_and_graphics](exercises/solutions/ch24_gui_and_graphics.py)
 
 ## geometry
 - [closest_pair](geometry/closest_pair.py)
