@@ -15,6 +15,7 @@ line by line; if the tests pass, it is a valid solution.
 
 
 import runpy
+import string
 from pathlib import Path
 
 
@@ -88,11 +89,25 @@ def check_temperature_model() -> None:
            TemperatureModel)
 
 
+def parse_colour(text: str) -> tuple[int, int, int]:
+    digits = text[1:]
+    # int(..., 16) alone would accept "-1" or " 1", so check every character.
+    if (not text.startswith("#") or len(digits) != 6
+            or not all(char in string.hexdigits for char in digits)):
+        raise ValueError(f"expected '#rrggbb', got {text!r}")
+    return int(digits[0:2], 16), int(digits[2:4], 16), int(digits[4:6], 16)
+
+
+def check_parse_colour() -> None:
+    report("5. parse_colour", EXERCISES["test_parse_colour"], parse_colour)
+
+
 def main() -> None:
     check_turn_angle()
     check_square_path()
     check_bounding_box()
     check_temperature_model()
+    check_parse_colour()
 
 
 if __name__ == "__main__":
