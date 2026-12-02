@@ -50,9 +50,26 @@ def check_square_path() -> None:
     report("2. square_path", EXERCISES["test_square_path"], square_path)
 
 
+Segment = tuple[tuple[float, float], tuple[float, float]]
+
+
+def bounding_box(segments: list[Segment]) -> tuple[float, float, float, float]:
+    if not segments:
+        raise ValueError("no segments to frame")
+    points = [point for segment in segments for point in segment]
+    xs = [x for x, _ in points]
+    ys = [y for _, y in points]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def check_bounding_box() -> None:
+    report("3. bounding_box", EXERCISES["test_bounding_box"], bounding_box)
+
+
 def main() -> None:
     check_turn_angle()
     check_square_path()
+    check_bounding_box()
 
 
 if __name__ == "__main__":
