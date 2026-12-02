@@ -1,0 +1,44 @@
+"""Solutions: GUI and graphics (chapter 24).
+
+Worked answers for exercises/ch24_gui_and_graphics.py. Try each exercise
+yourself before reading its solution; the struggle is where the learning
+happens.
+
+This file reuses the test functions from the exercise file, so running it
+checks these solutions exactly the way your own code is checked:
+
+    python exercises/solutions/ch24_gui_and_graphics.py
+
+Every line should say [solved]. Your answer does not need to match these
+line by line; if the tests pass, it is a valid solution.
+"""
+
+
+import runpy
+from pathlib import Path
+
+
+# Run the exercise file as a module (its main() does not run) to reuse its
+# report() helper and test_... functions.
+EXERCISES = runpy.run_path(
+    str(Path(__file__).resolve().parent.parent / "ch24_gui_and_graphics.py")
+)
+report = EXERCISES["report"]
+
+
+def turn_angle(sides: int) -> float:
+    if sides < 3:
+        raise ValueError(f"a polygon needs at least 3 sides, got {sides}")
+    return 360 / sides  # / always gives a float, even for 360 / 4
+
+
+def check_turn_angle() -> None:
+    report("1. turn_angle", EXERCISES["test_turn_angle"], turn_angle)
+
+
+def main() -> None:
+    check_turn_angle()
+
+
+if __name__ == "__main__":
+    main()
