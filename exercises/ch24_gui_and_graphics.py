@@ -195,11 +195,45 @@ def check_temperature_model() -> None:
     report("4. TemperatureModel", test_temperature_model, TemperatureModel)
 
 
+# --- Exercise 5 -------------------------------------------------------------
+
+def parse_colour(text: str) -> tuple[int, int, int]:
+    """Turn a "#rrggbb" colour (as tkinter and turtle accept) into (r, g, b).
+
+    Each pair is a hex number from 00 to ff: int(pair, 16) reads it. Upper
+    or lower case are both fine. Anything not exactly "#" plus 6 hex digits
+    raises ValueError.
+
+    >>> parse_colour("#ff8000")
+    (255, 128, 0)
+    """
+    raise NotImplementedError
+
+
+def test_parse_colour(impl: Callable[[str], tuple[int, int, int]]) -> None:
+    cases = [("#ff8000", (255, 128, 0)), ("#000000", (0, 0, 0)),
+             ("#FFFFFF", (255, 255, 255)), ("#1a2B3c", (26, 43, 60))]
+    for text, expected in cases:
+        got = impl(text)
+        assert got == expected, f"parse_colour({text!r}) gave {got}"
+    for bad in ("ff8000", "#ff800", "#ff80000", "#gg0000", "", "#-10000"):
+        try:
+            impl(bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"parse_colour({bad!r}) should raise ValueError")
+
+
+def check_parse_colour() -> None:
+    report("5. parse_colour", test_parse_colour, parse_colour)
+
+
 def main() -> None:
     check_turn_angle()
     check_square_path()
     check_bounding_box()
     check_temperature_model()
+    check_parse_colour()
 
 
 if __name__ == "__main__":
