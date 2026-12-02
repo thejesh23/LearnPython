@@ -66,10 +66,33 @@ def check_bounding_box() -> None:
     report("3. bounding_box", EXERCISES["test_bounding_box"], bounding_box)
 
 
+class TemperatureModel:
+    def __init__(self) -> None:
+        self.to_fahrenheit = True
+
+    def toggle(self) -> None:
+        self.to_fahrenheit = not self.to_fahrenheit
+
+    def convert(self, text: str) -> str:
+        try:
+            value = float(text.strip())
+        except ValueError:  # the window shows a message instead of crashing
+            return "not a number"
+        if self.to_fahrenheit:
+            return f"{value:g} C = {value * 9 / 5 + 32:.1f} F"
+        return f"{value:g} F = {(value - 32) * 5 / 9:.1f} C"
+
+
+def check_temperature_model() -> None:
+    report("4. TemperatureModel", EXERCISES["test_temperature_model"],
+           TemperatureModel)
+
+
 def main() -> None:
     check_turn_angle()
     check_square_path()
     check_bounding_box()
+    check_temperature_model()
 
 
 if __name__ == "__main__":
