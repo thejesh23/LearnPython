@@ -18,6 +18,7 @@ import tempfile
 import threading
 import time
 import urllib.request
+import urllib.robotparser
 from collections import deque
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -160,6 +161,22 @@ def crawl_demo() -> None:
             print(f"visited {page.removeprefix(base)}")
 
 
+def robots_demo() -> None:
+    with serve_site() as base:
+        robots = urllib.robotparser.RobotFileParser(base + "robots.txt")
+        robots.read()
+        for path in ("index.html", "private/secret.html"):
+            ok = robots.can_fetch(USER_AGENT, base + path)
+            print(f"can fetch {path}? {ok}")
+
+        def polite(url: str) -> bool:
+            return url.startswith(base) and robots.can_fetch(USER_AGENT, url)
+
+        for page in crawl(base + "index.html", limit=10, allowed=polite):
+            print(f"polite crawl visited {page.removeprefix(base)}")
+    print("Politeness: obey robots.txt, identify yourself, go slowly, cache.")
+
+
 def main() -> None:
     server_demo()
     print()
@@ -168,6 +185,8 @@ def main() -> None:
     extract_demo()
     print()
     crawl_demo()
+    print()
+    robots_demo()
 
 
 if __name__ == "__main__":
