@@ -20,8 +20,10 @@ import urllib.request
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from functools import partial
+from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urljoin
 
 
 SITE = {
@@ -90,10 +92,52 @@ def fetch_demo() -> None:
         print(f"index.html: {body}")
 
 
+class LinkParser(HTMLParser):
+    def __init__(self, base_url: str) -> None:
+        super().__init__()
+        self.base_url = base_url
+        self.links: list[str] = []
+        self.title = ""
+        self._in_h1 = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        href = dict(attrs).get("href")
+        if tag == "a" and href:
+            # Relative links ("a.html") become absolute URLs.
+            self.links.append(urljoin(self.base_url, href))
+        self._in_h1 = tag == "h1"
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "h1":
+            self._in_h1 = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_h1:
+            self.title += data
+
+
+def page_links(url: str, body: str) -> tuple[str, list[str]]:
+    parser = LinkParser(url)
+    parser.feed(body)
+    parser.close()
+    return parser.title, parser.links
+
+
+def extract_demo() -> None:
+    with serve_site() as base:
+        url = base + "a.html"
+        title, links = page_links(url, fetch(url))
+        print(f"title: {title}")
+        for link in links:
+            print(f"  -> {link.removeprefix(base)}")
+
+
 def main() -> None:
     server_demo()
     print()
     fetch_demo()
+    print()
+    extract_demo()
 
 
 if __name__ == "__main__":
