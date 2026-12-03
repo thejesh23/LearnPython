@@ -12,6 +12,7 @@ html.escape() and html.unescape() convert between text and safe HTML.
 """
 
 
+import html
 from html.parser import HTMLParser
 
 
@@ -87,10 +88,22 @@ def outline_demo() -> None:
     print(f"text: {' '.join(parser.words)}")
 
 
+def entities_demo() -> None:
+    # By default (convert_charrefs=True) the parser decodes &amp; and friends
+    # before handle_data sees the text.
+    parser = OutlineParser()
+    parser.feed("<p>Fish &amp; chips &lt;3 caf&eacute; &#8364;5</p>")
+    print(f"parsed text: {parser.words}")
+    # html.unescape does the same for a string you already have.
+    print(f"unescape: {html.unescape('a &lt; b &amp;&amp; c &gt; d')}")
+
+
 def main() -> None:
     links_demo()
     print()
     outline_demo()
+    print()
+    entities_demo()
 
 
 if __name__ == "__main__":
