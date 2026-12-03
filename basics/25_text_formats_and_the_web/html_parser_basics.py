@@ -111,6 +111,16 @@ def malformed_demo() -> None:
     print("HTMLParser is forgiving, not validating: check what you extract.")
 
 
+def escape_demo() -> None:
+    # Text from users must be escaped before it goes into HTML you produce,
+    # or <script> tags in it would run in the reader's browser.
+    comment = 'I <3 "tomatoes" & <script>alert(1)</script>'
+    safe = html.escape(comment)  # quote=True also escapes " and '
+    print(f"escaped: {safe}")
+    print(f"<li>{safe}</li>")
+    print(f"round trip ok: {html.unescape(safe) == comment}")
+
+
 def main() -> None:
     links_demo()
     print()
@@ -119,6 +129,8 @@ def main() -> None:
     entities_demo()
     print()
     malformed_demo()
+    print()
+    escape_demo()
 
 
 if __name__ == "__main__":
