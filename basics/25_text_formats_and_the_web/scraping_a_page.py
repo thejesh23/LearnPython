@@ -16,7 +16,9 @@ robots.txt, send an honest User-Agent, wait between requests, and cache.
 
 import tempfile
 import threading
+import time
 import urllib.request
+from collections import deque
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from functools import partial
@@ -132,12 +134,40 @@ def extract_demo() -> None:
             print(f"  -> {link.removeprefix(base)}")
 
 
+def crawl(start: str, limit: int, allowed: Callable[[str], bool]) -> list[str]:
+    """Visit pages breadth-first from start, at most limit pages."""
+    seen = {start}
+    queue = deque([start])
+    visited: list[str] = []
+    while queue and len(visited) < limit:
+        url = queue.popleft()           # oldest first = breadth-first
+        if not allowed(url):
+            continue
+        title, links = page_links(url, fetch(url))
+        visited.append(f"{url} ({title})")
+        for link in links:
+            if link not in seen:
+                seen.add(link)
+                queue.append(link)
+        time.sleep(0.01)  # be polite: real crawlers wait a second or more
+    return visited
+
+
+def crawl_demo() -> None:
+    with serve_site() as base:
+        same_site = lambda url: url.startswith(base)  # noqa: E731
+        for page in crawl(base + "index.html", limit=10, allowed=same_site):
+            print(f"visited {page.removeprefix(base)}")
+
+
 def main() -> None:
     server_demo()
     print()
     fetch_demo()
     print()
     extract_demo()
+    print()
+    crawl_demo()
 
 
 if __name__ == "__main__":
