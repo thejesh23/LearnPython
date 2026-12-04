@@ -10,7 +10,9 @@ This file only builds messages. Sending them is in sending_email_smtplib.py.
 
 
 from datetime import datetime, timezone
+from email import policy
 from email.message import EmailMessage
+from email.parser import BytesParser
 from email.utils import format_datetime, make_msgid
 
 
@@ -71,12 +73,30 @@ def attachment_demo() -> None:
         print(f"  {part.get_content_type():<26} {name or ''}")
 
 
+def parse_demo() -> None:
+    raw = attachment_message().as_bytes()  # what would travel over the wire
+    print(f"raw message: {len(raw)} bytes")
+    # policy.default gives back EmailMessage objects with the modern API.
+    message = BytesParser(policy=policy.default).parsebytes(raw)
+    print(f"from: {message['From']}, subject: {message['Subject']}")
+    body = message.get_body(preferencelist=("plain",))
+    print(f"plain body first line: {body.get_content().splitlines()[0]}")
+    html = message.get_body(preferencelist=("html",))
+    print(f"html body: {html.get_content().strip()[:30]}...")
+    for part in message.iter_attachments():
+        data = part.get_content()
+        size = len(data.encode() if isinstance(data, str) else data)
+        print(f"attachment {part.get_filename()}: {size} bytes")
+
+
 def main() -> None:
     headers_demo()
     print()
     alternative_demo()
     print()
     attachment_demo()
+    print()
+    parse_demo()
 
 
 if __name__ == "__main__":
