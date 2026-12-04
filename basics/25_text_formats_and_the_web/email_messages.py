@@ -53,10 +53,30 @@ def alternative_demo() -> None:
         print(f"  part: {part.get_content_type()}")
 
 
+def attachment_message() -> EmailMessage:
+    message = alternative_message()
+    csv_text = "plant,count\ntomato,6\nbasil,12\n"
+    message.add_attachment(csv_text.encode(), maintype="text", subtype="csv",
+                           filename="plants.csv")
+    message.add_attachment(bytes(range(8)), maintype="application",
+                           subtype="octet-stream", filename="data.bin")
+    return message
+
+
+def attachment_demo() -> None:
+    message = attachment_message()
+    print(f"content type: {message.get_content_type()}")
+    for part in message.walk():
+        name = part.get_filename()
+        print(f"  {part.get_content_type():<26} {name or ''}")
+
+
 def main() -> None:
     headers_demo()
     print()
     alternative_demo()
+    print()
+    attachment_demo()
 
 
 if __name__ == "__main__":
