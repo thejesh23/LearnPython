@@ -47,10 +47,26 @@ def find_demo() -> None:
     print(f"every title: {titles}")
 
 
+def xpath_demo() -> None:
+    # ElementTree supports a small subset of XPath.
+    root = ET.fromstring(LIBRARY)
+    queries = [
+        ".//title",                 # titles at any depth
+        "book[@lang='fr']/title",   # filter on an attribute value
+        "*[year='1984']/title",     # filter on a child's text
+        "book[2]/author",           # position (1-based)
+    ]
+    for query in queries:
+        found = [element.text for element in root.findall(query)]
+        print(f"{query:<26} -> {found}")
+
+
 def main() -> None:
     parse_demo()
     print()
     find_demo()
+    print()
+    xpath_demo()
 
 
 if __name__ == "__main__":
