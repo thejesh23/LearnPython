@@ -36,8 +36,27 @@ def headers_demo() -> None:
     print(f"make_msgid(domain=...) ends with: {make_msgid(domain='example.com')[-13:]}")
 
 
+def alternative_message() -> EmailMessage:
+    message = simple_message()
+    # Add an HTML version; mail clients show the best one they can display.
+    message.add_alternative(
+        "<p>Hi both,</p><p>We meet at <b>10am</b> by the shed.</p>",
+        subtype="html",
+    )
+    return message
+
+
+def alternative_demo() -> None:
+    message = alternative_message()
+    print(f"content type: {message.get_content_type()}")
+    for part in message.iter_parts():
+        print(f"  part: {part.get_content_type()}")
+
+
 def main() -> None:
     headers_demo()
+    print()
+    alternative_demo()
 
 
 if __name__ == "__main__":
