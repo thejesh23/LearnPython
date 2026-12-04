@@ -61,12 +61,25 @@ def xpath_demo() -> None:
         print(f"{query:<26} -> {found}")
 
 
+def build_demo() -> None:
+    root = ET.Element("playlist", name="Morning")
+    for number, (title, seconds) in enumerate([("Intro", 95), ("Sunrise", 241)], 1):
+        track = ET.SubElement(root, "track", number=str(number))
+        ET.SubElement(track, "title").text = title
+        ET.SubElement(track, "seconds").text = str(seconds)
+    root.find("track/title").text = "Intro & Welcome"  # escaped for you
+    ET.indent(root)  # pretty-print in place (Python 3.9+)
+    print(ET.tostring(root, encoding="unicode"))
+
+
 def main() -> None:
     parse_demo()
     print()
     find_demo()
     print()
     xpath_demo()
+    print()
+    build_demo()
 
 
 if __name__ == "__main__":
