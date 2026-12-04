@@ -1,0 +1,44 @@
+"""`email` — building and reading email messages.
+
+An email is plain text with headers on top and a body below. Anything
+richer (an HTML version, attachments) is a MIME "multipart" message: one
+envelope holding several parts. email.message.EmailMessage builds all of
+this for you; email.parser with policy.default reads it back.
+
+This file only builds messages. Sending them is in sending_email_smtplib.py.
+"""
+
+
+from datetime import datetime, timezone
+from email.message import EmailMessage
+from email.utils import format_datetime, make_msgid
+
+
+def simple_message() -> EmailMessage:
+    message = EmailMessage()
+    message["From"] = "Asha <asha@example.com>"
+    message["To"] = "Ben <ben@example.com>, cara@example.com"
+    message["Subject"] = "Garden club on Saturday"
+    # Fixed Date and Message-ID so the output is the same every run.
+    when = datetime(2025, 6, 1, 9, 30, tzinfo=timezone.utc)
+    message["Date"] = format_datetime(when)
+    message["Message-ID"] = "<garden-1@example.com>"
+    message.set_content("Hi both,\n\nWe meet at 10am by the shed.\n\nAsha\n")
+    return message
+
+
+def headers_demo() -> None:
+    message = simple_message()
+    print(message.as_string())
+    print(f"subject: {message['Subject']}")
+    print(f"recipients: {message['To'].addresses}")  # parsed Address objects
+    # Real code lets make_msgid() invent a unique Message-ID.
+    print(f"make_msgid(domain=...) ends with: {make_msgid(domain='example.com')[-13:]}")
+
+
+def main() -> None:
+    headers_demo()
+
+
+if __name__ == "__main__":
+    main()
