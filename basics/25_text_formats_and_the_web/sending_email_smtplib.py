@@ -19,6 +19,7 @@ import socketserver
 import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
+from email.message import EmailMessage
 
 
 class FakeSMTPHandler(socketserver.StreamRequestHandler):
@@ -97,10 +98,36 @@ def raw_demo() -> None:
         print(f"server got data: {mail['data']!r}")
 
 
+def build_message() -> EmailMessage:
+    message = EmailMessage()
+    message["From"] = "Asha <asha@example.com>"
+    message["To"] = "ben@example.com, cara@example.com"
+    message["Subject"] = "Garden club"
+    message.set_content("We meet at 10am by the shed.\n")
+    message.add_alternative("<p>We meet at <b>10am</b>.</p>", subtype="html")
+    return message
+
+
+def send_message_demo() -> None:
+    # send_message() reads From/To from the headers for you.
+    with fake_smtp() as server:
+        host, port = server.server_address
+        with smtplib.SMTP(host, port, timeout=5) as client:
+            refused = client.send_message(build_message())
+            print(f"refused recipients: {refused}")
+        mail = server.received[0]
+        print(f"envelope: {mail['from']} -> {mail['to']}")
+        headers = mail["data"].split("\r\n\r\n", 1)[0].splitlines()
+        for line in headers:
+            print(f"  {line}")
+
+
 def main() -> None:
     server_demo()
     print()
     raw_demo()
+    print()
+    send_message_demo()
 
 
 if __name__ == "__main__":
