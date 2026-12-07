@@ -71,10 +71,24 @@ def visitor_demo() -> None:
     print(f"classes: {classes}")
 
 
+def literal_eval_demo() -> None:
+    # literal_eval accepts only literals: numbers, strings, lists, dicts...
+    for text in ["[1, 2, 3]", "{'debug': True, 'level': 3}", "(1.5, -2j, None)"]:
+        print(f"{text:<30} -> {ast.literal_eval(text)!r}")
+    # eval() would run this; literal_eval refuses it.
+    for dangerous in ["__import__('os').getcwd()", "2 ** 1000000"]:
+        try:
+            ast.literal_eval(dangerous)
+        except ValueError as exc:
+            print(f"refused {dangerous!r}: {type(exc).__name__}")
+
+
 def main() -> None:
     parse_demo()
     print()
     visitor_demo()
+    print()
+    literal_eval_demo()
 
 
 if __name__ == "__main__":
