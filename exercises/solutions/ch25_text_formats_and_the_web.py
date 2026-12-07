@@ -15,6 +15,8 @@ line by line; if the tests pass, it is a valid solution.
 
 
 import runpy
+import xml.etree.ElementTree as ET
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -49,8 +51,18 @@ def check_extract_links() -> None:
     report("1. extract_links", EXERCISES["test_extract_links"], extract_links)
 
 
+def count_tags(xml_text: str) -> dict[str, int]:
+    counts = Counter(element.tag for element in ET.fromstring(xml_text).iter())
+    return dict(sorted(counts.items()))
+
+
+def check_count_tags() -> None:
+    report("2. count_tags", EXERCISES["test_count_tags"], count_tags)
+
+
 def main() -> None:
     check_extract_links()
+    check_count_tags()
 
 
 if __name__ == "__main__":
