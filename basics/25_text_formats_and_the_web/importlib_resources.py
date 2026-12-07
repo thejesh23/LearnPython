@@ -11,7 +11,7 @@ or wheel. importlib.resources asks the import system instead:
 """
 
 
-from importlib.resources import files
+from importlib.resources import as_file, files
 
 
 def stdlib_demo() -> None:
@@ -34,10 +34,21 @@ def read_text_demo() -> None:
         print(f"  | {line}")
 
 
+def as_file_demo() -> None:
+    # Some APIs insist on a real path (a C library, a subprocess). as_file
+    # gives one, extracting to a temporary file first if it has to.
+    note = files("email") / "architecture.rst"
+    with as_file(note) as path:
+        print(f"real path exists: {path.exists()}, suffix: {path.suffix}")
+        print(f"size on disk: {path.stat().st_size > 0}")
+
+
 def main() -> None:
     stdlib_demo()
     print()
     read_text_demo()
+    print()
+    as_file_demo()
 
 
 if __name__ == "__main__":
