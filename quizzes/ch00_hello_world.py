@@ -162,6 +162,46 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '3',
+            '1 + 2',
+            '12',
+        ),
+        answer=0,
+        explain='print evaluates the expression first and prints the result.',
+        code=(
+            'print(1 + 2)\n'
+        ),
+    ),
+    Question(
+        prompt='How do you run hello_world.py from the repo root?',
+        choices=(
+            'python basics/00_hello_world/hello_world.py',
+            'run hello_world',
+            'import hello_world.py',
+        ),
+        answer=0,
+        explain='You pass the file path to the python command.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '',
+            'None',
+            'an error',
+        ),
+        answer=0,
+        explain='print() with no arguments prints just an empty line.',
+        code=(
+            'print()\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
