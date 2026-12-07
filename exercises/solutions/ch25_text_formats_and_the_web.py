@@ -85,11 +85,24 @@ def check_parse_setting() -> None:
     report("4. parse_setting", EXERCISES["test_parse_setting"], parse_setting)
 
 
+def function_names(source: str) -> list[str]:
+    defs = [
+        node for node in ast.walk(ast.parse(source))
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    ]
+    return [node.name for node in sorted(defs, key=lambda node: node.lineno)]
+
+
+def check_function_names() -> None:
+    report("5. function_names", EXERCISES["test_function_names"], function_names)
+
+
 def main() -> None:
     check_extract_links()
     check_count_tags()
     check_make_email()
     check_parse_setting()
+    check_function_names()
 
 
 if __name__ == "__main__":
