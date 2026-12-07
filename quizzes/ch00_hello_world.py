@@ -118,6 +118,50 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='Why do lesson files use if __name__ == "__main__":?',
+        choices=(
+            'It makes the file run faster',
+            (
+                'The code under it runs only when the file is run directly, not when '
+                'imported'
+            ),
+            'Python refuses to run files without it',
+        ),
+        answer=1,
+        explain=(
+            'When a file is imported, __name__ is the module name, so the guarded code '
+            'is skipped.'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '1 2',
+            '12',
+            '1\n2',
+        ),
+        answer=1,
+        explain="end='' stops print from adding a newline after the first call.",
+        code=(
+            'print(1, end="")\n'
+            'print(2)\n'
+        ),
+    ),
+    Question(
+        prompt='What is the triple-quoted string at the top of a file called?',
+        choices=(
+            'a module docstring',
+            'a comment block',
+            'a header import',
+        ),
+        answer=0,
+        explain='A string as the first statement of a module becomes its docstring.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
