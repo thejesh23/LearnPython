@@ -81,8 +81,37 @@ def check_extract_links() -> None:
     report("1. extract_links", test_extract_links, extract_links)
 
 
+# --- Exercise 2 -------------------------------------------------------------
+
+def count_tags(xml_text: str) -> dict[str, int]:
+    """Count every element in an XML document by tag, the root included.
+
+    xml.etree.ElementTree.fromstring plus Element.iter() visit every element
+    at any depth. Return a plain dict sorted by tag name.
+
+    >>> count_tags("<a><b/><b><c/></b></a>")
+    {'a': 1, 'b': 2, 'c': 1}
+    """
+    raise NotImplementedError
+
+
+def test_count_tags(impl: Callable[[str], dict[str, int]]) -> None:
+    got = impl("<a><b/><b><c/></b></a>")
+    assert got == {"a": 1, "b": 2, "c": 1}, f"got {got}"
+    assert list(got) == ["a", "b", "c"], "keys should be sorted by tag"
+    xml = "<r><item><item><item/></item></item><note>hi</note></r>"
+    got = impl(xml)
+    assert got == {"item": 3, "note": 1, "r": 1}, f"for {xml!r} got {got}"
+    assert impl("<solo/>") == {"solo": 1}, "a lone root counts once"
+
+
+def check_count_tags() -> None:
+    report("2. count_tags", test_count_tags, count_tags)
+
+
 def main() -> None:
     check_extract_links()
+    check_count_tags()
 
 
 if __name__ == "__main__":
