@@ -3,7 +3,7 @@
 Every `.py` file in this repo, grouped by category. Any file can be run with `python3 <path>`.
 Packages (folders with a `__main__.py`) are run with `python3 -m <dotted.path>`.
 
-_523 runnable samples across 58 directories._
+_532 runnable samples across 59 directories._
 
 ## advanced
 - [argparse_cli](advanced/argparse_cli.py)
@@ -263,6 +263,15 @@ _523 runnable samples across 58 directories._
 - [turtle_first_steps](basics/24_gui_and_graphics/turtle_first_steps.py)
 - [turtle_patterns](basics/24_gui_and_graphics/turtle_patterns.py)
 
+## basics/25_text_formats_and_the_web
+- [ast_basics](basics/25_text_formats_and_the_web/ast_basics.py)
+- [email_messages](basics/25_text_formats_and_the_web/email_messages.py)
+- [html_parser_basics](basics/25_text_formats_and_the_web/html_parser_basics.py)
+- [importlib_resources](basics/25_text_formats_and_the_web/importlib_resources.py)
+- [scraping_a_page](basics/25_text_formats_and_the_web/scraping_a_page.py)
+- [sending_email_smtplib](basics/25_text_formats_and_the_web/sending_email_smtplib.py)
+- [xml_etree_basics](basics/25_text_formats_and_the_web/xml_etree_basics.py)
+
 ## bit_manipulation
 - [bit_basics](bit_manipulation/bit_basics.py)
 - [bit_kit](bit_manipulation/bit_kit/) (package)
@@ -400,6 +409,7 @@ _523 runnable samples across 58 directories._
 - [ch22_packaging_and_projects](exercises/ch22_packaging_and_projects.py)
 - [ch23_whats_new_in_python](exercises/ch23_whats_new_in_python.py)
 - [ch24_gui_and_graphics](exercises/ch24_gui_and_graphics.py)
+- [ch25_text_formats_and_the_web](exercises/ch25_text_formats_and_the_web.py)
 
 ## exercises/solutions
 - [ch01_variables](exercises/solutions/ch01_variables.py)
@@ -426,6 +436,7 @@ _523 runnable samples across 58 directories._
 - [ch22_packaging_and_projects](exercises/solutions/ch22_packaging_and_projects.py)
 - [ch23_whats_new_in_python](exercises/solutions/ch23_whats_new_in_python.py)
 - [ch24_gui_and_graphics](exercises/solutions/ch24_gui_and_graphics.py)
+- [ch25_text_formats_and_the_web](exercises/solutions/ch25_text_formats_and_the_web.py)
 
 ## geometry
 - [closest_pair](geometry/closest_pair.py)
