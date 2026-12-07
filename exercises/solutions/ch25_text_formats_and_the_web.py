@@ -17,6 +17,7 @@ line by line; if the tests pass, it is a valid solution.
 import runpy
 import xml.etree.ElementTree as ET
 from collections import Counter
+from email.message import EmailMessage
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -60,9 +61,23 @@ def check_count_tags() -> None:
     report("2. count_tags", EXERCISES["test_count_tags"], count_tags)
 
 
+def make_email(sender: str, to: list[str], subject: str, body: str) -> EmailMessage:
+    message = EmailMessage()
+    message["From"] = sender
+    message["To"] = ", ".join(to)
+    message["Subject"] = subject
+    message.set_content(body)
+    return message
+
+
+def check_make_email() -> None:
+    report("3. make_email", EXERCISES["test_make_email"], make_email)
+
+
 def main() -> None:
     check_extract_links()
     check_count_tags()
+    check_make_email()
 
 
 if __name__ == "__main__":
