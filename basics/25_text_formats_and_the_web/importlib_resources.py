@@ -1,0 +1,33 @@
+"""`importlib.resources` — reading data files that ship inside a package.
+
+A package often needs non-code files: templates, word lists, sample data.
+Building paths from __file__ breaks when the package is installed as a zip
+or wheel. importlib.resources asks the import system instead:
+
+    files("pkg")                    a Traversable for the package folder
+    files("pkg") / "data.txt"       a file inside it
+    .read_text() / .read_bytes()    read it
+    as_file(resource)               a real filesystem path, when you need one
+"""
+
+
+from importlib.resources import files
+
+
+def stdlib_demo() -> None:
+    package = files("email")  # any importable package works
+    data_files = sorted(
+        item.name for item in package.iterdir()
+        if not item.name.endswith(".py") and item.name != "__pycache__"
+    )
+    print(f"non-code entries in the email package: {data_files}")
+    python_files = sum(1 for item in package.iterdir() if item.name.endswith(".py"))
+    print(f"plus {python_files} .py modules")
+
+
+def main() -> None:
+    stdlib_demo()
+
+
+if __name__ == "__main__":
+    main()
