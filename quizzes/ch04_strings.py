@@ -168,6 +168,59 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "['a', 'b', 'c']",
+            'a b c',
+            "['a b c']",
+        ),
+        answer=0,
+        explain='split() with no argument splits on runs of whitespace.',
+        code=(
+            'print("a  b c".split())\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '4 4',
+            '4 5',
+            '5 5',
+        ),
+        answer=1,
+        explain='len counts characters; UTF-8 needs 2 bytes for é.',
+        code=(
+            'w = "café"\n'
+            'print(len(w), len(w.encode()))\n'
+        ),
+    ),
+    Question(
+        prompt='Why can\'t you do s[0] = "P" on a string?',
+        choices=(
+            'Strings are immutable',
+            'Index 0 is reserved',
+            'You must use s.set(0)',
+        ),
+        answer=0,
+        explain='Build a new string instead, e.g. "P" + s[1:].',
+    ),
+    Question(
+        prompt='What does a raw string r"\\n" contain?',
+        choices=(
+            'a newline',
+            'a backslash and an n',
+            'nothing',
+        ),
+        answer=1,
+        explain=(
+            'Raw strings keep backslashes as-is, handy for regex and Windows paths.'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
