@@ -125,6 +125,49 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[1, 2, 3]',
+            '{1, 2, 3}',
+            '[1, 2, 2, 3]',
+        ),
+        answer=0,
+        explain='A set drops duplicates; sorted turns it back into a list.',
+        code=(
+            'print(sorted({3, 1, 2, 2}))\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '{2}',
+            '{1, 2, 3}',
+            '{1, 3}',
+        ),
+        answer=0,
+        explain='& is set intersection.',
+        code=(
+            'print({1, 2} & {2, 3})\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[0, 4, 16]',
+            '[0, 1, 4, 9, 16]',
+            '[4, 16]',
+        ),
+        answer=0,
+        explain='The if filters to even x before squaring.',
+        code=(
+            'print([x * x for x in range(5) if x % 2 == 0])\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
