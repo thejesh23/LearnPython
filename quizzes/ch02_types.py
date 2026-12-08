@@ -160,6 +160,47 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "<class 'str'>",
+            "<class 'int'>",
+            'str',
+        ),
+        answer=0,
+        explain='input-like text stays a str until you convert it.',
+        code=(
+            'print(type("42"))\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '1/2',
+            '0.5',
+            'Fraction(1, 2)',
+        ),
+        answer=0,
+        explain='Fraction keeps exact ratios and prints as numerator/denominator.',
+        code=(
+            'from fractions import Fraction\n'
+            'print(Fraction(1, 4) + Fraction(1, 4))\n'
+        ),
+    ),
+    Question(
+        prompt='What do type hints like def f(x: int) -> str do at run time?',
+        choices=(
+            'Raise an error on the wrong type',
+            'Nothing; they are notes for tools and readers',
+            'Convert the argument to int',
+        ),
+        answer=1,
+        explain='Python does not enforce hints; type checkers like mypy read them.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
