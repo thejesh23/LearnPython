@@ -123,6 +123,51 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '3.14',
+            '3.14159',
+            '3.1',
+        ),
+        answer=0,
+        explain=':.2f formats with two decimal places.',
+        code=(
+            'pi = 3.14159\n'
+            'print(f"{pi:.2f}")\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'x=5',
+            '5',
+            'x',
+        ),
+        answer=0,
+        explain='f"{x=}" prints the expression text and its value.',
+        code=(
+            'x = 5\n'
+            'print(f"{x=}")\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'a,b,c',
+            'abc',
+            "['a', 'b', 'c']",
+        ),
+        answer=0,
+        explain='join puts the separator between the items.',
+        code=(
+            'print(",".join(["a", "b", "c"]))\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
