@@ -169,6 +169,49 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'True',
+            'False',
+        ),
+        answer=0,
+        explain='`in` on a dict checks its keys.',
+        code=(
+            'print("a" in {"a": 1})\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '3',
+            'None',
+            'True',
+        ),
+        answer=0,
+        explain='The walrus := assigns and also returns the value.',
+        code=(
+            'if (n := len([1, 2, 3])) > 2:\n'
+            '    print(n)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '14',
+            '20',
+            '10',
+        ),
+        answer=0,
+        explain='* binds tighter than +.',
+        code=(
+            'print(2 + 3 * 4)\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
