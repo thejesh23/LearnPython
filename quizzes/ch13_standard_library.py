@@ -131,6 +131,52 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '8',
+            '16',
+            '6',
+        ),
+        answer=0,
+        explain='partial fixes exp=3, so square(2) is pow(2, 3).',
+        code=(
+            'from functools import partial\n'
+            'cube = partial(pow, exp=3)\n'
+            'print(cube(2))\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '2024-03-01',
+            '2024-02-29',
+            '2024-02-30',
+        ),
+        answer=0,
+        explain='2024 is a leap year: Feb 28 + 2 days is March 1.',
+        code=(
+            'from datetime import date, timedelta\n'
+            'print(date(2024, 2, 28) + timedelta(days=2))\n'
+        ),
+    ),
+    Question(
+        prompt="Which call turns the text '2024-05-06' into a date?",
+        choices=(
+            "date.fromisoformat('2024-05-06')",
+            "date('2024-05-06')",
+            "date.parse('2024-05-06')",
+        ),
+        answer=0,
+        explain=(
+            'fromisoformat reads ISO 8601 text; the date() '
+            'constructor wants numbers.'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
