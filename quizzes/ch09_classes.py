@@ -188,6 +188,60 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What is the first parameter of a @classmethod?',
+        choices=(
+            'self',
+            'cls, the class',
+            'nothing',
+        ),
+        answer=1,
+        explain=(
+            'classmethods get the class, which makes them good alternate constructors.'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'RED 1',
+            'Color.RED 1',
+            '1 RED',
+        ),
+        answer=0,
+        explain='Enum members have a .name and a .value.',
+        code=(
+            'from enum import Enum\n'
+            'class Color(Enum):\n'
+            '    RED = 1\n'
+            'print(Color.RED.name, Color.RED.value)\n'
+        ),
+    ),
+    Question(
+        prompt='If you define __eq__ but not __hash__, what happens?',
+        choices=(
+            'Instances become unhashable',
+            'Hashing uses __eq__',
+            'Nothing changes',
+        ),
+        answer=0,
+        explain=(
+            'Python sets __hash__ to None so equal objects never hash differently.'
+        ),
+    ),
+    Question(
+        prompt='What does __slots__ do?',
+        choices=(
+            'Fixes the allowed attributes and saves memory',
+            'Makes the class immutable',
+            'Adds slots to a list',
+        ),
+        answer=0,
+        explain='Instances get no __dict__, only the named slots.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
