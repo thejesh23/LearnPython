@@ -168,6 +168,56 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'enter\nbody\nexit',
+            'body',
+            'enter\nexit',
+        ),
+        answer=0,
+        explain='@contextmanager runs code before and after the yield.',
+        code=(
+            'from contextlib import contextmanager\n'
+            '@contextmanager\n'
+            'def tag():\n'
+            "    print('enter')\n"
+            '    yield\n'
+            "    print('exit')\n"
+            'with tag():\n'
+            "    print('body')\n"
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'ok',
+            'an error',
+            '',
+        ),
+        answer=0,
+        explain='suppress swallows the listed exception.',
+        code=(
+            'from contextlib import suppress\n'
+            'with suppress(KeyError):\n'
+            "    {}['x']\n"
+            "print('ok')\n"
+        ),
+    ),
+    Question(
+        prompt='Which stdlib module reads TOML config files?',
+        choices=(
+            'tomllib',
+            'configparser',
+            'toml',
+        ),
+        answer=0,
+        explain='tomllib (3.11+) parses TOML; configparser handles INI files.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
