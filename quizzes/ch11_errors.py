@@ -178,6 +178,57 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '2',
+            '1',
+            'an error',
+        ),
+        answer=0,
+        explain='except* lets you handle each kind of error inside an ExceptionGroup.',
+        code=(
+            'n = 0\n'
+            'try:\n'
+            "    raise ExceptionGroup('g', [ValueError(), ValueError()])\n"
+            'except* ValueError as eg:\n'
+            '    n = len(eg.exceptions)\n'
+            'print(n)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '1',
+            '0',
+            'an error',
+        ),
+        answer=0,
+        explain=(
+            'catch_warnings(record=True) collects warnings instead of printing them.'
+        ),
+        code=(
+            'import warnings\n'
+            'with warnings.catch_warnings(record=True) as w:\n'
+            "    warnings.simplefilter('always')\n"
+            "    warnings.warn('old', DeprecationWarning)\n"
+            'print(len(w))\n'
+        ),
+    ),
+    Question(
+        prompt='What does breakpoint() do?',
+        choices=(
+            'Starts the pdb debugger at that line',
+            'Stops the program for good',
+            'Prints a traceback',
+        ),
+        answer=0,
+        explain='It drops into pdb so you can inspect variables.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
