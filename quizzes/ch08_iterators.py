@@ -168,6 +168,51 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[0, 1, 2]',
+            '[0, 1, 2, 3, ...]',
+            'an error',
+        ),
+        answer=0,
+        explain='islice takes a finite slice of an infinite iterator.',
+        code=(
+            'from itertools import count, islice\n'
+            'print(list(islice(count(), 3)))\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "[('a', 2), ('b', 1)]",
+            "[('a', 1), ('b', 1), ('a', 1)]",
+            "[('a', 3)]",
+        ),
+        answer=0,
+        explain='groupby groups consecutive equal items.',
+        code=(
+            'from itertools import groupby\n'
+            'print([(k, len(list(g))) for k, g in groupby("aab")])\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '14',
+            '[0, 1, 4, 9]',
+            '30',
+        ),
+        answer=0,
+        explain='A generator expression feeds sum lazily: 0 + 1 + 4 + 9.',
+        code=(
+            'print(sum(x * x for x in range(4)))\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
