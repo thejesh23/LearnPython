@@ -177,6 +177,48 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "['12', '7']",
+            "['1', '2', '7']",
+            "['12']",
+        ),
+        answer=0,
+        explain='\\d+ matches runs of one or more digits.',
+        code="import re\nprint(re.findall(r'\\d+', 'a12b7'))\n",
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'None',
+            '<re.Match ...>',
+            "'cat'",
+        ),
+        answer=0,
+        explain=(
+            're.match only matches at the start of the string; use '
+            're.search to look anywhere.'
+        ),
+        code="import re\nprint(re.match('cat', 'a cat'))\n",
+    ),
+    Question(
+        prompt='Why prefer logging over print for diagnostics?',
+        choices=(
+            'Levels and handlers let you filter and route messages',
+            'It is faster to type',
+            'print cannot write to stderr',
+        ),
+        answer=0,
+        explain=(
+            'You can turn DEBUG on or off, add timestamps and send '
+            'output to files without touching the call sites.'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
