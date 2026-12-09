@@ -172,6 +172,49 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[0, 1, 2]',
+            '[]',
+            'an error',
+        ),
+        answer=0,
+        explain='async for consumes an async generator.',
+        code=(
+            'import asyncio\n'
+            'async def gen():\n'
+            '    for i in range(3):\n'
+            '        yield i\n'
+            'async def main():\n'
+            '    return [i async for i in gen()]\n'
+            'print(asyncio.run(main()))\n'
+        ),
+    ),
+    Question(
+        prompt='How do you run blocking code without freezing the loop?',
+        choices=(
+            'await asyncio.to_thread(fn)',
+            'call fn() directly',
+            'asyncio.block(fn)',
+        ),
+        answer=0,
+        explain='to_thread runs it in a worker thread and awaits the result.',
+    ),
+    Question(
+        prompt='What exception does a task see when it is cancelled?',
+        choices=(
+            'asyncio.CancelledError',
+            'KeyboardInterrupt',
+            'TimeoutError',
+        ),
+        answer=0,
+        explain='cancel() raises CancelledError inside the task at its next await.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
