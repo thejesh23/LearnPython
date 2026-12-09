@@ -182,6 +182,58 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '42',
+            'None',
+            '<Mock ...>',
+        ),
+        answer=0,
+        explain='Setting return_value decides what calling the mock gives back.',
+        code=(
+            'from unittest.mock import Mock\n'
+            'm = Mock(return_value=42)\n'
+            "print(m('anything'))\n"
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'True',
+            'False',
+            'AttributeError',
+        ),
+        answer=0,
+        explain=(
+            'Mocks record their calls, so assert_called_once_with '
+            'passes silently and we print True.'
+        ),
+        code=(
+            'from unittest.mock import Mock\n'
+            'm = Mock()\n'
+            "m.send('hi')\n"
+            "m.send.assert_called_once_with('hi')\n"
+            'print(m.send.called)\n'
+        ),
+    ),
+    Question(
+        prompt='Where should mock.patch point?',
+        choices=(
+            'At the name where it is looked up',
+            'At the module where it is defined',
+            'Anywhere, it patches every copy',
+        ),
+        answer=0,
+        explain=(
+            'patch replaces one name in one namespace; patch where '
+            'the code under test finds it.'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
