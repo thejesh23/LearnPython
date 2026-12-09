@@ -120,6 +120,54 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[0, 1, 2]',
+            '[1, 2, 3]',
+            '<generator>',
+        ),
+        answer=0,
+        explain='yield hands out one value each time the generator resumes.',
+        code=(
+            'def count(n):\n'
+            '    i = 0\n'
+            '    while i < n:\n'
+            '        yield i\n'
+            '        i += 1\n'
+            'print(list(count(3)))\n'
+        ),
+    ),
+    Question(
+        prompt="When does a generator function's body start running?",
+        choices=(
+            'When you call it',
+            'On the first next()',
+            'When the module loads',
+        ),
+        answer=1,
+        explain='Calling it just creates the generator object; work is lazy.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[1, 2, 3, 4]',
+            '[[1, 2], [3, 4]]',
+            '[1, 2]',
+        ),
+        answer=0,
+        explain='yield from passes along every value of the inner iterable.',
+        code=(
+            'def flat(rows):\n'
+            '    for row in rows:\n'
+            '        yield from row\n'
+            'print(list(flat([[1, 2], [3, 4]])))\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
