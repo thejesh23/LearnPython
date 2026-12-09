@@ -130,6 +130,54 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'bad age: -1',
+            'ValueError',
+            '-1',
+        ),
+        answer=0,
+        explain='str(exc) gives the message passed to the exception.',
+        code=(
+            'try:\n'
+            "    raise ValueError('bad age: -1')\n"
+            'except ValueError as e:\n'
+            '    print(e)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'True',
+            'False',
+        ),
+        answer=0,
+        explain=(
+            'Custom exceptions inherit, so catching the base catches the subclass.'
+        ),
+        code=(
+            'class AppError(Exception):\n'
+            '    pass\n'
+            'class NotFound(AppError):\n'
+            '    pass\n'
+            'print(issubclass(NotFound, AppError))\n'
+        ),
+    ),
+    Question(
+        prompt='What does raise NewError(...) from err do?',
+        choices=(
+            'Records err as the cause in the traceback',
+            'Hides err completely',
+            'Raises both at once',
+        ),
+        answer=0,
+        explain='It sets __cause__ so the chain is shown.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
