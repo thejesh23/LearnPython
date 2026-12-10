@@ -150,6 +150,52 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'abc',
+            "['a', 'b', 'c']",
+            'a b c',
+        ),
+        answer=0,
+        explain=(
+            'str.join builds one string in a single pass, faster '
+            'than += in a loop.'
+        ),
+        code="print(''.join(['a', 'b', 'c']))\n",
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[1, 2, 3]',
+            '[3, 1, 2]',
+            'None',
+        ),
+        answer=0,
+        explain='heapq keeps a min-heap; nsmallest gives the n smallest in order.',
+        code='import heapq\nprint(heapq.nsmallest(3, [5, 3, 1, 2, 4]))\n',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'True',
+            'False',
+            'TypeError',
+        ),
+        answer=0,
+        explain=(
+            'A generator expression produces the same total without'
+            ' building a list.'
+        ),
+        code=(
+            'print(sum(n * n for n in range(10)) == sum([n * n for '
+            'n in range(10)])) '
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
