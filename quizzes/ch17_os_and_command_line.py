@@ -120,6 +120,57 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='Which call runs a program and captures its output safely?',
+        choices=(
+            'subprocess.run([...], capture_output=True, text=True)',
+            "os.system('...')",
+            "exec('...')",
+        ),
+        answer=0,
+        explain=(
+            'A list of arguments avoids the shell; capture_output '
+            'gives you stdout/stderr.'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'hi',
+            "b'hi'",
+            '0',
+        ),
+        answer=0,
+        explain='text=True decodes stdout to str; strip removes the newline.',
+        code=(
+            'import subprocess, sys\n'
+            'r = subprocess.run([sys.executable, \'-c\', \'print("hi")\'],\n'
+            '                   capture_output=True, text=True)\n'
+            'print(r.stdout.strip())\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'report.txt .txt report',
+            'report .txt report.txt',
+            'txt',
+        ),
+        answer=0,
+        explain=(
+            'Path.name is the last part, suffix the extension, stem'
+            ' the name without it.'
+        ),
+        code=(
+            'from pathlib import Path\n'
+            "p = Path('docs/report.txt')\n"
+            'print(p.name, p.suffix, p.stem)\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
