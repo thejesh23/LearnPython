@@ -167,6 +167,52 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '64',
+            '32',
+            '256',
+        ),
+        answer=0,
+        explain='A SHA-256 digest is 32 bytes, shown as 64 hex characters.',
+        code="import hashlib\nprint(len(hashlib.sha256(b'hi').hexdigest()))\n",
+    ),
+    Question(
+        prompt='Which module should make a password-reset token?',
+        choices=(
+            'secrets',
+            'random',
+            'hashlib',
+        ),
+        answer=0,
+        explain=(
+            'secrets uses a cryptographically strong source; random'
+            ' is predictable.'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'True',
+            'False',
+            'it varies',
+        ),
+        answer=0,
+        explain=(
+            'gzip compression is lossless: decompress gives the '
+            'original bytes back.'
+        ),
+        code=(
+            'import gzip\n'
+            "data = b'abc' * 100\n"
+            'print(gzip.decompress(gzip.compress(data)) == data)\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
