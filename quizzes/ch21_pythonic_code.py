@@ -164,6 +164,41 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does PEP 8 recommend for function names?',
+        choices=(
+            'snake_case',
+            'camelCase',
+            'PascalCase',
+        ),
+        answer=0,
+        explain='Functions and variables are snake_case; classes are PascalCase.',
+    ),
+    Question(
+        prompt='What does `import this` show?',
+        choices=(
+            'The Zen of Python',
+            "Python's license",
+            'The docs',
+        ),
+        answer=0,
+        explain="Tim Peters' 19 aphorisms on Python's design.",
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '3',
+            'None',
+            'KeyError',
+        ),
+        answer=0,
+        explain='dict.get with a default avoids an explicit `if key in d` check.',
+        code="counts = {'a': 3}\nprint(counts.get('a', 0))\n",
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
