@@ -119,6 +119,61 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='Why can `counter += 1` from many threads lose updates?',
+        choices=(
+            'It is read, add, write: another thread can step in between',
+            'Integers are immutable',
+            'Threads copy all globals',
+        ),
+        answer=0,
+        explain='The steps are not atomic; protect them with a Lock.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '4000',
+            'less than 4000',
+            'it varies',
+        ),
+        answer=0,
+        explain='The lock makes each increment atomic, so no update is lost.',
+        code=(
+            'import threading\n'
+            'count = 0\n'
+            'lock = threading.Lock()\n'
+            'def work():\n'
+            '    global count\n'
+            '    for _ in range(1000):\n'
+            '        with lock:\n'
+            '            count += 1\n'
+            'ts = [threading.Thread(target=work) for _ in range(4)]\n'
+            'for t in ts: t.start()\n'
+            'for t in ts: t.join()\n'
+            'print(count)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'a b',
+            'b a',
+            'Empty',
+        ),
+        answer=0,
+        explain='queue.Queue is first in, first out.',
+        code=(
+            'import queue\n'
+            'q = queue.Queue()\n'
+            "q.put('a')\n"
+            "q.put('b')\n"
+            'print(q.get(), q.get())\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
