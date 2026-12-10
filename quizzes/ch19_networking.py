@@ -166,6 +166,44 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt="Which status code means 'not found'?",
+        choices=(
+            '404',
+            '500',
+            '301',
+        ),
+        answer=0,
+        explain='4xx are client errors; 404 means the resource does not exist.',
+    ),
+    Question(
+        prompt='What does urllib.request.urlopen raise for an HTTP 404?',
+        choices=(
+            'urllib.error.HTTPError',
+            'It returns None',
+            'ValueError',
+        ),
+        answer=0,
+        explain='Non-2xx responses raise HTTPError, which you can catch and read.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '2',
+            "'2'",
+            '[1, 2]',
+        ),
+        answer=0,
+        explain='json.loads turns JSON text into Python objects.',
+        code=(
+            'import json\n'
+            'print(json.loads(\'{"items": [1, 2]}\')[\'items\'][1])\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
