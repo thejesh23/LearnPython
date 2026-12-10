@@ -118,6 +118,46 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='Why prefer `python -m pip` over plain `pip`?',
+        choices=(
+            'It uses the pip of the Python you mean',
+            'It is faster',
+            'pip is deprecated',
+        ),
+        answer=0,
+        explain='It avoids installing into a different interpreter by accident.',
+    ),
+    Question(
+        prompt="Which file declares a project's metadata and build system today?",
+        choices=(
+            'pyproject.toml',
+            'setup.cfg only',
+            'requirements.txt',
+        ),
+        answer=0,
+        explain='PEP 517/518/621 put metadata and build backend in pyproject.toml.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'demo 0.1.0',
+            "{'name': 'demo'}",
+            'TOMLDecodeError',
+        ),
+        answer=0,
+        explain='tomllib (3.11+) parses TOML into dicts.',
+        code=(
+            'import tomllib\n'
+            'text = \'[project]\\nname = "demo"\\nversion = "0.1.0"\\n\'\n'
+            "p = tomllib.loads(text)['project']\n"
+            "print(p['name'], p['version'])\n"
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
