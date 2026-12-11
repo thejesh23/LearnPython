@@ -3,7 +3,7 @@
 Every `.py` file in this repo, grouped by category. Any file can be run with `python3 <path>`.
 Packages (folders with a `__main__.py`) are run with `python3 -m <dotted.path>`.
 
-_532 runnable samples across 59 directories._
+_558 runnable samples across 60 directories._
 
 ## advanced
 - [argparse_cli](advanced/argparse_cli.py)
@@ -593,6 +593,34 @@ _532 runnable samples across 59 directories._
 - [game_of_life](puzzles/game_of_life.py)
 - [puzzle_kit](puzzles/puzzle_kit/) (package)
 - [water_jug_and_bfs_puzzles](puzzles/water_jug_and_bfs_puzzles.py)
+
+## quizzes
+- [ch00_hello_world](quizzes/ch00_hello_world.py)
+- [ch01_variables](quizzes/ch01_variables.py)
+- [ch02_types](quizzes/ch02_types.py)
+- [ch03_operators](quizzes/ch03_operators.py)
+- [ch04_strings](quizzes/ch04_strings.py)
+- [ch05_control_flow](quizzes/ch05_control_flow.py)
+- [ch06_functions](quizzes/ch06_functions.py)
+- [ch07_collections](quizzes/ch07_collections.py)
+- [ch08_iterators](quizzes/ch08_iterators.py)
+- [ch09_classes](quizzes/ch09_classes.py)
+- [ch10_async](quizzes/ch10_async.py)
+- [ch11_errors](quizzes/ch11_errors.py)
+- [ch12_modules_io](quizzes/ch12_modules_io.py)
+- [ch13_standard_library](quizzes/ch13_standard_library.py)
+- [ch14_testing](quizzes/ch14_testing.py)
+- [ch15_typing](quizzes/ch15_typing.py)
+- [ch16_threads_and_processes](quizzes/ch16_threads_and_processes.py)
+- [ch17_os_and_command_line](quizzes/ch17_os_and_command_line.py)
+- [ch18_data_and_storage](quizzes/ch18_data_and_storage.py)
+- [ch19_networking](quizzes/ch19_networking.py)
+- [ch20_performance](quizzes/ch20_performance.py)
+- [ch21_pythonic_code](quizzes/ch21_pythonic_code.py)
+- [ch22_packaging_and_projects](quizzes/ch22_packaging_and_projects.py)
+- [ch23_whats_new_in_python](quizzes/ch23_whats_new_in_python.py)
+- [ch24_gui_and_graphics](quizzes/ch24_gui_and_graphics.py)
+- [ch25_text_formats_and_the_web](quizzes/ch25_text_formats_and_the_web.py)
 
 ## recursion
 - [ackermann](recursion/ackermann.py)
