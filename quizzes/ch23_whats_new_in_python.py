@@ -169,6 +169,47 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print (any version)?',
+        choices=(
+            'True',
+            'False',
+            'SyntaxError',
+        ),
+        answer=0,
+        explain='sys.version_info compares like a tuple; the course needs 3.12+.',
+        code='import sys\nprint(sys.version_info >= (3, 12))\n',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'ValueError',
+            'TypeError',
+            'nothing',
+        ),
+        answer=0,
+        explain='The parenthesised form works on every version.',
+        code=(
+            'try:\n'
+            "    int('x')\n"
+            'except (ValueError, TypeError) as e:\n'
+            '    print(type(e).__name__)\n'
+        ),
+    ),
+    Question(
+        prompt="A typo `prinnt('x')` in 3.12+ gives NameError with...",
+        choices=(
+            "A 'Did you mean: print?' suggestion",
+            'Only the line number',
+            'A warning',
+        ),
+        answer=0,
+        explain='Recent versions suggest close names for typos.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
