@@ -134,6 +134,48 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='How does smtplib send an EmailMessage?',
+        choices=(
+            'smtp.send_message(msg)',
+            'msg.send()',
+            'smtplib.mail(msg)',
+        ),
+        answer=0,
+        explain='Connect with SMTP(host), log in if needed, then send_message.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "[1, 'a']",
+            '"[1, \'a\']"',
+            'ValueError',
+        ),
+        answer=0,
+        explain='literal_eval safely evaluates Python literals only.',
+        code='import ast\nprint(ast.literal_eval("[1, \'a\']"))\n',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'ValueError',
+            'it runs the code',
+            'None',
+        ),
+        answer=0,
+        explain='literal_eval refuses calls and names, so it cannot run code.',
+        code=(
+            'import ast\n'
+            'try:\n'
+            '    ast.literal_eval(\'__import__("os")\')\n'
+            'except ValueError:\n'
+            "    print('ValueError')\n"
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
