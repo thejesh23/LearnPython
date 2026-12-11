@@ -145,6 +145,44 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='On a tkinter Canvas, what does create_rectangle return?',
+        choices=(
+            'An integer item id',
+            'A Rectangle widget',
+            'None',
+        ),
+        answer=0,
+        explain='Use the id with coords, move, itemconfig or delete.',
+    ),
+    Question(
+        prompt='In turtle, what do forward(100) then left(90) do?',
+        choices=(
+            'Draw a 100-pixel line, then turn 90 degrees left',
+            'Move to (100, 90)',
+            'Draw a 90-pixel line',
+        ),
+        answer=0,
+        explain='Turtle moves relative to its own heading.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '90.0',
+            '0.0',
+            '-90.0',
+        ),
+        answer=0,
+        explain=(
+            'Pure maths, no window: the heading after a left turn '
+            'of 90 from east.'
+        ),
+        code='import math\nprint(round(math.degrees(math.atan2(1, 0)), 1))\n',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
