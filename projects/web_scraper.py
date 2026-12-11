@@ -32,16 +32,20 @@ import re
 import sys
 import tempfile
 import threading
+import time
+from collections import deque
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass, field
 from functools import partial
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError
-from urllib.parse import urljoin
+from urllib.parse import urldefrag, urljoin, urlsplit
 from urllib.request import build_opener, ProxyHandler, Request
+from urllib.robotparser import RobotFileParser
 
 
 # Flags such as --url are registered here by later stages.
@@ -165,6 +169,77 @@ def parser_demo() -> None:
     print(f"{len(page.words)} words, first five: {page.words[:5]}")
 
 
+@dataclass
+class PageInfo:
+    url: str
+    status: int
+    depth: int
+    title: str = ""
+    words: int = 0
+
+
+@dataclass
+class CrawlResult:
+    pages: list[PageInfo] = field(default_factory=list)
+    broken: list[tuple[str, str]] = field(default_factory=list)  # (from, to)
+    blocked: list[str] = field(default_factory=list)
+    skipped_external: set[str] = field(default_factory=set)
+
+
+def load_robots(base: str) -> RobotFileParser:
+    """Read robots.txt ourselves (through our proxy-free opener) and parse it."""
+    robots = RobotFileParser()
+    status, text = fetch(urljoin(base, "/robots.txt"))
+    robots.parse(text.splitlines() if status == 200 else [])
+    return robots
+
+
+def crawl(
+    start: str, *, max_depth: int = 2, max_pages: int = 10, delay: float = 0.0
+) -> CrawlResult:
+    """Breadth-first crawl of one site, obeying robots.txt and the limits."""
+    host = urlsplit(start).netloc
+    robots = load_robots(start)
+    result = CrawlResult()
+    queue = deque([(start, 0, "")])
+    seen = {start}
+    while queue and len(result.pages) < max_pages:
+        url, depth, came_from = queue.popleft()
+        if not robots.can_fetch(USER_AGENT, url):
+            result.blocked.append(urlsplit(url).path)
+            continue
+        if result.pages and delay:
+            time.sleep(delay)  # be gentle with real servers
+        status, html = fetch(url)
+        info = PageInfo(url, status, depth)
+        result.pages.append(info)
+        if status != 200:
+            result.broken.append((urlsplit(came_from).path, urlsplit(url).path))
+            continue
+        page = parse(html)
+        info.title, info.words = page.title, len(page.words)
+        if depth == max_depth:
+            continue
+        for href in page.links:
+            link, _fragment = urldefrag(urljoin(url, href))
+            if urlsplit(link).netloc != host:
+                result.skipped_external.add(link)
+            elif link not in seen:
+                seen.add(link)
+                queue.append((link, depth + 1, url))
+    return result
+
+
+def crawl_demo() -> None:
+    print("== stage 3: crawling politely ==")
+    with serve_site() as base:
+        result = crawl(base + "index.html", max_depth=2, max_pages=10)
+    for page in result.pages:
+        print(f"depth {page.depth}  {page.status}  {urlsplit(page.url).path}")
+    print(f"blocked by robots.txt: {result.blocked}")
+    print(f"not followed (other sites): {sorted(result.skipped_external)}")
+
+
 def main() -> None:
     for flag, run in ENTRY_POINTS.items():
         if flag in sys.argv:
@@ -173,6 +248,8 @@ def main() -> None:
     site_demo()
     print()
     parser_demo()
+    print()
+    crawl_demo()
 
 
 if __name__ == "__main__":
