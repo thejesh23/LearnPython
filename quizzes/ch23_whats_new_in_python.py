@@ -123,6 +123,52 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='In 3.14 annotations are evaluated lazily. What does that change?',
+        choices=(
+            'Forward references work without quotes',
+            'Hints are now enforced',
+            'Annotations are removed',
+        ),
+        answer=0,
+        explain=(
+            'PEP 649/749: annotations are computed only when '
+            'someone asks for them.'
+        ),
+    ),
+    Question(
+        prompt='What is the free-threaded build (3.13t/3.14t)?',
+        choices=(
+            (
+                'CPython without the GIL, so threads run Python code in'
+                ' parallel'
+            ),
+            'A build without threads',
+            'A faster asyncio',
+        ),
+        answer=0,
+        explain=(
+            'It is an optional separate build; 3.14 made it '
+            'officially supported.'
+        ),
+    ),
+    Question(
+        prompt=(
+            'Python 3.14 allows `except ValueError, TypeError:`. '
+            'What did older versions need?'
+        ),
+        choices=(
+            'Parentheses: except (ValueError, TypeError):',
+            'Two except blocks',
+            'except ValueError | TypeError:',
+        ),
+        answer=0,
+        explain='PEP 758 drops the parentheses only when there is no `as` clause.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
