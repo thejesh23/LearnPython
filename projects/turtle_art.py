@@ -1,0 +1,110 @@
+"""Generative turtle art: spirals, a fractal tree and a snowflake.
+
+A "turtle" is a pen with a position and a heading: move forward, turn left,
+turn right, lift the pen, put it down. Simple rules repeated many times, or
+rules that call themselves (recursion), draw surprisingly rich pictures.
+
+The drawing code talks to a small Pen interface, so the same functions can
+draw with the real turtle module or with a recorder that remembers every
+line. The recorder needs no window: it saves an SVG file and prints a rough
+ASCII preview, which is what the demo does.
+
+    stage 1  the Pen interface, a recording pen, and a square spiral
+    stage 2  a fractal tree: a function that calls itself
+    stage 3  the Koch snowflake
+    stage 4  export the recording as an SVG file
+    stage 5  an ASCII preview, and --draw for the real turtle window
+
+    python3 projects/turtle_art.py           # SVG + ASCII, no window
+    python3 projects/turtle_art.py --draw    # opens a turtle window
+
+Uses:
+    02_types               float arithmetic, rounding
+    06_functions           recursion, functions passed as arguments
+    09_classes             a Protocol and a class that satisfies it
+    12_modules_io          writing a file into a temporary folder
+    13_standard_library    math (sin, cos, radians), turtle
+    15_typing              typing.Protocol
+    24_gui_and_graphics    turtle graphics, the recorder pattern
+"""
+
+
+import math
+from typing import Protocol
+
+
+class Pen(Protocol):
+    """The few turtle methods our art needs. turtle.Turtle has them all."""
+
+    def forward(self, distance: float) -> None: ...
+    def left(self, angle: float) -> None: ...
+    def right(self, angle: float) -> None: ...
+    def penup(self) -> None: ...
+    def pendown(self) -> None: ...
+
+
+Segment = tuple[float, float, float, float]
+
+
+class RecordingPen:
+    """A turtle without a window: it keeps a list of the lines it drew."""
+
+    def __init__(self) -> None:
+        self.x = self.y = 0.0
+        self.heading = 90.0  # start facing up, like a tree trunk
+        self.drawing = True
+        self.segments: list[Segment] = []
+
+    def forward(self, distance: float) -> None:
+        angle = math.radians(self.heading)
+        nx = self.x + distance * math.cos(angle)
+        ny = self.y + distance * math.sin(angle)
+        if self.drawing:
+            self.segments.append((self.x, self.y, nx, ny))
+        self.x, self.y = nx, ny
+
+    def left(self, angle: float) -> None:
+        self.heading = (self.heading + angle) % 360
+
+    def right(self, angle: float) -> None:
+        self.left(-angle)
+
+    def penup(self) -> None:
+        self.drawing = False
+
+    def pendown(self) -> None:
+        self.drawing = True
+
+    def bounds(self) -> tuple[float, float, float, float]:
+        xs = [v for s in self.segments for v in (s[0], s[2])]
+        ys = [v for s in self.segments for v in (s[1], s[3])]
+        return min(xs), min(ys), max(xs), max(ys)
+
+
+def spiral(pen: Pen, steps: int = 40, grow: float = 4, turn: float = 91) -> None:
+    """Each line a little longer, each turn a little past square."""
+    for i in range(1, steps + 1):
+        pen.forward(i * grow)
+        pen.left(turn)
+
+
+def describe(pen: RecordingPen) -> str:
+    x0, y0, x1, y1 = pen.bounds()
+    return f"{len(pen.segments)} lines, {x1 - x0:.0f} x {y1 - y0:.0f} units"
+
+
+def spiral_demo() -> None:
+    print("== stage 1: a square spiral ==")
+    pen = RecordingPen()
+    spiral(pen)
+    print(f"spiral: {describe(pen)}")
+    x0, y0, x1, y1 = pen.segments[0]
+    print(f"first line: ({x0:.0f}, {y0:.0f}) -> ({x1:.0f}, {y1:.0f})")
+
+
+def main() -> None:
+    spiral_demo()
+
+
+if __name__ == "__main__":
+    main()
