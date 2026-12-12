@@ -102,8 +102,36 @@ def spiral_demo() -> None:
     print(f"first line: ({x0:.0f}, {y0:.0f}) -> ({x1:.0f}, {y1:.0f})")
 
 
+def tree(pen: Pen, length: float, depth: int, angle: float = 25) -> None:
+    """Draw a trunk, two smaller trees on top, then walk back down."""
+    if depth == 0:
+        return
+    pen.forward(length)
+    pen.left(angle)
+    tree(pen, length * 0.7, depth - 1, angle)
+    pen.right(2 * angle)
+    tree(pen, length * 0.7, depth - 1, angle)
+    pen.left(angle)
+    pen.penup()
+    pen.left(180)
+    pen.forward(length)
+    pen.right(180)
+    pen.pendown()
+
+
+def tree_demo() -> None:
+    print("== stage 2: a fractal tree ==")
+    for depth in [1, 2, 3, 6]:
+        pen = RecordingPen()
+        tree(pen, 60, depth)
+        print(f"depth {depth}: {len(pen.segments):>3} branches (2**{depth} - 1)")
+    print(f"back where it started: {abs(pen.x) < 1e-9 and abs(pen.y) < 1e-9}")
+
+
 def main() -> None:
     spiral_demo()
+    print()
+    tree_demo()
 
 
 if __name__ == "__main__":
