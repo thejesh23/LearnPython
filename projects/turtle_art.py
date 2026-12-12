@@ -128,10 +128,39 @@ def tree_demo() -> None:
     print(f"back where it started: {abs(pen.x) < 1e-9 and abs(pen.y) < 1e-9}")
 
 
+def koch(pen: Pen, length: float, depth: int) -> None:
+    """A line becomes four lines with a bump in the middle, again and again."""
+    if depth == 0:
+        pen.forward(length)
+        return
+    for turn in [60, -120, 60, 0]:
+        koch(pen, length / 3, depth - 1)
+        pen.left(turn)
+
+
+def snowflake(pen: Pen, length: float = 180, depth: int = 3) -> None:
+    pen.right(90)  # face right
+    for _ in range(3):
+        koch(pen, length, depth)
+        pen.right(120)
+
+
+def snowflake_demo() -> None:
+    print("== stage 3: the Koch snowflake ==")
+    for depth in range(4):
+        pen = RecordingPen()
+        snowflake(pen, 180, depth)
+        perimeter = sum(math.dist(s[:2], s[2:]) for s in pen.segments)
+        print(f"depth {depth}: {len(pen.segments):>3} lines, perimeter {perimeter:.0f}")
+    print("each step multiplies the perimeter by 4/3, the area barely grows")
+
+
 def main() -> None:
     spiral_demo()
     print()
     tree_demo()
+    print()
+    snowflake_demo()
 
 
 if __name__ == "__main__":
