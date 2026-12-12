@@ -240,6 +240,43 @@ def crawl_demo() -> None:
     print(f"not followed (other sites): {sorted(result.skipped_external)}")
 
 
+def report(result: CrawlResult, base: str) -> str:
+    def short(url: str) -> str:
+        return url.removeprefix(base.rstrip("/")) or "/"
+
+    ok = [p for p in result.pages if p.status == 200]
+    lines = [f"Crawled {len(result.pages)} pages, {len(ok)} OK", ""]
+    lines.append(f"{'page':<22} {'words':>5}  title")
+    for page in sorted(ok, key=lambda p: -p.words):
+        lines.append(f"{short(page.url):<22} {page.words:>5}  {page.title}")
+    lines.append(f"total words: {sum(p.words for p in ok)}")
+    lines.append("")
+    lines.append("broken links:")
+    for source, target in result.broken or [("-", "none")]:
+        lines.append(f"  {target}  (linked from {source or '/'})")
+    if result.blocked:
+        lines.append(f"skipped by robots.txt: {', '.join(result.blocked)}")
+    return "\n".join(lines)
+
+
+def crawl_real_site(args: list[str]) -> None:
+    """--url URL: a small, slow crawl of a real site (one page per second)."""
+    if not args:
+        raise SystemExit("usage: web_scraper.py --url https://example.com/")
+    result = crawl(args[0], max_depth=1, max_pages=5, delay=1.0)
+    print(report(result, args[0]))
+
+
+ENTRY_POINTS["--url"] = crawl_real_site
+
+
+def report_demo() -> None:
+    print("== stage 4: the report ==")
+    with serve_site() as base:
+        result = crawl(base + "index.html", max_depth=3, max_pages=10)
+    print(report(result, base))
+
+
 def main() -> None:
     for flag, run in ENTRY_POINTS.items():
         if flag in sys.argv:
@@ -250,6 +287,8 @@ def main() -> None:
     parser_demo()
     print()
     crawl_demo()
+    print()
+    report_demo()
 
 
 if __name__ == "__main__":
