@@ -30,6 +30,9 @@ Uses:
 
 
 import math
+import tempfile
+from collections.abc import Callable
+from pathlib import Path
 from typing import Protocol
 
 
@@ -155,12 +158,49 @@ def snowflake_demo() -> None:
     print("each step multiplies the perimeter by 4/3, the area barely grows")
 
 
+def to_svg(pen: RecordingPen, margin: float = 10) -> str:
+    """One <line> per segment. SVG's y axis points down, so flip y."""
+    x0, y0, x1, y1 = pen.bounds()
+    width, height = x1 - x0 + 2 * margin, y1 - y0 + 2 * margin
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" '
+        f'height="{height:.0f}" stroke="darkgreen" stroke-width="1">'
+    ]
+    for ax, ay, bx, by in pen.segments:
+        coords = [ax - x0, y1 - ay, bx - x0, y1 - by]
+        a, b, c, d = (round(v + margin, 1) for v in coords)
+        lines.append(f'  <line x1="{a}" y1="{b}" x2="{c}" y2="{d}"/>')
+    lines.append("</svg>")
+    return "\n".join(lines) + "\n"
+
+
+ARTWORKS: dict[str, Callable[[Pen], None]] = {
+    "spiral": spiral,
+    "tree": lambda pen: tree(pen, 60, 7),
+    "snowflake": lambda pen: snowflake(pen, 180, 3),
+}
+
+
+def svg_demo() -> None:
+    print("== stage 4: saving SVG files ==")
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, draw in ARTWORKS.items():
+            pen = RecordingPen()
+            draw(pen)
+            path = Path(tmp) / f"{name}.svg"
+            path.write_text(to_svg(pen), encoding="utf-8")
+            print(f"{path.name:<14} {path.stat().st_size:>6} bytes  {describe(pen)}")
+    print("(the files were in a temporary folder, now removed)")
+
+
 def main() -> None:
     spiral_demo()
     print()
     tree_demo()
     print()
     snowflake_demo()
+    print()
+    svg_demo()
 
 
 if __name__ == "__main__":
