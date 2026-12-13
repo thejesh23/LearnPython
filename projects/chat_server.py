@@ -226,6 +226,53 @@ def commands_demo() -> None:
     server.stop()
 
 
+SCRIPT = [
+    ("ann", "hello, anyone here?"),
+    ("ben", "hi ann!"),
+    ("cat", "/list"),
+    ("cat", "morning both"),
+    ("ann", "/msg cat want to pair on the scraper later?"),
+    ("cat", "/msg ann yes, after lunch"),
+    ("ben", "/quit"),
+    ("ann", "see you"),
+]
+
+
+def transcript_demo() -> None:
+    print("== stage 3: a scripted chat ==")
+    server = CommandChatServer().start()
+    users: dict[str, Client] = {}
+    for nick in ["ann", "ben", "cat"]:
+        users[nick] = Client(server.port, nick)
+        for other in list(users)[:-1]:
+            users[other].expect(1)  # "<nick> joined"
+    for client in users.values():
+        client.inbox.clear()
+    online = list(users)
+    for nick, line in SCRIPT:
+        users[nick].say(line)
+        if line.startswith(("/list", "/msg")):
+            users[nick].expect(1)  # the server's answer to the sender
+            if line.startswith("/msg"):
+                users[line.split()[1]].expect(1)  # the private message
+        elif line == "/quit":
+            users[nick].expect(1)  # "bye"
+            online.remove(nick)
+            for other in online:
+                users[other].expect(1)  # "<nick> left"
+        else:
+            for other in online:
+                if other != nick:
+                    users[other].expect(1)
+    for nick, client in users.items():
+        print(f"-- what {nick} saw --")
+        for line in client.inbox:
+            print(f"   {line}")
+        client.close()
+    server.stop()
+    print(f"server stopped, clients left: {len(server.clients)}")
+
+
 def main() -> None:
     if "--serve" in sys.argv:
         serve(int(sys.argv[sys.argv.index("--serve") + 1]))
@@ -233,6 +280,8 @@ def main() -> None:
     broadcast_demo()
     print()
     commands_demo()
+    print()
+    transcript_demo()
 
 
 if __name__ == "__main__":
