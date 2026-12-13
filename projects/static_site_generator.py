@@ -29,10 +29,14 @@ Uses:
 import html
 import re
 import sys
+import tempfile
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date
+from pathlib import Path
+from string import Template
 
 
 ENTRY_POINTS: dict[str, Callable[[list[str]], None]] = {}
@@ -172,6 +176,84 @@ def markdown_demo() -> None:
     print(inline("1 < 2 & **safe**"))
 
 
+TEMPLATE = Template("""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>$title | $site</title></head>
+<body>
+<nav>$nav</nav>
+<main>
+$content
+</main>
+<footer>Built with static_site_generator.py</footer>
+</body>
+</html>
+""")
+SITE_NAME = "My Python Notes"
+
+
+def load_pages(src: Path) -> list[Page]:
+    return [
+        parse_page(path.relative_to(src).as_posix(), path.read_text("utf-8"))
+        for path in sorted(src.rglob("*.md"))
+    ]
+
+
+def output_name(page: Page) -> str:
+    folder = "posts/" if page.date else ""
+    return f"{folder}{page.slug}.html"
+
+
+def nav_html(pages: list[Page], here: str) -> str:
+    """Links to the home page and every page that sets 'nav'."""
+    depth = here.count("/")
+    up = "../" * depth
+    items = [("Home", "index.html")]
+    items += [(p.title, output_name(p)) for p in pages if "nav" in p.meta]
+    return " | ".join(
+        f'<a href="{up}{href}">{html.escape(title)}</a>' for title, href in items
+    )
+
+
+def render(page_title: str, content: str, nav: str) -> str:
+    return TEMPLATE.substitute(
+        title=html.escape(page_title), site=SITE_NAME, nav=nav, content=content
+    )
+
+
+def write_pages(pages: list[Page], out: Path) -> list[Path]:
+    written = []
+    for page in pages:
+        name = output_name(page)
+        target = out / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = to_html(page.body)
+        if page.date:
+            content += f"\n<p><small>{page.date:%d %B %Y}</small></p>"
+        target.write_text(render(page.title, content, nav_html(pages, name)), "utf-8")
+        written.append(target)
+    return written
+
+
+@contextmanager
+def sample_source() -> Iterator[Path]:
+    """A temporary folder holding the sample pages."""
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "content"
+        for name, text in SAMPLE_PAGES.items():
+            (src / name).parent.mkdir(parents=True, exist_ok=True)
+            (src / name).write_text(text, "utf-8")
+        yield src
+
+
+def template_demo() -> None:
+    print("== stage 3: one template, every page ==")
+    with sample_source() as src:
+        out = src.parent / "site"
+        for path in write_pages(load_pages(src), out):
+            size = path.stat().st_size
+            print(f"wrote {path.relative_to(out).as_posix():<38} {size} bytes")
+
+
 def main() -> None:
     for flag, run in ENTRY_POINTS.items():
         if flag in sys.argv:
@@ -180,6 +262,8 @@ def main() -> None:
     front_matter_demo()
     print()
     markdown_demo()
+    print()
+    template_demo()
 
 
 if __name__ == "__main__":
