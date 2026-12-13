@@ -3,7 +3,7 @@
 Every `.py` file in this repo, grouped by category. Any file can be run with `python3 <path>`.
 Packages (folders with a `__main__.py`) are run with `python3 -m <dotted.path>`.
 
-_558 runnable samples across 60 directories._
+_563 runnable samples across 60 directories._
 
 ## advanced
 - [argparse_cli](advanced/argparse_cli.py)
@@ -575,17 +575,22 @@ _558 runnable samples across 60 directories._
 - [problem_014_longest_collatz](project_euler/problem_014_longest_collatz.py)
 
 ## projects
+- [chat_server](projects/chat_server.py)
 - [contact_book](projects/contact_book.py)
 - [expense_tracker](projects/expense_tracker.py)
 - [hangman](projects/hangman.py)
 - [inventory_system](projects/inventory_system.py)
+- [library_manager](projects/library_manager.py)
 - [log_analyzer](projects/log_analyzer.py)
 - [markdown_to_html](projects/markdown_to_html.py)
 - [password_tools](projects/password_tools.py)
 - [quiz_game](projects/quiz_game.py)
+- [static_site_generator](projects/static_site_generator.py)
 - [text_adventure](projects/text_adventure.py)
 - [todo_cli](projects/todo_cli.py)
+- [turtle_art](projects/turtle_art.py)
 - [url_shortener](projects/url_shortener.py)
+- [web_scraper](projects/web_scraper.py)
 - [word_frequency_report](projects/word_frequency_report.py)
 
 ## puzzles
