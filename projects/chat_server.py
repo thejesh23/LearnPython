@@ -176,11 +176,63 @@ def broadcast_demo() -> None:
     print("server stopped")
 
 
+class CommandChatServer(ChatServer):
+    """The same server, plus slash commands."""
+
+    def handle(self, nick: str, conn: socket.socket, line: str) -> bool:
+        command, _, rest = line.partition(" ")
+        match command:
+            case "/quit":
+                self.send(conn, "* bye")
+                return False
+            case "/list":
+                with self.lock:
+                    names = sorted(self.clients)
+                self.send(conn, "* online: " + ", ".join(names))
+            case "/msg":
+                target, _, text = rest.partition(" ")
+                with self.lock:
+                    other = self.clients.get(target)
+                if other is None or not text:
+                    self.send(conn, "* usage: /msg NICK TEXT (to someone online)")
+                else:
+                    self.send(other, f"[{nick} -> you] {text}")
+                    self.send(conn, f"* sent to {target}")
+            case _ if command.startswith("/"):
+                self.send(conn, f"* unknown command {command}")
+            case _:
+                return super().handle(nick, conn, line)
+        return True
+
+
+def commands_demo() -> None:
+    print("== stage 2: slash commands ==")
+    server = CommandChatServer().start()
+    ann = Client(server.port, "ann")
+    ben = Client(server.port, "ben")
+    ann.expect(1)  # "ben joined"
+    ann.say("/list")
+    print(f"ann /list      -> {ann.expect(1)}")
+    ann.say("/msg ben psst")
+    print(f"ann /msg ben   -> {ann.expect(1)}, ben gets {ben.expect(1)}")
+    ann.say("/msg zed hi")
+    print(f"ann /msg zed   -> {ann.expect(1)}")
+    ben.say("/dance")
+    print(f"ben /dance     -> {ben.expect(1)}")
+    ben.say("/quit")
+    print(f"ben /quit      -> {ben.expect(1)}, ann gets {ann.expect(1)}")
+    for client in (ann, ben):
+        client.close()
+    server.stop()
+
+
 def main() -> None:
     if "--serve" in sys.argv:
         serve(int(sys.argv[sys.argv.index("--serve") + 1]))
         return
     broadcast_demo()
+    print()
+    commands_demo()
 
 
 if __name__ == "__main__":
