@@ -34,7 +34,9 @@ Uses:
 """
 
 
+import argparse
 import logging
+import shlex
 import sqlite3
 import sys
 import tempfile
@@ -275,6 +277,107 @@ def lending_demo() -> None:
         library.give_back(1)
 
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="library_manager.py",
+                                     description="A personal book library.")
+    parser.add_argument("--db", default="library.db", help="database file")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    add = sub.add_parser("add", help="add a book")
+    add.add_argument("title")
+    add.add_argument("author")
+    add.add_argument("--year", type=int)
+    add.add_argument("--tags", default="", help="comma separated")
+
+    sub.add_parser("list", help="list every book")
+    search = sub.add_parser("search", help="search titles, authors and tags")
+    search.add_argument("text")
+
+    lend = sub.add_parser("lend", help="lend a book to someone")
+    lend.add_argument("id", type=int)
+    lend.add_argument("borrower")
+    lend.add_argument("--on", type=date.fromisoformat, default=date.today())
+
+    back = sub.add_parser("return", help="a book came back")
+    back.add_argument("id", type=int)
+
+    report = sub.add_parser("report", help="counts, loans and overdue books")
+    report.add_argument("--today", type=date.fromisoformat, default=date.today())
+    return parser
+
+
+def run_command(args: argparse.Namespace, library: LendingLibrary) -> list[str]:
+    """Carry out one parsed command and return the lines to print."""
+    match args.command:
+        case "add":
+            tags = [t.strip() for t in args.tags.split(",") if t.strip()]
+            book = library.add(Book(args.title, args.author, args.year, tags))
+            return [f"added {book.line()}"]
+        case "list":
+            return [b.line() for b in library.books()] or ["(no books yet)"]
+        case "search":
+            return [b.line() for b in library.search(args.text)] or ["(no match)"]
+        case "lend":
+            due = library.lend(args.id, args.borrower, on=args.on)
+            return [f"lent #{args.id} to {args.borrower}, due back {due}"]
+        case "return":
+            return [f"returned {library.give_back(args.id)!r}"]
+        case "report":
+            rep = library.report(today=args.today)
+            lines = [f"{rep['books']} books by {rep['authors']} authors:"
+                     f" {rep['on_shelf']} on the shelf, {rep['on_loan']} on loan"]
+            lines += [f"overdue: {l['book']} ({l['borrower']},"
+                      f" {l['days_overdue']} days)" for l in rep["overdue"]]
+            return lines
+    raise LibraryError(f"unknown command {args.command}")
+
+
+def cli(argv: list[str], library: LendingLibrary | None = None) -> int:
+    """Parse argv, run it, print the result. Exit code 1 for LibraryError."""
+    args = build_parser().parse_args(argv)
+    own = library is None
+    lib = LendingLibrary(args.db) if library is None else library
+    try:
+        for line in run_command(args, lib):
+            print(line)
+        return 0
+    except LibraryError as exc:
+        print(f"error: {exc}")
+        return 1
+    finally:
+        if own:
+            lib.close()
+
+
+for _name in ["add", "list", "search", "lend", "return", "report"]:
+    ENTRY_POINTS[_name] = cli
+ENTRY_POINTS["--db"] = cli
+
+SESSION = [
+    ["add", "Dune", "Frank Herbert", "--year", "1965", "--tags", "sci-fi"],
+    ["add", "Fluent Python", "Luciano Ramalho", "--year", "2022",
+     "--tags", "python,programming"],
+    ["add", "The Hobbit", "J. R. R. Tolkien", "--year", "1937"],
+    ["list"],
+    ["search", "python"],
+    ["lend", "1", "Sam", "--on", "2026-11-25"],
+    ["lend", "1", "Alex", "--on", "2026-12-01"],
+    ["report", "--today", "2026-12-24"],
+    ["return", "1"],
+    ["return", "9"],
+]
+
+
+def cli_demo() -> None:
+    print("== stage 3: argparse subcommands ==")
+    with temp_lending_library() as library:
+        for argv in SESSION:
+            print(f"$ library_manager.py {shlex.join(argv)}")
+            code = cli(argv, library)
+            if code:
+                print(f"(exit code {code})")
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, stream=sys.stdout,
                         format="  [log] %(message)s")
@@ -284,6 +387,8 @@ def main() -> None:
     model_demo()
     print()
     lending_demo()
+    print()
+    cli_demo()
 
 
 if __name__ == "__main__":
