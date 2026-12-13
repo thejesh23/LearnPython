@@ -35,6 +35,7 @@ Uses:
 
 
 import argparse
+import io
 import json
 import logging
 import shlex
@@ -42,9 +43,10 @@ import sqlite3
 import sys
 import tempfile
 import threading
+import unittest
 from collections import Counter
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, redirect_stdout
 from dataclasses import asdict, dataclass, field, replace
 from datetime import date, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -500,6 +502,81 @@ def api_demo() -> None:
                   f" {len(rep['overdue'])} overdue")
 
 
+class LibraryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.library = LendingLibrary(":memory:")
+        self.dune = self.library.add(Book("Dune", "Frank Herbert", 1965, ["sci-fi"]))
+
+    def tearDown(self) -> None:
+        self.library.close()
+
+    def test_add_gives_an_id_and_round_trips(self) -> None:
+        self.assertEqual(self.library.get(self.dune.id or 0), self.dune)
+
+    def test_add_needs_title_and_author(self) -> None:
+        with self.assertRaises(LibraryError):
+            self.library.add(Book("", "Nobody"))
+
+    def test_search_is_case_insensitive(self) -> None:
+        self.assertEqual([b.title for b in self.library.search("DUNE")], ["Dune"])
+        self.assertEqual([b.title for b in self.library.search("sci")], ["Dune"])
+
+    def test_cannot_lend_twice(self) -> None:
+        self.library.lend(1, "Sam", on=date(2026, 12, 1))
+        with self.assertRaises(LibraryError):
+            self.library.lend(1, "Alex", on=date(2026, 12, 2))
+
+    def test_overdue_after_loan_period(self) -> None:
+        self.library.lend(1, "Sam", on=date(2026, 12, 1))
+        self.assertEqual(self.library.report(date(2026, 12, 15))["overdue"], [])
+        overdue = self.library.report(date(2026, 12, 20))["overdue"]
+        self.assertEqual(overdue[0]["days_overdue"], 5)
+
+    def test_return_unlent_book_fails(self) -> None:
+        with self.assertRaises(LibraryError):
+            self.library.give_back(1)
+
+    def test_cli_exit_codes(self) -> None:
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(cli(["list"], self.library), 0)
+            self.assertEqual(cli(["return", "1"], self.library), 1)
+        self.assertIn("#1 Dune", out.getvalue())
+
+    def test_api_round_trip(self) -> None:
+        with running_api(self.library) as base:
+            status, book = call("POST", base + "/books",
+                                {"title": "Emma", "author": "Jane Austen"})
+            self.assertEqual(status, 201)
+            self.assertEqual(call("GET", f"{base}/books/{book['id']}")[1]["title"],
+                             "Emma")
+            self.assertEqual(call("GET", base + "/nope")[0], 404)
+
+
+def run_tests(verbosity: int = 1) -> unittest.TestResult:
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(LibraryTests)
+    logging.disable(logging.CRITICAL)  # keep test output quiet
+    try:
+        stream = sys.stdout if verbosity > 1 else io.StringIO()
+        return unittest.TextTestRunner(stream=stream, verbosity=verbosity).run(suite)
+    finally:
+        logging.disable(logging.NOTSET)
+
+
+def test_command(argv: list[str]) -> int:
+    return 0 if run_tests(verbosity=2).wasSuccessful() else 1
+
+
+ENTRY_POINTS["--test"] = test_command
+
+
+def tests_demo() -> None:
+    print("== stage 5: the test suite (run --test for details) ==")
+    result = run_tests()
+    passed = result.testsRun - len(result.failures) - len(result.errors)
+    print(f"ran {result.testsRun} tests: {passed} passed,"
+          f" {len(result.failures)} failed, {len(result.errors)} errors")
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, stream=sys.stdout,
                         format="  [log] %(message)s")
@@ -513,6 +590,8 @@ def main() -> None:
     cli_demo()
     print()
     api_demo()
+    print()
+    tests_demo()
 
 
 if __name__ == "__main__":
