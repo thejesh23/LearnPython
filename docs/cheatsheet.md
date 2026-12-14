@@ -62,3 +62,30 @@ r"C:\path\new"                     # raw string: backslashes kept
 line"""
 "café".encode("utf-8"), b"caf\xc3\xa9".decode("utf-8")
 ```
+
+## Control flow ([05](../basics/05_control_flow/))
+
+```python
+if x > 0:
+    ...
+elif x == 0:
+    ...
+else:
+    ...
+
+for i, item in enumerate(items, start=1): ...
+for a, b in zip(xs, ys, strict=True): ...
+for n in range(10, 0, -2): ...      # 10 8 6 4 2
+while queue:
+    item = queue.pop()
+    if item is None:
+        break                       # also: continue
+else:
+    print("ran without break")      # for/while ... else
+
+match command.split():
+    case ["go", direction]: move(direction)
+    case ["quit" | "exit"]: stop()
+    case {"type": "point", "x": x}: ...
+    case _: print("unknown")
+```
