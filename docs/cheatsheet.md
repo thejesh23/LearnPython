@@ -36,3 +36,13 @@ from decimal import Decimal; Decimal("0.1") + Decimal("0.2")  # exact 0.3
 ```
 
 Falsy values: `False`, `None`, `0`, `0.0`, `""`, `[]`, `{}`, `set()`, `()`.
+
+## Operators ([03](../basics/03_operators/))
+
+| Kind | Operators |
+|------|-----------|
+| Arithmetic | `+ - * /` (true division) `//` (floor) `%` `**` |
+| Comparison | `== != < <= > >=`, chains: `0 <= x < 10` |
+| Logic | `and or not` (short-circuit, return an operand) |
+| Identity / membership | `is`, `is not` (use for `None`), `in`, `not in` |
+| Walrus | `if (n := len(items)) > 3: ...` |
