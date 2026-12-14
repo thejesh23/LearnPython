@@ -108,3 +108,21 @@ Counter("banana").most_common(1)  # [('a', 3)]
 sorted(people, key=lambda p: (p.age, p.name))
 copy = nums[:]; import copy as c; deep = c.deepcopy(nested)
 ```
+
+## Comprehensions and generators ([07](../basics/07_collections/), [08](../basics/08_iterators/))
+
+```python
+squares = [n * n for n in range(10) if n % 2 == 0]
+lookup = {w: len(w) for w in words}
+unique = {w.lower() for w in words}
+total = sum(n * n for n in range(10))    # generator expression: lazy
+
+def countdown(n: int):
+    while n > 0:
+        yield n                          # a generator function
+        n -= 1
+
+import itertools as it
+it.chain(a, b), it.islice(gen, 5), it.groupby(sorted(xs)), it.pairwise(xs)
+it.batched(range(7), 3)                  # (0,1,2) (3,4,5) (6,)
+```
