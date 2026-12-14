@@ -46,3 +46,19 @@ Falsy values: `False`, `None`, `0`, `0.0`, `""`, `[]`, `{}`, `set()`, `()`.
 | Logic | `and or not` (short-circuit, return an operand) |
 | Identity / membership | `is`, `is not` (use for `None`), `in`, `not in` |
 | Walrus | `if (n := len(items)) > 3: ...` |
+
+## Strings ([04](../basics/04_strings/))
+
+```python
+s = "Hello, World"
+s[0], s[-1], s[0:5], s[::-1]       # 'H' 'd' 'Hello' 'dlroW ,olleH'
+s.lower(), s.upper(), s.title()
+s.strip(), s.split(", "), ", ".join(["a", "b"])
+s.replace("World", "Py"), s.startswith("He"), s.find("o"), s.count("l")
+f"{name!r:>10} {price:.2f} {count:03d} {1234567:,} {0.25:.0%}"
+f"{value=}"                        # debug: prints value=...
+r"C:\path\new"                     # raw string: backslashes kept
+"""multi
+line"""
+"café".encode("utf-8"), b"caf\xc3\xa9".decode("utf-8")
+```
