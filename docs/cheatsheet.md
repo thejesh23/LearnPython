@@ -156,3 +156,47 @@ def logged(func):                        # a decorator
 ```
 
 Never use a mutable default (`def f(x=[])`); use `None` and create it inside.
+
+## Classes ([09](../basics/09_classes/))
+
+```python
+from dataclasses import dataclass, field
+from enum import Enum
+
+class Account:
+    interest = 0.02                       # class attribute
+
+    def __init__(self, owner: str, balance: float = 0) -> None:
+        self.owner = owner
+        self._balance = balance           # "_" = internal by convention
+
+    @property
+    def balance(self) -> float:
+        return self._balance
+
+    def __repr__(self) -> str:
+        return f"Account({self.owner!r}, {self._balance})"
+
+    @classmethod
+    def empty(cls, owner: str) -> "Account": return cls(owner)
+
+    @staticmethod
+    def valid(amount: float) -> bool: return amount > 0
+
+class Savings(Account):                   # inheritance
+    def __init__(self, owner: str) -> None:
+        super().__init__(owner)
+
+@dataclass(frozen=True, slots=True)
+class Point:
+    x: float
+    y: float = 0.0
+    tags: list[str] = field(default_factory=list)
+
+class Color(Enum):
+    RED = 1
+    GREEN = 2
+```
+
+Common dunders: `__init__ __repr__ __str__ __eq__ __hash__ __lt__ __len__
+__iter__ __getitem__ __contains__ __call__ __enter__ __exit__`.
