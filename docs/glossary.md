@@ -86,3 +86,13 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Float**: A 64-bit binary floating-point number. Fast but inexact: `0.1 + 0.2 != 0.3`. [Chapter 02](../basics/02_types/)
 
 **Function**: A named, reusable block of code defined with `def` that takes parameters and returns a value (or `None`). [Chapter 06](../basics/06_functions/)
+
+## G
+
+**Garbage collection**: Automatic freeing of objects nothing refers to any more, by reference counting plus a cycle collector. [Chapter 20](../basics/20_performance/)
+
+**Generator**: A function containing `yield`; calling it returns a lazy iterator that produces values one at a time. [Chapter 08](../basics/08_iterators/)
+
+**Generic**: A class or function parametrised by a type, such as `list[int]` or `def first[T](xs: list[T]) -> T`. [Chapter 15](../basics/15_typing/)
+
+**GIL**: The global interpreter lock: in standard CPython only one thread runs Python bytecode at a time. Free-threaded builds remove it. [Chapter 16](../basics/16_threads_and_processes/)
