@@ -42,3 +42,21 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **CPython**: The reference implementation of Python, written in C, that you download from python.org. [Chapter 00](../basics/00_hello_world/)
 
 **CSV**: Comma-separated values, a plain-text table format read and written with the `csv` module. [Chapter 12](../basics/12_modules_io/)
+
+## D
+
+**Dataclass**: A class whose `__init__`, `__repr__` and `__eq__` are generated from annotated fields by `@dataclass`. [Chapter 09](../basics/09_classes/)
+
+**Decorator**: A function that takes a function (or class) and returns a replacement, applied with `@name` above the definition. [Chapter 06](../basics/06_functions/)
+
+**Deep copy**: A copy that also copies every nested object, made with `copy.deepcopy`. A shallow copy shares the nested objects. [Chapter 07](../basics/07_collections/)
+
+**Descriptor**: An object that customises attribute access by defining `__get__`, `__set__` or `__delete__`; `property` is one. [Chapter 09](../basics/09_classes/)
+
+**Dictionary (dict)**: A mutable mapping from unique, hashable keys to values, keeping insertion order. [Chapter 07](../basics/07_collections/)
+
+**Docstring**: The string literal at the top of a module, class or function that documents it; shown by `help()`. [Chapter 06](../basics/06_functions/)
+
+**Duck typing**: Using an object by what it can do rather than what class it is: if it has `.read()`, treat it like a file. [Chapter 09](../basics/09_classes/)
+
+**Dunder method**: A "double underscore" special method such as `__init__` or `__len__` that Python calls for built-in syntax. [Chapter 09](../basics/09_classes/)
