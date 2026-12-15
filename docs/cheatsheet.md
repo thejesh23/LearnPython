@@ -126,3 +126,33 @@ import itertools as it
 it.chain(a, b), it.islice(gen, 5), it.groupby(sorted(xs)), it.pairwise(xs)
 it.batched(range(7), 3)                  # (0,1,2) (3,4,5) (6,)
 ```
+
+## Functions ([06](../basics/06_functions/))
+
+```python
+def greet(name: str, greeting: str = "Hi", *args, sep: str = " ", **kwargs) -> str:
+    """Docstring: what it does."""
+    return f"{greeting}{sep}{name}"
+
+def f(pos_only, /, normal, *, kw_only): ...
+square = lambda x: x * x                 # prefer def for anything named
+map(str, nums), filter(None, items), sorted(items, key=len)
+
+def make_counter():
+    count = 0
+    def step() -> int:
+        nonlocal count                   # closures remember their scope
+        count += 1
+        return count
+    return step
+
+import functools
+def logged(func):                        # a decorator
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print("calling", func.__name__)
+        return func(*args, **kwargs)
+    return wrapper
+```
+
+Never use a mutable default (`def f(x=[])`); use `None` and create it inside.
