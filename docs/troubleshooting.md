@@ -94,3 +94,30 @@ Set your editor to insert **4 spaces** when you press Tab, and to show
 whitespace. Most editors have a "convert indentation to spaces" command.
 See [chapter 00](../basics/00_hello_world/) and
 [chapter 21](../basics/21_pythonic_code/).
+
+## `ModuleNotFoundError`, or an import gives the wrong module
+
+**Run files from the repository root**, the folder that contains `README.md`:
+
+```bash
+cd LearnPython
+python3 basics/12_modules_io/modules_and_imports.py
+```
+
+**Every module in this course is in the standard library**, so there is
+nothing to `pip install`. If `import requests` or `import numpy` fails, that
+code did not come from this course.
+
+**Shadowing.** If you save your own file as `random.py`, `json.py`,
+`email.py`, `test.py` or `string.py`, then `import random` loads *your* file
+instead of the standard one, and you get strange errors such as
+`AttributeError: module 'random' has no attribute 'randint'` or a circular
+import. Rename your file (and delete any `__pycache__` folder next to it).
+Find out what was imported with:
+
+```python
+import random
+print(random.__file__)
+```
+
+See [chapter 12](../basics/12_modules_io/).
