@@ -224,3 +224,7 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 ## W
 
 **Walrus operator**: `:=`, which assigns and returns a value inside an expression: `while (line := f.readline()):`. [Chapter 03](../basics/03_operators/)
+
+## Z
+
+**Zen of Python**: Tim Peters' 19 aphorisms on Python's design; print them with `import this`. [Chapter 21](../basics/21_pythonic_code/)
