@@ -138,3 +138,15 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Lock**: A synchronisation object that lets only one thread at a time run a critical section. [Chapter 16](../basics/16_threads_and_processes/)
 
 **Logging**: Recording what a program does at levels such as DEBUG, INFO and ERROR, with the `logging` module. [Chapter 13](../basics/13_standard_library/)
+
+## M
+
+**match statement**: Structural pattern matching: compares a value against shapes in `case` clauses and binds the parts. [Chapter 05](../basics/05_control_flow/)
+
+**Method**: A function defined in a class and called on an instance: `text.upper()`. [Chapter 09](../basics/09_classes/)
+
+**Mock**: A stand-in object used in tests to replace something slow or external and record how it was used. [Chapter 14](../basics/14_testing/)
+
+**Module**: A `.py` file; importing it runs it once and gives you its names. [Chapter 12](../basics/12_modules_io/)
+
+**Mutable**: Can be changed in place: `list`, `dict`, `set`. Two names for the same mutable object see each other's changes. [Chapter 07](../basics/07_collections/)
