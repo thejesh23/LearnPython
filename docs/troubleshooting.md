@@ -79,3 +79,18 @@ they check the version themselves and explain what they would print (see
 A genuine `SyntaxError` in your own code is usually a missing `:` after
 `if`/`for`/`def`, an unclosed bracket or quote (the error points at the line
 *after*), or `=` where you meant `==`.
+
+## `IndentationError` or `TabError`
+
+Python uses indentation to mark blocks, so it must be consistent.
+
+- `IndentationError: expected an indented block`: the line after a `:` must
+  be indented.
+- `IndentationError: unexpected indent`: a line is indented for no reason,
+  often from pasting.
+- `TabError: inconsistent use of tabs and spaces`: the file mixes the two.
+
+Set your editor to insert **4 spaces** when you press Tab, and to show
+whitespace. Most editors have a "convert indentation to spaces" command.
+See [chapter 00](../basics/00_hello_world/) and
+[chapter 21](../basics/21_pythonic_code/).
