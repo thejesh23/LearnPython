@@ -58,3 +58,24 @@ python3.13 --version    # the versioned name always works
 If the old one still comes first, run files with `python3.13` (or whichever
 version you installed), or put `/usr/local/bin` / `/opt/homebrew/bin` before
 `/usr/bin` in your `PATH`.
+
+## `SyntaxError` on code that looks fine
+
+If a lesson file fails before printing anything, with a `SyntaxError`
+pointing at code like this, your Python is too old:
+
+```python
+type Pair[T] = tuple[T, T]          # needs 3.12
+def first[T](items: list[T]) -> T:  # needs 3.12
+f"{', '.join(names)}"               # quotes reused inside f-strings: 3.12
+match command: ...                  # needs 3.10
+```
+
+Run `python3 --version`. Anything below 3.12 will not run this course; see
+[above](#my-mac-says-python-39). A few files show 3.13 or 3.14 features;
+they check the version themselves and explain what they would print (see
+[chapter 23](../basics/23_whats_new_in_python/)).
+
+A genuine `SyntaxError` in your own code is usually a missing `:` after
+`if`/`for`/`def`, an unclosed bracket or quote (the error points at the line
+*after*), or `=` where you meant `==`.
