@@ -200,3 +200,13 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Standard library**: The modules that ship with Python, such as `json`, `pathlib` and `sqlite3`. This course uses nothing else. [Chapter 13](../basics/13_standard_library/)
 
 **String (str)**: An immutable sequence of Unicode characters. [Chapter 04](../basics/04_strings/)
+
+## T
+
+**Thread**: A path of execution inside a process that shares memory with the others; good for waiting on I/O. [Chapter 16](../basics/16_threads_and_processes/)
+
+**Traceback**: The report Python prints for an unhandled exception: the call stack, then the exception type and message. [Chapter 11](../basics/11_errors/)
+
+**Tuple**: An ordered, immutable sequence: `(1, 2)`. Often used for fixed records and multiple return values. [Chapter 07](../basics/07_collections/)
+
+**Type hint**: An annotation such as `def f(x: int) -> str` that documents types for readers and checkers; not enforced at run time. [Chapter 15](../basics/15_typing/)
