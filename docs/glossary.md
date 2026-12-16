@@ -156,3 +156,23 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Namespace**: A mapping from names to objects, such as a module's globals or a function's locals. [Chapter 06](../basics/06_functions/)
 
 **None**: The single object meaning "no value"; functions without `return` return it. Test with `is None`. [Chapter 02](../basics/02_types/)
+
+## P
+
+**Package**: A folder of modules importable as a unit; also, a distribution you install with pip. [Chapter 22](../basics/22_packaging_and_projects/)
+
+**Parameter**: A name in a function definition that receives an argument when the function is called. [Chapter 06](../basics/06_functions/)
+
+**pathlib**: The standard module of path objects: `Path("a") / "b.txt"`, `.read_text()`, `.glob()`. [Chapter 12](../basics/12_modules_io/)
+
+**PEP**: Python Enhancement Proposal, the documents that define new features and conventions, such as PEP 8 for style. [Chapter 21](../basics/21_pythonic_code/)
+
+**pip**: The package installer for Python. Run it as `python -m pip` so it matches your interpreter. [Chapter 22](../basics/22_packaging_and_projects/)
+
+**Process**: A running program with its own memory; `multiprocessing` and process pools sidestep the GIL for CPU work. [Chapter 16](../basics/16_threads_and_processes/)
+
+**Property**: A method accessed like an attribute, defined with `@property`, often to validate or compute a value. [Chapter 09](../basics/09_classes/)
+
+**Protocol**: A structural type: any class with the right methods matches, no inheritance needed (`typing.Protocol`). [Chapter 15](../basics/15_typing/)
+
+**pyproject.toml**: The configuration file that describes a Python project: name, version, dependencies and build tool. [Chapter 22](../basics/22_packaging_and_projects/)
