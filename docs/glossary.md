@@ -186,3 +186,17 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Regular expression**: A pattern language for matching text, used through the `re` module. [Chapter 13](../basics/13_standard_library/)
 
 **REPL**: Read-eval-print loop: the interactive `>>>` prompt you get by running `python3` with no file. [Chapter 00](../basics/00_hello_world/)
+
+## S
+
+**Scope**: Where a name is visible: local, enclosing, global or built-in (the LEGB rule). [Chapter 06](../basics/06_functions/)
+
+**Set**: An unordered collection of unique hashable items, with fast membership tests and set algebra. [Chapter 07](../basics/07_collections/)
+
+**Slice**: A sub-sequence taken with `seq[start:stop:step]`; the stop index is excluded. [Chapter 04](../basics/04_strings/)
+
+**Socket**: An endpoint for network communication; HTTP and everything else is built on top of them. [Chapter 19](../basics/19_networking/)
+
+**Standard library**: The modules that ship with Python, such as `json`, `pathlib` and `sqlite3`. This course uses nothing else. [Chapter 13](../basics/13_standard_library/)
+
+**String (str)**: An immutable sequence of Unicode characters. [Chapter 04](../basics/04_strings/)
