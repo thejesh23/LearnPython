@@ -220,3 +220,7 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 ## V
 
 **Virtual environment**: An isolated folder with its own interpreter link and installed packages, made with `python -m venv`. [Chapter 22](../basics/22_packaging_and_projects/)
+
+## W
+
+**Walrus operator**: `:=`, which assigns and returns a value inside an expression: `while (line := f.readline()):`. [Chapter 03](../basics/03_operators/)
