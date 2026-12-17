@@ -201,3 +201,34 @@ A program stuck waiting for `input()` can also be ended with Ctrl+D
 (macOS / Linux) or Ctrl+Z then Enter (Windows). Exiting the REPL works the
 same way, or type `exit()`. See
 [chapter 17](../basics/17_os_and_command_line/) on exit codes and signals.
+
+## How to read a traceback
+
+```text
+Traceback (most recent call last):
+  File "shop.py", line 12, in <module>
+    main()
+  File "shop.py", line 9, in main
+    print(total(cart))
+          ^^^^^^^^^^^
+  File "shop.py", line 5, in total
+    return sum(item["price"] for item in items)
+               ~~~~^^^^^^^^^
+KeyError: 'price'
+```
+
+1. **Read the last line first.** It names the exception (`KeyError`) and the
+   detail (`'price'`).
+2. **Then the frame just above it**: the file, line number and function
+   where it happened (`line 5, in total`), with markers under the exact
+   expression.
+3. **Walk upwards** to see how you got there: `main` called `total`.
+4. The bug is often in *your* code nearest the bottom, even when the last
+   frame is inside the standard library.
+
+Common ones: `NameError` (typo or used before assignment), `TypeError`
+(wrong type or wrong number of arguments), `AttributeError` (no such
+method, or the value is `None`), `IndexError` / `KeyError` (missing
+position or key), `ValueError` (right type, bad value). See
+[chapter 11](../basics/11_errors/), including `debugging_tools.py` for
+`breakpoint()` and `pdb`.
