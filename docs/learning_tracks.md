@@ -101,3 +101,22 @@ You know Python and want fluency with data structures and algorithms.
 
 For each algorithm file: read the docstring, close it, write your own
 version, then compare.
+
+## 6. Coming from another language
+
+You already program (JavaScript, Java, C#, Go, Dart...) and want Python's
+idioms fast. Skim, run, and stop at whatever surprises you.
+
+1. [02 Types](../basics/02_types/): dynamic typing, `None`, integers that never overflow
+2. [04 Strings](../basics/04_strings/): slicing and f-strings
+3. [05 Control flow](../basics/05_control_flow/): `for` over iterables, `for ... else`, `match`
+4. [06 Functions](../basics/06_functions/): keyword-only arguments, `*args`/`**kwargs`, closures, decorators
+5. [07 Collections](../basics/07_collections/): comprehensions, references vs copies
+6. [08 Iterators](../basics/08_iterators/): generators and `itertools`
+7. [09 Classes](../basics/09_classes/): no `private`, properties, dunders, dataclasses, protocols
+8. [11 Errors](../basics/11_errors/) and [12 Modules and I/O](../basics/12_modules_io/): EAFP and `with`
+9. [15 Typing](../basics/15_typing/): optional static types
+10. [21 Pythonic code](../basics/21_pythonic_code/): unlearn habits from other languages
+11. [23 What's new in Python](../basics/23_whats_new_in_python/)
+12. Do the exercise files for 06–09 and 21 without looking at the solutions,
+    then any [project](../projects/README.md).
