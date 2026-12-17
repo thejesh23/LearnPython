@@ -55,3 +55,17 @@ Assumes chapters 00–07 (or track 6).
 7. [11 Errors](../basics/11_errors/): fail loudly and clearly
 8. [22 Packaging and projects](../basics/22_packaging_and_projects/): turn a script into a tool
 9. Deeper: [`advanced/argparse_cli.py`](../advanced/argparse_cli.py), [`advanced/subprocess_and_processes.py`](../advanced/subprocess_and_processes.py), [`advanced/logging_setup.py`](../advanced/logging_setup.py)
+
+## 3. Data and files
+
+You want to read, clean, summarise and store data with nothing but Python.
+
+1. [07 Collections](../basics/07_collections/) and [08 Iterators](../basics/08_iterators/): comprehensions and lazy pipelines
+2. [12 Modules and I/O](../basics/12_modules_io/): CSV and JSON; [`ch12_modules_io.py`](../exercises/ch12_modules_io.py)
+3. [13 The standard library](../basics/13_standard_library/): `collections.Counter`, `datetime`, `re`
+4. Project: [`word_frequency_report.py`](../projects/word_frequency_report.py)
+5. [18 Data and storage](../basics/18_data_and_storage/): SQLite, `struct`, archives; [`ch18_data_and_storage.py`](../exercises/ch18_data_and_storage.py)
+6. Projects: [`expense_tracker.py`](../projects/expense_tracker.py), [`inventory_system.py`](../projects/inventory_system.py), [`contact_book.py`](../projects/contact_book.py)
+7. [25 Text formats and the web](../basics/25_text_formats_and_the_web/)
+8. [20 Performance](../basics/20_performance/): measure before you optimise
+9. Deeper: [`advanced/csv_data_processing.py`](../advanced/csv_data_processing.py), [`advanced/sqlite_basics.py`](../advanced/sqlite_basics.py), [`advanced/decimal_and_precision.py`](../advanced/decimal_and_precision.py)
