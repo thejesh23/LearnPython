@@ -83,3 +83,21 @@ Assumes chapters 00–09.
 6. Projects: [`url_shortener.py`](../projects/url_shortener.py), [`markdown_to_html.py`](../projects/markdown_to_html.py)
 7. [16 Threads and processes](../basics/16_threads_and_processes/): serving many clients
 8. Deeper: [`advanced/asyncio_patterns.py`](../advanced/asyncio_patterns.py), [`advanced/futures_concurrency.py`](../advanced/futures_concurrency.py)
+
+## 5. Interview prep
+
+You know Python and want fluency with data structures and algorithms.
+
+1. Refresh [07 Collections](../basics/07_collections/), [08 Iterators](../basics/08_iterators/) and [06 Functions](../basics/06_functions/) (recursion)
+2. [20 Performance](../basics/20_performance/): `choosing_data_structures.py` and Big-O in practice
+3. Searching: [`searches/binary_search.py`](../searches/binary_search.py)
+4. Sorting: [`sorts/merge_sort.py`](../sorts/merge_sort.py), [`sorts/quick_sort.py`](../sorts/quick_sort.py), [`sorts/heap_sort.py`](../sorts/heap_sort.py)
+5. Data structures: [`data_structures/hash_table.py`](../data_structures/hash_table.py), [`data_structures/min_heap.py`](../data_structures/min_heap.py), [`data_structures/trie.py`](../data_structures/trie.py), [`data_structures/lru_cache.py`](../data_structures/lru_cache.py), [`data_structures/disjoint_set.py`](../data_structures/disjoint_set.py)
+6. Two pointers and arrays: [`arrays/`](../arrays/), [`linked_lists/`](../linked_lists/)
+7. Trees and graphs: [`trees/`](../trees/), [`graphs/`](../graphs/)
+8. Dynamic programming: [`dynamic_programming/climbing_stairs.py`](../dynamic_programming/climbing_stairs.py), [`coin_change.py`](../dynamic_programming/coin_change.py), [`longest_common_subsequence.py`](../dynamic_programming/longest_common_subsequence.py), [`knapsack_01.py`](../dynamic_programming/knapsack_01.py), [`edit_distance.py`](../dynamic_programming/edit_distance.py)
+9. [`backtracking/`](../backtracking/), [`greedy/`](../greedy/), [`bit_manipulation/`](../bit_manipulation/)
+10. Python trivia interviewers love: [21 Pythonic code](../basics/21_pythonic_code/) (`common_mistakes.py`), [07 `copying_and_references.py`](../basics/07_collections/copying_and_references.py), [09 `equality_and_hashing.py`](../basics/09_classes/equality_and_hashing.py)
+
+For each algorithm file: read the docstring, close it, write your own
+version, then compare.
