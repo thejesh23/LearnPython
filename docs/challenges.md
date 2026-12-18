@@ -30,3 +30,11 @@ Chapter: [`basics/02_types/`](../basics/02_types/)
 1. [`type_conversion.py`](../basics/02_types/type_conversion.py): Try converting `"3.5"` straight to `int` and catch the `ValueError`; then fix it by going through `float`.
 2. [`int_and_float.py`](../basics/02_types/int_and_float.py): Show that `0.1 + 0.2 == 0.3` is false, then compare with `math.isclose`.
 3. [`decimal_and_fractions.py`](../basics/02_types/decimal_and_fractions.py): Add a shopping-bill example that sums three prices with `Decimal` and with `float`, and print both.
+
+## 03 Operators
+
+Chapter: [`basics/03_operators/`](../basics/03_operators/)
+
+1. [`arithmetic.py`](../basics/03_operators/arithmetic.py): Print `divmod` for a few negative numbers and explain the result in a comment.
+2. [`comparison.py`](../basics/03_operators/comparison.py): Add a chained comparison that checks whether a temperature is between 18 and 24.
+3. [`walrus_operator.py`](../basics/03_operators/walrus_operator.py): Rewrite one of the walrus examples without `:=` and compare which reads better.
