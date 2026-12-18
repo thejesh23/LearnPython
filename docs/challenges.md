@@ -78,3 +78,11 @@ Chapter: [`basics/08_iterators/`](../basics/08_iterators/)
 1. [`generators.py`](../basics/08_iterators/generators.py): Write a generator that yields the Fibonacci numbers below a limit.
 2. [`itertools_tour.py`](../basics/08_iterators/itertools_tour.py): Use `itertools.groupby` to group a sorted list of words by their first letter.
 3. [`generator_pipelines.py`](../basics/08_iterators/generator_pipelines.py): Add a stage to the pipeline that skips blank lines, without building any list.
+
+## 09 Classes
+
+Chapter: [`basics/09_classes/`](../basics/09_classes/)
+
+1. [`basic_class.py`](../basics/09_classes/basic_class.py): Add a method that returns a nicely formatted description, and a `__repr__` if it has none.
+2. [`properties.py`](../basics/09_classes/properties.py): Make a property reject negative values by raising `ValueError`, and show the error.
+3. [`dataclasses_intro.py`](../basics/09_classes/dataclasses_intro.py): Add `order=True` to a dataclass and sort a list of instances.
