@@ -86,3 +86,11 @@ Chapter: [`basics/09_classes/`](../basics/09_classes/)
 1. [`basic_class.py`](../basics/09_classes/basic_class.py): Add a method that returns a nicely formatted description, and a `__repr__` if it has none.
 2. [`properties.py`](../basics/09_classes/properties.py): Make a property reject negative values by raising `ValueError`, and show the error.
 3. [`dataclasses_intro.py`](../basics/09_classes/dataclasses_intro.py): Add `order=True` to a dataclass and sort a list of instances.
+
+## 10 Async
+
+Chapter: [`basics/10_async/`](../basics/10_async/)
+
+1. [`async_await.py`](../basics/10_async/async_await.py): Run three coroutines with different sleeps and show the total time is the longest, not the sum.
+2. [`tasks_and_cancellation.py`](../basics/10_async/tasks_and_cancellation.py): Cancel a task halfway and print a message from inside it when it is cancelled.
+3. [`timeouts_and_threads.py`](../basics/10_async/timeouts_and_threads.py): Change a timeout so the work finishes in time, then so it does not, and print each outcome.
