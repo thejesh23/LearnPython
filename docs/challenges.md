@@ -38,3 +38,11 @@ Chapter: [`basics/03_operators/`](../basics/03_operators/)
 1. [`arithmetic.py`](../basics/03_operators/arithmetic.py): Print `divmod` for a few negative numbers and explain the result in a comment.
 2. [`comparison.py`](../basics/03_operators/comparison.py): Add a chained comparison that checks whether a temperature is between 18 and 24.
 3. [`walrus_operator.py`](../basics/03_operators/walrus_operator.py): Rewrite one of the walrus examples without `:=` and compare which reads better.
+
+## 04 Strings
+
+Chapter: [`basics/04_strings/`](../basics/04_strings/)
+
+1. [`slicing.py`](../basics/04_strings/slicing.py): Print every second character of a sentence, and the last word using only slicing and `rfind`.
+2. [`f_strings.py`](../basics/04_strings/f_strings.py): Print a three-row table of names and prices aligned with format specs like `:<10` and `:>8.2f`.
+3. [`common_methods.py`](../basics/04_strings/common_methods.py): Write a check that a string is a palindrome, ignoring case and spaces.
