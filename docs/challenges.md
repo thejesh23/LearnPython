@@ -94,3 +94,11 @@ Chapter: [`basics/10_async/`](../basics/10_async/)
 1. [`async_await.py`](../basics/10_async/async_await.py): Run three coroutines with different sleeps and show the total time is the longest, not the sum.
 2. [`tasks_and_cancellation.py`](../basics/10_async/tasks_and_cancellation.py): Cancel a task halfway and print a message from inside it when it is cancelled.
 3. [`timeouts_and_threads.py`](../basics/10_async/timeouts_and_threads.py): Change a timeout so the work finishes in time, then so it does not, and print each outcome.
+
+## 11 Errors
+
+Chapter: [`basics/11_errors/`](../basics/11_errors/)
+
+1. [`try_except.py`](../basics/11_errors/try_except.py): Add an `else` and a `finally` to one example and print which blocks ran.
+2. [`custom_exceptions.py`](../basics/11_errors/custom_exceptions.py): Add a subclass of the custom exception with an extra attribute, and catch it by its base class.
+3. [`raising_exceptions.py`](../basics/11_errors/raising_exceptions.py): Re-raise a `KeyError` as your own error with `raise ... from` and read the chained traceback.
