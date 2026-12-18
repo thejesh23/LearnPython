@@ -54,3 +54,11 @@ Chapter: [`basics/05_control_flow/`](../basics/05_control_flow/)
 1. [`for_loop.py`](../basics/05_control_flow/for_loop.py): Print a multiplication table from 1 to 5 with nested loops.
 2. [`while_loop.py`](../basics/05_control_flow/while_loop.py): Add a countdown that stops early with `break` when it reaches a number you choose.
 3. [`match_statement.py`](../basics/05_control_flow/match_statement.py): Add a new `case` that handles a command with two arguments, such as `move 3 4`.
+
+## 06 Functions
+
+Chapter: [`basics/06_functions/`](../basics/06_functions/)
+
+1. [`default_arguments.py`](../basics/06_functions/default_arguments.py): Write a function with a `None` default that appends to a fresh list each call, and show it beats `[]`.
+2. [`decorators.py`](../basics/06_functions/decorators.py): Write a `@timed` decorator that prints how long the wrapped function took.
+3. [`recursion.py`](../basics/06_functions/recursion.py): Add a recursive function that sums the digits of a number, with its base case clearly commented.
