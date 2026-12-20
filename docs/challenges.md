@@ -126,3 +126,11 @@ Chapter: [`basics/14_testing/`](../basics/14_testing/)
 1. [`unittest_basics.py`](../basics/14_testing/unittest_basics.py): Add a test that checks an exception is raised, with `assertRaises`.
 2. [`assert_and_doctest.py`](../basics/14_testing/assert_and_doctest.py): Add a doctest with one deliberately wrong expected value and read the failure report.
 3. [`mocking_basics.py`](../basics/14_testing/mocking_basics.py): Mock a function that returns the time, and assert how many times it was called.
+
+## 15 Typing
+
+Chapter: [`basics/15_typing/`](../basics/15_typing/)
+
+1. [`generics.py`](../basics/15_typing/generics.py): Write a generic `last[T](items: list[T]) -> T` using the 3.12 syntax.
+2. [`typed_dict_and_literal.py`](../basics/15_typing/typed_dict_and_literal.py): Add an optional key to a `TypedDict` with `NotRequired`.
+3. [`callables_and_overloads.py`](../basics/15_typing/callables_and_overloads.py): Type a function that takes a callback `Callable[[int], str]` and calls it.
