@@ -166,3 +166,11 @@ Chapter: [`basics/19_networking/`](../basics/19_networking/)
 1. [`urls_and_query_strings.py`](../basics/19_networking/urls_and_query_strings.py): Build a URL with three query parameters, one containing spaces, using `urlencode`.
 2. [`sockets_echo_server.py`](../basics/19_networking/sockets_echo_server.py): Make the server reply in upper case and adjust the client's expected output.
 3. [`http_server_and_client.py`](../basics/19_networking/http_server_and_client.py): Add a new path to the handler that returns JSON, and fetch it from the client.
+
+## 20 Performance
+
+Chapter: [`basics/20_performance/`](../basics/20_performance/)
+
+1. [`measuring_with_timeit.py`](../basics/20_performance/measuring_with_timeit.py): Time a list comprehension against an equivalent `for` loop with `append`.
+2. [`choosing_data_structures.py`](../basics/20_performance/choosing_data_structures.py): Measure membership tests in a list versus a set for 100,000 items.
+3. [`profiling_with_cprofile.py`](../basics/20_performance/profiling_with_cprofile.py): Profile a slow function of your own and sort the report by cumulative time.
