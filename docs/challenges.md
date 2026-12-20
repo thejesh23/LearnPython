@@ -174,3 +174,11 @@ Chapter: [`basics/20_performance/`](../basics/20_performance/)
 1. [`measuring_with_timeit.py`](../basics/20_performance/measuring_with_timeit.py): Time a list comprehension against an equivalent `for` loop with `append`.
 2. [`choosing_data_structures.py`](../basics/20_performance/choosing_data_structures.py): Measure membership tests in a list versus a set for 100,000 items.
 3. [`profiling_with_cprofile.py`](../basics/20_performance/profiling_with_cprofile.py): Profile a slow function of your own and sort the report by cumulative time.
+
+## 21 Pythonic code
+
+Chapter: [`basics/21_pythonic_code/`](../basics/21_pythonic_code/)
+
+1. [`idiomatic_loops.py`](../basics/21_pythonic_code/idiomatic_loops.py): Rewrite a `range(len(...))` loop of your own using `enumerate` or `zip`.
+2. [`eafp_vs_lbyl.py`](../basics/21_pythonic_code/eafp_vs_lbyl.py): Write the same dict lookup both ways and decide which you prefer.
+3. [`common_mistakes.py`](../basics/21_pythonic_code/common_mistakes.py): Add another classic mistake (such as `is` with integers) with its fix.
