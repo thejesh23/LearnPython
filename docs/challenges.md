@@ -134,3 +134,11 @@ Chapter: [`basics/15_typing/`](../basics/15_typing/)
 1. [`generics.py`](../basics/15_typing/generics.py): Write a generic `last[T](items: list[T]) -> T` using the 3.12 syntax.
 2. [`typed_dict_and_literal.py`](../basics/15_typing/typed_dict_and_literal.py): Add an optional key to a `TypedDict` with `NotRequired`.
 3. [`callables_and_overloads.py`](../basics/15_typing/callables_and_overloads.py): Type a function that takes a callback `Callable[[int], str]` and calls it.
+
+## 16 Threads and processes
+
+Chapter: [`basics/16_threads_and_processes/`](../basics/16_threads_and_processes/)
+
+1. [`race_conditions_and_locks.py`](../basics/16_threads_and_processes/race_conditions_and_locks.py): Increase the thread count and show the unlocked counter going wrong more often.
+2. [`thread_and_process_pools.py`](../basics/16_threads_and_processes/thread_and_process_pools.py): Swap a thread pool for a process pool on CPU work and compare the times.
+3. [`thread_safe_queues.py`](../basics/16_threads_and_processes/thread_safe_queues.py): Add a second consumer thread and print which consumer handled each item.
