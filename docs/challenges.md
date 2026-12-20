@@ -118,3 +118,11 @@ Chapter: [`basics/13_standard_library/`](../basics/13_standard_library/)
 1. [`collections_module.py`](../basics/13_standard_library/collections_module.py): Use `Counter` to find the three most common letters in a paragraph.
 2. [`datetime_basics.py`](../basics/13_standard_library/datetime_basics.py): Print how many days remain from a fixed date until the next New Year.
 3. [`regex_basics.py`](../basics/13_standard_library/regex_basics.py): Write a pattern that pulls every email-like address out of a block of text.
+
+## 14 Testing
+
+Chapter: [`basics/14_testing/`](../basics/14_testing/)
+
+1. [`unittest_basics.py`](../basics/14_testing/unittest_basics.py): Add a test that checks an exception is raised, with `assertRaises`.
+2. [`assert_and_doctest.py`](../basics/14_testing/assert_and_doctest.py): Add a doctest with one deliberately wrong expected value and read the failure report.
+3. [`mocking_basics.py`](../basics/14_testing/mocking_basics.py): Mock a function that returns the time, and assert how many times it was called.
