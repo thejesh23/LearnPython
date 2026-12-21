@@ -206,3 +206,11 @@ Chapter: [`basics/24_gui_and_graphics/`](../basics/24_gui_and_graphics/)
 1. [`tkinter_first_window.py`](../basics/24_gui_and_graphics/tkinter_first_window.py): Add a second button that changes the label's text, and run it with `--gui`.
 2. [`turtle_patterns.py`](../basics/24_gui_and_graphics/turtle_patterns.py): Change the pattern's angle and repeat count and draw a new shape with `--draw`.
 3. [`tkinter_events_and_canvas.py`](../basics/24_gui_and_graphics/tkinter_events_and_canvas.py): Make the canvas draw a dot wherever you click.
+
+## 25 Text formats and the web
+
+Chapter: [`basics/25_text_formats_and_the_web/`](../basics/25_text_formats_and_the_web/)
+
+1. [`html_parser_basics.py`](../basics/25_text_formats_and_the_web/html_parser_basics.py): Collect every link's text as well as its `href`.
+2. [`xml_etree_basics.py`](../basics/25_text_formats_and_the_web/xml_etree_basics.py): Add a new element to the XML document and print it back out.
+3. [`email_messages.py`](../basics/25_text_formats_and_the_web/email_messages.py): Add an attachment to the example message and print its headers.
