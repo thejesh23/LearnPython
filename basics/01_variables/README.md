@@ -18,6 +18,11 @@ python3 basics/01_variables/assignment.py
 
 Open [`exercises/ch01_variables.py`](../../exercises/ch01_variables.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch01_variables.py`](../../exercises/solutions/ch01_variables.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch01_variables.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch01_variables.py`](../../quizzes/ch01_variables.py))
+
+
 ---
 
 ← [00_hello_world](../00_hello_world/) · [02_types](../02_types/) →
