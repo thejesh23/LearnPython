@@ -21,6 +21,11 @@ python3 basics/11_errors/try_except.py
 
 Open [`exercises/ch11_errors.py`](../../exercises/ch11_errors.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch11_errors.py`](../../exercises/solutions/ch11_errors.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch11_errors.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch11_errors.py`](../../quizzes/ch11_errors.py))
+
+
 ## Going deeper
 
 - [`advanced/exception_chaining.py`](../../advanced/exception_chaining.py)
