@@ -21,6 +21,11 @@ python3 basics/05_control_flow/if_elif_else.py
 
 Open [`exercises/ch05_control_flow.py`](../../exercises/ch05_control_flow.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch05_control_flow.py`](../../exercises/solutions/ch05_control_flow.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch05_control_flow.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch05_control_flow.py`](../../quizzes/ch05_control_flow.py))
+
+
 ---
 
 ← [04_strings](../04_strings/) · [06_functions](../06_functions/) →
