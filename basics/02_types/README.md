@@ -25,6 +25,10 @@ Open [`exercises/ch02_types.py`](../../exercises/ch02_types.py), fill in each fu
 
 Check what stuck: `python3 quizzes/ch02_types.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch02_types.py`](../../quizzes/ch02_types.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 02](../../docs/challenges.md#02-types).
+
 
 ## Going deeper
 
