@@ -20,6 +20,11 @@ python3 basics/16_threads_and_processes/threading_basics.py
 
 Open [`exercises/ch16_threads_and_processes.py`](../../exercises/ch16_threads_and_processes.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch16_threads_and_processes.py`](../../exercises/solutions/ch16_threads_and_processes.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch16_threads_and_processes.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch16_threads_and_processes.py`](../../quizzes/ch16_threads_and_processes.py))
+
+
 ## Going deeper
 
 - [`advanced/gil_threads_processes.py`](../../advanced/gil_threads_processes.py)
