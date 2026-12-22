@@ -20,6 +20,11 @@ python3 basics/17_os_and_command_line/command_line_arguments.py
 
 Open [`exercises/ch17_os_and_command_line.py`](../../exercises/ch17_os_and_command_line.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch17_os_and_command_line.py`](../../exercises/solutions/ch17_os_and_command_line.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch17_os_and_command_line.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch17_os_and_command_line.py`](../../quizzes/ch17_os_and_command_line.py))
+
+
 ## Going deeper
 
 - [`advanced/argparse_cli.py`](../../advanced/argparse_cli.py)
