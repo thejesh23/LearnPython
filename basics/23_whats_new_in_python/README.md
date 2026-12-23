@@ -30,7 +30,6 @@ Check what stuck: `python3 quizzes/ch23_whats_new_in_python.py --play` asks you 
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 23](../../docs/challenges.md#23-whats-new-in-python).
 
-
 ## Going deeper
 
 - [`basics/11_errors/debugging_tools.py`](../11_errors/debugging_tools.py)

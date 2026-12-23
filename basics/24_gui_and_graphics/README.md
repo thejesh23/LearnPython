@@ -25,7 +25,6 @@ Check what stuck: `python3 quizzes/ch24_gui_and_graphics.py --play` asks you the
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 24](../../docs/challenges.md#24-gui-and-graphics).
 
-
 ## Opening real windows
 
 By default no file opens a window, so they run anywhere, even on a machine

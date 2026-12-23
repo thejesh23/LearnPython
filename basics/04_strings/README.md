@@ -29,7 +29,6 @@ Check what stuck: `python3 quizzes/ch04_strings.py --play` asks you the question
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 04](../../docs/challenges.md#04-strings).
 
-
 ## Going deeper
 
 - [`advanced/string_internals.py`](../../advanced/string_internals.py)

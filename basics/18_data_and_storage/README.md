@@ -29,7 +29,6 @@ Check what stuck: `python3 quizzes/ch18_data_and_storage.py --play` asks you the
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 18](../../docs/challenges.md#18-data-and-storage).
 
-
 ## Going deeper
 
 - [`advanced/sqlite_basics.py`](../../advanced/sqlite_basics.py)

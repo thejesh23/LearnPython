@@ -20,7 +20,6 @@ Check what stuck: `python3 quizzes/ch00_hello_world.py --play` asks you the ques
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 00](../../docs/challenges.md#00-hello-world).
 
-
 ---
 
 [01_variables](../01_variables/) →

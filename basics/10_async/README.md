@@ -30,7 +30,6 @@ Check what stuck: `python3 quizzes/ch10_async.py --play` asks you the questions;
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 10](../../docs/challenges.md#10-async).
 
-
 ## Going deeper
 
 - [`advanced/asyncio_patterns.py`](../../advanced/asyncio_patterns.py)

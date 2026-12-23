@@ -26,7 +26,6 @@ Check what stuck: `python3 quizzes/ch01_variables.py --play` asks you the questi
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 01](../../docs/challenges.md#01-variables).
 
-
 ---
 
 ← [00_hello_world](../00_hello_world/) · [02_types](../02_types/) →

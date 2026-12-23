@@ -27,7 +27,6 @@ Check what stuck: `python3 quizzes/ch22_packaging_and_projects.py --play` asks y
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 22](../../docs/challenges.md#22-packaging-and-projects).
 
-
 ---
 
 ← [21_pythonic_code](../21_pythonic_code/) · [23_whats_new_in_python](../23_whats_new_in_python/) →

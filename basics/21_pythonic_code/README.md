@@ -28,7 +28,6 @@ Check what stuck: `python3 quizzes/ch21_pythonic_code.py --play` asks you the qu
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 21](../../docs/challenges.md#21-pythonic-code).
 
-
 ---
 
 ← [20_performance](../20_performance/) · [22_packaging_and_projects](../22_packaging_and_projects/) →

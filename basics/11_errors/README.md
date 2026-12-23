@@ -29,7 +29,6 @@ Check what stuck: `python3 quizzes/ch11_errors.py --play` asks you the questions
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 11](../../docs/challenges.md#11-errors).
 
-
 ## Going deeper
 
 - [`advanced/exception_chaining.py`](../../advanced/exception_chaining.py)
