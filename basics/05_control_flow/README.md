@@ -25,6 +25,10 @@ Open [`exercises/ch05_control_flow.py`](../../exercises/ch05_control_flow.py), f
 
 Check what stuck: `python3 quizzes/ch05_control_flow.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch05_control_flow.py`](../../quizzes/ch05_control_flow.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 05](../../docs/challenges.md#05-control-flow).
+
 
 ---
 
