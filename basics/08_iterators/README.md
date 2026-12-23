@@ -24,6 +24,10 @@ Open [`exercises/ch08_iterators.py`](../../exercises/ch08_iterators.py), fill in
 
 Check what stuck: `python3 quizzes/ch08_iterators.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch08_iterators.py`](../../quizzes/ch08_iterators.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 08](../../docs/challenges.md#08-iterators-and-generators).
+
 
 ## Going deeper
 
