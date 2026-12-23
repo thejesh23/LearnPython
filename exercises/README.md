@@ -1,7 +1,7 @@
 # Exercises
 
-Practice for every chapter of the course in [`basics/`](../basics/): 121 exercises
-across 22 files, from warm-ups to small puzzles.
+Practice for every chapter of the course in [`basics/`](../basics/): 136 exercises
+across 25 files, from warm-ups to small puzzles.
 
 ## How it works
 
@@ -27,6 +27,9 @@ idiomatic answer with comments. It runs the *same* tests, so
 
 Tip: copy the folder (or use `git stash` afterwards) if you want to keep the
 original stubs to retry later.
+
+Each chapter also has a multiple-choice quiz in [`quizzes/`](../quizzes/)
+for the ideas a test cannot check.
 
 ## The exercises
 
