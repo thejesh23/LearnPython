@@ -24,6 +24,10 @@ Open [`exercises/ch16_threads_and_processes.py`](../../exercises/ch16_threads_an
 
 Check what stuck: `python3 quizzes/ch16_threads_and_processes.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch16_threads_and_processes.py`](../../quizzes/ch16_threads_and_processes.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 16](../../docs/challenges.md#16-threads-and-processes).
+
 
 ## Going deeper
 
