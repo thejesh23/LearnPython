@@ -26,6 +26,10 @@ Open [`exercises/ch10_async.py`](../../exercises/ch10_async.py), fill in each fu
 
 Check what stuck: `python3 quizzes/ch10_async.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch10_async.py`](../../quizzes/ch10_async.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 10](../../docs/challenges.md#10-async).
+
 
 ## Going deeper
 
