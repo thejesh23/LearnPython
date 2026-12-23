@@ -32,6 +32,10 @@ Open [`exercises/ch09_classes.py`](../../exercises/ch09_classes.py), fill in eac
 
 Check what stuck: `python3 quizzes/ch09_classes.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch09_classes.py`](../../quizzes/ch09_classes.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 09](../../docs/challenges.md#09-classes).
+
 
 ## Going deeper
 
