@@ -23,6 +23,10 @@ Open [`exercises/ch22_packaging_and_projects.py`](../../exercises/ch22_packaging
 
 Check what stuck: `python3 quizzes/ch22_packaging_and_projects.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch22_packaging_and_projects.py`](../../quizzes/ch22_packaging_and_projects.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 22](../../docs/challenges.md#22-packaging-and-projects).
+
 
 ---
 
