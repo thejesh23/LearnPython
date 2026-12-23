@@ -24,6 +24,10 @@ Open [`exercises/ch20_performance.py`](../../exercises/ch20_performance.py), fil
 
 Check what stuck: `python3 quizzes/ch20_performance.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch20_performance.py`](../../quizzes/ch20_performance.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 20](../../docs/challenges.md#20-performance).
+
 
 ## Going deeper
 
