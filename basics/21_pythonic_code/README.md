@@ -24,6 +24,10 @@ Open [`exercises/ch21_pythonic_code.py`](../../exercises/ch21_pythonic_code.py),
 
 Check what stuck: `python3 quizzes/ch21_pythonic_code.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch21_pythonic_code.py`](../../quizzes/ch21_pythonic_code.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 21](../../docs/challenges.md#21-pythonic-code).
+
 
 ---
 
