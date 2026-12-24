@@ -21,6 +21,10 @@ python3 basics/24_gui_and_graphics/turtle_first_steps.py
 
 Check what stuck: `python3 quizzes/ch24_gui_and_graphics.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch24_gui_and_graphics.py`](../../quizzes/ch24_gui_and_graphics.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 24](../../docs/challenges.md#24-gui-and-graphics).
+
 
 ## Opening real windows
 
