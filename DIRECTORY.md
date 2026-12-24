@@ -3,7 +3,7 @@
 Every `.py` file in this repo, grouped by category. Any file can be run with `python3 <path>`.
 Packages (folders with a `__main__.py`) are run with `python3 -m <dotted.path>`.
 
-_501 runnable samples across 56 directories._
+_506 runnable samples across 56 directories._
 
 ## advanced
 - [argparse_cli](advanced/argparse_cli.py)
@@ -154,6 +154,7 @@ _501 runnable samples across 56 directories._
 - [async_context_managers](basics/10_async/async_context_managers.py)
 - [async_generators](basics/10_async/async_generators.py)
 - [async_queues](basics/10_async/async_queues.py)
+- [task_groups](basics/10_async/task_groups.py)
 - [tasks_and_cancellation](basics/10_async/tasks_and_cancellation.py)
 - [timeouts_and_threads](basics/10_async/timeouts_and_threads.py)
 
@@ -178,11 +179,15 @@ _501 runnable samples across 56 directories._
 - [collections_module](basics/13_standard_library/collections_module.py)
 - [datetime_basics](basics/13_standard_library/datetime_basics.py)
 - [functools_tools](basics/13_standard_library/functools_tools.py)
+- [heapq_and_bisect](basics/13_standard_library/heapq_and_bisect.py)
 - [logging_basics](basics/13_standard_library/logging_basics.py)
+- [numbers_and_randomness](basics/13_standard_library/numbers_and_randomness.py)
 - [regex_basics](basics/13_standard_library/regex_basics.py)
+- [zoneinfo_time_zones](basics/13_standard_library/zoneinfo_time_zones.py)
 
 ## basics/14_testing
 - [assert_and_doctest](basics/14_testing/assert_and_doctest.py)
+- [async_tests](basics/14_testing/async_tests.py)
 - [mocking_basics](basics/14_testing/mocking_basics.py)
 - [unittest_basics](basics/14_testing/unittest_basics.py)
 
