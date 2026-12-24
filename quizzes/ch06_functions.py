@@ -125,6 +125,58 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "(1, 2) {'c': 3}",
+            "[1, 2] {'c': 3}",
+            '1 2 3',
+        ),
+        answer=0,
+        explain=(
+            '*args collects positionals into a tuple, **kwargs keywords into a dict.'
+        ),
+        code=(
+            'def f(*args, **kwargs):\n'
+            '    print(args, kwargs)\n'
+            'f(1, 2, c=3)\n'
+        ),
+    ),
+    Question(
+        prompt='In def f(a, /, b, *, c), how must c be passed?',
+        choices=(
+            'positionally only',
+            'by keyword only',
+            'either way',
+        ),
+        answer=1,
+        explain='Parameters after * are keyword-only.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '1 2 3',
+            '1 1 1',
+            '3 3 3',
+        ),
+        answer=0,
+        explain='nonlocal lets the inner function update the enclosing variable.',
+        code=(
+            'def counter():\n'
+            '    n = 0\n'
+            '    def inc():\n'
+            '        nonlocal n\n'
+            '        n += 1\n'
+            '        return n\n'
+            '    return inc\n'
+            'c = counter()\n'
+            'print(c(), c(), c())\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
