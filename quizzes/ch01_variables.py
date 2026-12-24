@@ -175,6 +175,49 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='Which is a valid variable name?',
+        choices=(
+            '2nd_place',
+            'second-place',
+            'second_place',
+        ),
+        answer=2,
+        explain='Names may not start with a digit or contain hyphens.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '0 0',
+            '0 1',
+            'an error',
+        ),
+        answer=0,
+        explain='Chained assignment binds both names to the same value.',
+        code=(
+            'a = b = 0\n'
+            'print(a, b)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '5',
+            '6',
+            'an error',
+        ),
+        answer=1,
+        explain='x += 1 rebinds x to x + 1.',
+        code=(
+            'x = 5\n'
+            'x += 1\n'
+            'print(x)\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
