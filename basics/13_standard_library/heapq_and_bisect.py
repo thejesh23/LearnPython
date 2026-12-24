@@ -63,6 +63,16 @@ def bisect_demo() -> None:
         print(f"score {score} -> {grades[bisect.bisect_right(cutoffs, score)]}")
 
 
+def bisect_key_demo() -> None:
+    # Since Python 3.10, key= lets you search a list of records sorted
+    # by one field, without building a separate list of keys.
+    people = [("ana", 19), ("ben", 25), ("cy", 31), ("di", 40)]
+    i = bisect.bisect_left(people, 30, key=lambda p: p[1])
+    print(f"first person aged 30 or more: {people[i]}")
+    bisect.insort(people, ("ed", 28), key=lambda p: p[1])
+    print(f"after inserting ed: {[name for name, _ in people]}")
+
+
 def main() -> None:
     heap_basics_demo()
     print()
@@ -71,6 +81,8 @@ def main() -> None:
     top_n_demo()
     print()
     bisect_demo()
+    print()
+    bisect_key_demo()
 
 
 if __name__ == "__main__":
