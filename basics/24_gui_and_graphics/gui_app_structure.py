@@ -26,8 +26,48 @@ def formulas_demo() -> None:
     print(f"   98.6 F = {f_to_c(98.6):.1f} C  (and -40 is the same in both)")
 
 
+class ConverterModel:
+    """Everything the window needs to know, as plain strings and lists."""
+
+    def __init__(self) -> None:
+        self.to_fahrenheit = True
+        self.history: list[str] = []
+
+    def toggle(self) -> None:
+        self.to_fahrenheit = not self.to_fahrenheit
+
+    def units(self) -> tuple[str, str]:
+        return ("C", "F") if self.to_fahrenheit else ("F", "C")
+
+    def convert(self, text: str) -> str:
+        """Turn what the user typed into the text the result label shows."""
+        try:
+            value = float(text.strip().replace(",", "."))
+        except ValueError:
+            return f"{text.strip() or 'nothing'!r} is not a number"
+        source, target = self.units()
+        if source == "C" and value < -273.15 or source == "F" and value < -459.67:
+            return "colder than absolute zero"
+        result = c_to_f(value) if self.to_fahrenheit else f_to_c(value)
+        line = f"{value:g} {source} = {result:.1f} {target}"
+        self.history.append(line)
+        return line
+
+
+def model_demo() -> None:
+    model = ConverterModel()
+    for typed in ("100", " 21,5 ", "hot", ""):
+        print(f"  typed {typed!r:<9} -> {model.convert(typed)}")
+    model.toggle()
+    print(f"  after toggle, units are {model.units()}")
+    print(f"  typed '212'     -> {model.convert('212')}")
+    print(f"history: {model.history}")
+
+
 def main() -> None:
     formulas_demo()
+    print()
+    model_demo()
 
 
 if __name__ == "__main__":
