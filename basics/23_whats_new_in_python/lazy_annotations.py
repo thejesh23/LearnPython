@@ -80,10 +80,31 @@ def formats_demo() -> None:
     run_on_314(FORMATS, FORMATS_OUTPUT)
 
 
+SELF_REFERENCE = """
+from annotationlib import get_annotations
+
+class Node:
+    value: int
+    next: Node | None = None   # mentions itself, no quotes
+
+print(get_annotations(Node))
+"""
+
+SELF_REFERENCE_OUTPUT = """
+{'value': <class 'int'>, 'next': Node | None}
+"""
+
+
+def self_reference_demo() -> None:
+    run_on_314(SELF_REFERENCE, SELF_REFERENCE_OUTPUT)
+
+
 def main() -> None:
     forward_reference_demo()
     print()
     formats_demo()
+    print()
+    self_reference_demo()
 
 
 if __name__ == "__main__":
