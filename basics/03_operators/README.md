@@ -24,6 +24,10 @@ Open [`exercises/ch03_operators.py`](../../exercises/ch03_operators.py), fill in
 
 Check what stuck: `python3 quizzes/ch03_operators.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch03_operators.py`](../../quizzes/ch03_operators.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 03](../../docs/challenges.md#03-operators).
+
 
 ---
 
