@@ -46,3 +46,11 @@ Chapter: [`basics/04_strings/`](../basics/04_strings/)
 1. [`slicing.py`](../basics/04_strings/slicing.py): Print every second character of a sentence, and the last word using only slicing and `rfind`.
 2. [`f_strings.py`](../basics/04_strings/f_strings.py): Print a three-row table of names and prices aligned with format specs like `:<10` and `:>8.2f`.
 3. [`common_methods.py`](../basics/04_strings/common_methods.py): Write a check that a string is a palindrome, ignoring case and spaces.
+
+## 05 Control flow
+
+Chapter: [`basics/05_control_flow/`](../basics/05_control_flow/)
+
+1. [`for_loop.py`](../basics/05_control_flow/for_loop.py): Print a multiplication table from 1 to 5 with nested loops.
+2. [`while_loop.py`](../basics/05_control_flow/while_loop.py): Add a countdown that stops early with `break` when it reaches a number you choose.
+3. [`match_statement.py`](../basics/05_control_flow/match_statement.py): Add a new `case` that handles a command with two arguments, such as `move 3 4`.
