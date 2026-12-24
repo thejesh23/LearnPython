@@ -22,6 +22,11 @@ python3 basics/10_async/async_await.py
 
 Open [`exercises/ch10_async.py`](../../exercises/ch10_async.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch10_async.py`](../../exercises/solutions/ch10_async.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch10_async.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch10_async.py`](../../quizzes/ch10_async.py))
+
+
 ## Going deeper
 
 - [`advanced/asyncio_patterns.py`](../../advanced/asyncio_patterns.py)
