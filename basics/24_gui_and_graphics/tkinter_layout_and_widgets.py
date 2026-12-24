@@ -12,6 +12,8 @@ plain class, tested here without a window. Pass --gui to open the form.
 """
 
 
+import inspect
+import sys
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -108,12 +110,61 @@ def form_demo() -> None:
     print(f"valid:      {form.summary()}")
 
 
+def build_form() -> None:
+    import tkinter as tk
+
+    root = tk.Tk()
+    root.title("Sign up")
+    name, email = tk.StringVar(), tk.StringVar()
+    newsletter = tk.BooleanVar()
+    message = tk.StringVar(value="Fill in the form")
+
+    tk.Label(root, text="Name:").grid(row=0, column=0, sticky="e")
+    tk.Entry(root, textvariable=name).grid(row=0, column=1)
+    tk.Label(root, text="Email:").grid(row=1, column=0, sticky="e")
+    tk.Entry(root, textvariable=email).grid(row=1, column=1)
+    plans = tk.Listbox(root, height=len(PLANS), exportselection=False)
+    for plan in PLANS:
+        plans.insert("end", plan)
+    plans.grid(row=2, column=1)
+    tk.Checkbutton(root, text="Newsletter", variable=newsletter).grid(
+        row=3, column=1, sticky="w")
+
+    def on_submit() -> None:
+        chosen = plans.curselection()  # a tuple of indexes, maybe empty
+        form = SignupForm(name.get(), email.get(),
+                          chosen[0] if chosen else None, newsletter.get())
+        problems = form.errors()
+        message.set("; ".join(problems) if problems else "Thanks, " + form.summary())
+
+    tk.Button(root, text="Sign up", command=on_submit).grid(row=4, column=1)
+    tk.Label(root, textvariable=message, wraplength=300).grid(
+        row=5, column=0, columnspan=2, pady=8)
+    root.mainloop()
+
+
+def gui_demo() -> None:
+    if "--gui" in sys.argv:
+        try:
+            build_form()
+        except ImportError as exc:
+            print(f"No tkinter here ({exc}); see the README.")
+        return
+    print("With --gui this builds the form below (layout code follows):")
+    print(sketch_grid([(0, 0, "Name:"), (0, 1, "[Entry]"), (1, 0, "Email:"),
+                       (1, 1, "[Entry]"), (2, 1, "[Listbox]"),
+                       (3, 1, "[x] Newsletter"), (4, 1, "[Sign up]")]))
+    print(inspect.getsource(build_form))
+
+
 def main() -> None:
     layout_demo()
     print()
     stringvar_demo()
     print()
     form_demo()
+    print()
+    gui_demo()
 
 
 if __name__ == "__main__":
