@@ -27,7 +27,7 @@ Open [`exercises/ch18_data_and_storage.py`](../../exercises/ch18_data_and_storag
 - [`advanced/pickle_and_serialisation.py`](../../advanced/pickle_and_serialisation.py)
 - [`advanced/hashing_and_secrets.py`](../../advanced/hashing_and_secrets.py)
 - [`advanced/memoryview_and_buffers.py`](../../advanced/memoryview_and_buffers.py)
-- [`compression/`](../../compression/)
+- [`data_compression/`](../../data_compression/)
 - [`crypto/`](../../crypto/)
 
 ---
