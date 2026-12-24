@@ -48,8 +48,49 @@ def links_demo() -> None:
         print(f"link: {link}")
 
 
+class OutlineParser(HTMLParser):
+    """Collect headings (h1-h6) and all visible text."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.headings: list[tuple[str, str]] = []
+        self.words: list[str] = []
+        self._heading: str | None = None
+        self._skip = 0  # inside <script>/<style>/<title>
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            self._heading = tag
+        elif tag in {"script", "style", "title"}:
+            self._skip += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == self._heading:
+            self._heading = None
+        elif tag in {"script", "style", "title"}:
+            self._skip -= 1
+
+    def handle_data(self, data: str) -> None:
+        text = " ".join(data.split())  # collapse newlines and runs of spaces
+        if not text or self._skip:
+            return
+        if self._heading:
+            self.headings.append((self._heading, text))
+        self.words.append(text)
+
+
+def outline_demo() -> None:
+    parser = OutlineParser()
+    parser.feed(PAGE)
+    for level, text in parser.headings:
+        print(f"{level}: {text}")
+    print(f"text: {' '.join(parser.words)}")
+
+
 def main() -> None:
     links_demo()
+    print()
+    outline_demo()
 
 
 if __name__ == "__main__":
