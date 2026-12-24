@@ -70,10 +70,58 @@ def mouse_demo() -> None:
     print(f"closest click to (190, 60): {clicks.nearest(190, 60)}")
 
 
+class RecordingCanvas:
+    """Has Canvas's drawing methods, but keeps shapes in a dict instead."""
+
+    def __init__(self, width: int, height: int) -> None:
+        self.width, self.height = width, height
+        self.items: dict[int, tuple[str, list[int]]] = {}
+
+    def _add(self, kind: str, coords: list[int]) -> int:
+        item_id = len(self.items) + 1  # tkinter ids also count up from 1
+        self.items[item_id] = (kind, coords)
+        return item_id
+
+    def create_rectangle(self, x1: int, y1: int, x2: int, y2: int) -> int:
+        return self._add("rectangle", [x1, y1, x2, y2])
+
+    def create_oval(self, x1: int, y1: int, x2: int, y2: int) -> int:
+        return self._add("oval", [x1, y1, x2, y2])
+
+    def coords(self, item_id: int, *new: int) -> list[int]:
+        kind, old = self.items[item_id]
+        if new:
+            self.items[item_id] = (kind, list(new))
+        return self.items[item_id][1]
+
+    def ascii(self, cell: int = 10) -> str:
+        grid = [["." for _ in range(self.width // cell)]
+                for _ in range(self.height // cell)]
+        for kind, (x1, y1, x2, y2) in self.items.values():
+            mark = "#" if kind == "rectangle" else "o"
+            for row in range(y1 // cell, min(y2 // cell, len(grid))):
+                for col in range(x1 // cell, min(x2 // cell, len(grid[0]))):
+                    grid[row][col] = mark
+        return "\n".join("".join(row) for row in grid)
+
+
+def canvas_demo() -> None:
+    canvas = RecordingCanvas(200, 80)
+    paddle = canvas.create_rectangle(70, 70, 130, 80)
+    ball = canvas.create_oval(20, 10, 30, 20)
+    print(f"paddle id {paddle}, ball id {ball}: {canvas.items}")
+    print(canvas.ascii())
+    canvas.coords(ball, 100, 40, 110, 50)  # move the ball
+    print("after canvas.coords(ball, 100, 40, 110, 50):")
+    print(canvas.ascii())
+
+
 def main() -> None:
     keyboard_demo()
     print()
     mouse_demo()
+    print()
+    canvas_demo()
 
 
 if __name__ == "__main__":
