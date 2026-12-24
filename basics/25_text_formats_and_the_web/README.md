@@ -30,6 +30,10 @@ Open [`exercises/ch25_text_formats_and_the_web.py`](../../exercises/ch25_text_fo
 
 Check what stuck: `python3 quizzes/ch25_text_formats_and_the_web.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch25_text_formats_and_the_web.py`](../../quizzes/ch25_text_formats_and_the_web.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 25](../../docs/challenges.md#25-text-formats-and-the-web).
+
 
 ## Going deeper
 
