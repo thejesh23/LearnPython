@@ -128,6 +128,60 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='In unittest, which method runs before each test method?',
+        choices=(
+            'setUp',
+            'setUpClass',
+            '__init__',
+        ),
+        answer=0,
+        explain=(
+            'setUp runs before every test; setUpClass runs once for'
+            ' the whole class.'
+        ),
+    ),
+    Question(
+        prompt='Which assertion checks that code raises ValueError?',
+        choices=(
+            'with self.assertRaises(ValueError):',
+            'self.assertError(ValueError)',
+            'self.assertTrue(ValueError)',
+        ),
+        answer=0,
+        explain=(
+            'assertRaises works as a context manager around the '
+            'code that should fail.'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '1 1',
+            '0 1',
+            '1 0',
+        ),
+        answer=0,
+        explain=(
+            'One test ran and it failed, so testsRun and '
+            'len(failures) are both 1.'
+        ),
+        code=(
+            'import io, unittest\n'
+            '\n'
+            'class T(unittest.TestCase):\n'
+            '    def test_x(self):\n'
+            '        self.assertEqual(1 + 1, 3)\n'
+            '\n'
+            'suite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\n'
+            'r = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\n'
+            'print(r.testsRun, len(r.failures))\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
