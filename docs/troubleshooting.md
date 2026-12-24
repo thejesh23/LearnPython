@@ -154,3 +154,13 @@ If PowerShell says running scripts is disabled, run
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or use cmd. You
 can always skip activation and call the environment's interpreter directly:
 `.venv/bin/python file.py` (Windows: `.venv\Scripts\python file.py`).
+
+## `pip` or `python -m pip`?
+
+Use **`python -m pip`** (Windows: `py -m pip`). Plain `pip` may belong to a
+different Python than the one you run, so the package lands in the wrong
+place and `import` still fails. `python -m pip` always installs for exactly
+that interpreter.
+
+If pip refuses with `externally-managed-environment`, your system Python is
+managed by the OS. Make a virtual environment (above) and install there.
