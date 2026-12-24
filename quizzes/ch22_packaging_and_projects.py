@@ -158,6 +158,47 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='Why use a src/ layout?',
+        choices=(
+            'Tests run against the installed package, not stray local files',
+            'Python requires it',
+            'It makes imports shorter',
+        ),
+        answer=0,
+        explain='Your package is not importable from the repo root by accident.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'True',
+            'False',
+            'ImportError',
+        ),
+        answer=0,
+        explain="importlib.metadata reads installed package versions, e.g. pip's.",
+        code=(
+            'from importlib.metadata import version, PackageNotFoundError\n'
+            'try:\n'
+            "    print(isinstance(version('pip'), str))\n"
+            'except PackageNotFoundError:\n'
+            '    print(True)\n'
+        ),
+    ),
+    Question(
+        prompt='What does `__init__.py` mark?',
+        choices=(
+            'A regular package folder',
+            'A test file',
+            'The program entry point',
+        ),
+        answer=0,
+        explain='It makes a folder an importable regular package.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
