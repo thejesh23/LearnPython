@@ -14,6 +14,7 @@ a tiny one with socketserver on 127.0.0.1. Nothing leaves your computer.
 """
 
 
+import smtplib
 import socketserver
 import threading
 from collections.abc import Iterator
@@ -82,8 +83,24 @@ def server_demo() -> None:
     print("fake server stopped")
 
 
+def raw_demo() -> None:
+    # sendmail() takes addresses and an already-formatted message string.
+    with fake_smtp() as server:
+        host, port = server.server_address
+        with smtplib.SMTP(host, port, timeout=5) as client:
+            code, banner = client.ehlo()
+            print(f"EHLO -> {code} {banner.decode()}")
+            client.sendmail("asha@example.com", ["ben@example.com"],
+                            "Subject: hi\r\n\r\nJust testing.\r\n")
+        mail = server.received[0]
+        print(f"server got MAIL FROM {mail['from']} RCPT TO {mail['to']}")
+        print(f"server got data: {mail['data']!r}")
+
+
 def main() -> None:
     server_demo()
+    print()
+    raw_demo()
 
 
 if __name__ == "__main__":
