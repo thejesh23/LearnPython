@@ -24,6 +24,10 @@ Open [`exercises/ch15_typing.py`](../../exercises/ch15_typing.py), fill in each 
 
 Check what stuck: `python3 quizzes/ch15_typing.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch15_typing.py`](../../quizzes/ch15_typing.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 15](../../docs/challenges.md#15-typing).
+
 
 ## Going deeper
 
