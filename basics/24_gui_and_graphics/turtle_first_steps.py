@@ -119,10 +119,28 @@ def square_demo() -> None:
     print(render(t.segments, width=21))
 
 
+def polygon(t: RecordingTurtle, sides: int, size: float) -> None:
+    # The turtle turns all the way round (360 degrees) over the whole shape,
+    # so each corner turns 360 / sides.
+    for _ in range(sides):
+        t.forward(size)
+        t.left(360 / sides)
+
+
+def polygon_demo() -> None:
+    for sides in (3, 5, 6):
+        t = RecordingTurtle()
+        polygon(t, sides, 60)
+        print(f"{sides} sides: turn {360 / sides:.1f} degrees at each corner")
+        print(render(t.segments, width=25))
+
+
 def main() -> None:
     moving_demo()
     print()
     square_demo()
+    print()
+    polygon_demo()
 
 
 if __name__ == "__main__":
