@@ -226,3 +226,23 @@ try:
 except* OSError as group:                      # exception groups
     ...
 ```
+
+## Files and I/O ([12](../basics/12_modules_io/))
+
+```python
+from pathlib import Path
+import json, csv
+
+path = Path("data") / "notes.txt"
+path.parent.mkdir(parents=True, exist_ok=True)
+path.write_text("hi\n", encoding="utf-8")
+text = path.read_text(encoding="utf-8")
+with path.open(encoding="utf-8") as f:          # closes the file for you
+    for line in f:
+        print(line.rstrip())
+for p in Path(".").glob("*.py"): print(p.name, p.suffix, p.stem)
+
+data = json.loads('{"a": 1}'); json.dumps(data, indent=2)
+with open("rows.csv", newline="", encoding="utf-8") as f:
+    for row in csv.DictReader(f): ...
+```
