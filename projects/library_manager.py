@@ -35,6 +35,7 @@ Uses:
 
 
 import argparse
+import json
 import logging
 import shlex
 import sqlite3
@@ -44,10 +45,14 @@ import threading
 from collections import Counter
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from dataclasses import dataclass, field, replace
+from dataclasses import asdict, dataclass, field, replace
 from datetime import date, timedelta
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, TypedDict
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlsplit
+from urllib.request import build_opener, ProxyHandler, Request
 
 
 log = logging.getLogger("library")
@@ -378,6 +383,123 @@ def cli_demo() -> None:
                 print(f"(exit code {code})")
 
 
+class ApiHandler(BaseHTTPRequestHandler):
+    """GET /books[?q=], GET /books/ID, GET /report, POST /books."""
+
+    library: LendingLibrary  # set on a subclass by make_server()
+
+    def log_message(self, format: str, *args: Any) -> None:
+        log.debug("http %s", format % args)
+
+    def reply(self, status: int, data: Any) -> None:
+        body = json.dumps(data, default=str).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self) -> None:
+        url = urlsplit(self.path)
+        parts = url.path.strip("/").split("/")
+        try:
+            match parts:
+                case ["books"]:
+                    query = parse_qs(url.query).get("q", [""])[0]
+                    found = self.library.search(query)
+                    self.reply(200, [asdict(b) for b in found])
+                case ["books", book_id] if book_id.isdigit():
+                    self.reply(200, asdict(self.library.get(int(book_id))))
+                case ["report"]:
+                    self.reply(200, self.library.report(date.today()))
+                case _:
+                    self.reply(404, {"error": "no such endpoint"})
+        except LibraryError as exc:
+            self.reply(404, {"error": str(exc)})
+
+    def do_POST(self) -> None:
+        if self.path != "/books":
+            self.reply(404, {"error": "no such endpoint"})
+            return
+        try:
+            data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            book = self.library.add(Book(data["title"], data["author"],
+                                         data.get("year"), data.get("tags", [])))
+        except (ValueError, KeyError, TypeError, LibraryError) as exc:
+            self.reply(400, {"error": f"bad book: {exc}"})
+            return
+        self.reply(201, asdict(book))
+
+
+@contextmanager
+def running_api(library: LendingLibrary, port: int = 0) -> Iterator[str]:
+    handler = type("BoundHandler", (ApiHandler,), {"library": library})
+    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_address[1]}"
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+opener = build_opener(ProxyHandler({}))  # never send 127.0.0.1 via a proxy
+
+
+def call(method: str, url: str, data: Any = None) -> tuple[int, Any]:
+    body = None if data is None else json.dumps(data).encode()
+    request = Request(url, data=body, method=method,
+                      headers={"Content-Type": "application/json"})
+    try:
+        with opener.open(request, timeout=5) as response:
+            return response.status, json.loads(response.read())
+    except HTTPError as exc:
+        return exc.code, json.loads(exc.read())
+
+
+def serve(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="library_manager.py serve")
+    parser.add_argument("--db", default="library.db")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args(argv[1:])
+    library = LendingLibrary(args.db)
+    with running_api(library, args.port) as base:
+        print(f"serving {args.db} at {base}/books, Ctrl+C to stop")
+        try:
+            threading.Event().wait()
+        except KeyboardInterrupt:
+            print()
+    library.close()
+    return 0
+
+
+ENTRY_POINTS["serve"] = serve
+
+
+def api_demo() -> None:
+    print("== stage 4: a JSON API ==")
+    with temp_lending_library() as library:
+        for book in STARTER_BOOKS:
+            library.add(replace(book))
+        library.lend(2, "Sam", on=date(2026, 11, 25))
+        with running_api(library) as base:
+            status, books = call("GET", base + "/books?q=python")
+            print(f"GET /books?q=python -> {status}: {[b['title'] for b in books]}")
+            status, book = call("GET", base + "/books/3")
+            print(f"GET /books/3        -> {status}: {book['title']}, {book['year']}")
+            status, err = call("GET", base + "/books/42")
+            print(f"GET /books/42       -> {status}: {err}")
+            new = {"title": "Clean Code", "author": "Robert C. Martin", "year": 2008}
+            status, book = call("POST", base + "/books", new)
+            print(f"POST /books         -> {status}: id {book['id']}")
+            status, err = call("POST", base + "/books", {"title": "No author"})
+            print(f"POST bad book       -> {status}: {err['error']}")
+            status, rep = call("GET", base + "/report")
+            print(f"GET /report         -> {status}: {rep['books']} books,"
+                  f" {len(rep['overdue'])} overdue")
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, stream=sys.stdout,
                         format="  [log] %(message)s")
@@ -389,6 +511,8 @@ def main() -> None:
     lending_demo()
     print()
     cli_demo()
+    print()
+    api_demo()
 
 
 if __name__ == "__main__":
