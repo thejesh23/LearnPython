@@ -25,8 +25,19 @@ def stdlib_demo() -> None:
     print(f"plus {python_files} .py modules")
 
 
+def read_text_demo() -> None:
+    # The email package ships a design note, architecture.rst, as a resource.
+    note = files("email") / "architecture.rst"
+    text = note.read_text(encoding="utf-8")
+    print(f"{note.name}: {len(text.splitlines())} lines")
+    for line in text.splitlines()[:3]:
+        print(f"  | {line}")
+
+
 def main() -> None:
     stdlib_demo()
+    print()
+    read_text_demo()
 
 
 if __name__ == "__main__":
