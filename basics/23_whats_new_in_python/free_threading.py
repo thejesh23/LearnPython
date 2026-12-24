@@ -61,10 +61,20 @@ def timing_demo() -> None:
     print("build with several cores the threaded run can be much faster.")
 
 
+def getting_it() -> None:
+    print("How to try the free-threaded build:")
+    print("  python.org installers (macOS, Windows): tick 'free-threaded'")
+    print("  uv:        uv python install 3.14t")
+    print("  then run:  python3.14t -c 'import sys; print(sys._is_gil_enabled())'")
+    print("Locks still matter: no GIL means races (chapter 16) are easier to hit.")
+
+
 def main() -> None:
     build_info()
     print()
     timing_demo()
+    print()
+    getting_it()
 
 
 if __name__ == "__main__":
