@@ -16,6 +16,7 @@ robots.txt, send an honest User-Agent, wait between requests, and cache.
 
 import tempfile
 import threading
+import urllib.request
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from functools import partial
@@ -72,8 +73,27 @@ def server_demo() -> None:
     print("server stopped and temp folder removed")
 
 
+USER_AGENT = "LearnPythonBot/1.0 (lesson crawler)"
+
+
+def fetch(url: str) -> str:
+    """GET url and return its body as text."""
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=5) as response:
+        charset = response.headers.get_content_charset() or "utf-8"
+        return response.read().decode(charset)
+
+
+def fetch_demo() -> None:
+    with serve_site() as base:
+        body = fetch(base + "index.html")
+        print(f"index.html: {body}")
+
+
 def main() -> None:
     server_demo()
+    print()
+    fetch_demo()
 
 
 if __name__ == "__main__":
