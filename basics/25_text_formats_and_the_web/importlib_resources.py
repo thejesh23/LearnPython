@@ -11,7 +11,10 @@ or wheel. importlib.resources asks the import system instead:
 """
 
 
+import sys
+import tempfile
 from importlib.resources import as_file, files
+from pathlib import Path
 
 
 def stdlib_demo() -> None:
@@ -43,12 +46,33 @@ def as_file_demo() -> None:
         print(f"size on disk: {path.stat().st_size > 0}")
 
 
+def own_package_demo() -> None:
+    with tempfile.TemporaryDirectory() as folder:
+        package = Path(folder, "plantdb")
+        (package / "data").mkdir(parents=True)
+        (package / "__init__.py").write_text("", encoding="utf-8")
+        (package / "data" / "plants.csv").write_text(
+            "name,days\ntomato,70\nbasil,30\n", encoding="utf-8"
+        )
+        sys.path.insert(0, folder)  # make plantdb importable
+        try:
+            csv_file = files("plantdb") / "data" / "plants.csv"
+            for row in csv_file.read_text(encoding="utf-8").splitlines():
+                print(f"  {row}")
+        finally:
+            sys.path.remove(folder)
+            sys.modules.pop("plantdb", None)
+    print("temporary package removed")
+
+
 def main() -> None:
     stdlib_demo()
     print()
     read_text_demo()
     print()
     as_file_demo()
+    print()
+    own_package_demo()
 
 
 if __name__ == "__main__":
