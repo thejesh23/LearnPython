@@ -121,6 +121,53 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '{"a": [1, 2]}',
+            "{'a': [1, 2]}",
+            'a: [1, 2]',
+        ),
+        answer=0,
+        explain='json.dumps writes JSON, which uses double quotes.',
+        code=(
+            'import json\n'
+            "print(json.dumps({'a': [1, 2]}))\n"
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'None',
+            'null',
+            'an error',
+        ),
+        answer=0,
+        explain='JSON null becomes Python None.',
+        code=(
+            'import json\n'
+            "print(json.loads('null'))\n"
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "['name', 'age'] ['Ana', '30']",
+            "['name', 'age']",
+            'Ana 30',
+        ),
+        answer=0,
+        explain='csv.reader yields each row as a list of strings.',
+        code=(
+            'import csv, io\n'
+            "rows = list(csv.reader(io.StringIO('name,age\\nAna,30\\n')))\n"
+            'print(rows[0], rows[1])\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
