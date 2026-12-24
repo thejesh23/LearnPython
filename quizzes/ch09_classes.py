@@ -136,6 +136,58 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'meow',
+            '...',
+            'an error',
+        ),
+        answer=0,
+        explain="The subclass method overrides the parent's.",
+        code=(
+            'class Animal:\n'
+            '    def sound(self):\n'
+            "        return '...'\n"
+            'class Cat(Animal):\n'
+            '    def sound(self):\n'
+            "        return 'meow'\n"
+            'print(Cat().sound())\n'
+        ),
+    ),
+    Question(
+        prompt='What does super().__init__(...) do?',
+        choices=(
+            "Calls the parent class's __init__",
+            'Creates a second object',
+            'Makes the class abstract',
+        ),
+        answer=0,
+        explain="It lets the subclass reuse the parent's setup.",
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '25',
+            '5',
+            'an error',
+        ),
+        answer=0,
+        explain='A @property runs code but is read like an attribute.',
+        code=(
+            'class Box:\n'
+            '    def __init__(self, w):\n'
+            '        self.w = w\n'
+            '    @property\n'
+            '    def area(self):\n'
+            '        return self.w * self.w\n'
+            'print(Box(5).area)\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
