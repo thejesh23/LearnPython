@@ -112,10 +112,39 @@ def star_demo() -> None:
         print(render(t.segments, width=41))
 
 
+def tree(t: RecordingTurtle, length: float, depth: int) -> None:
+    """Draw a trunk, then two smaller trees on top of it, then come back."""
+    if depth == 0:  # the base case: without it the calls never end
+        return
+    t.forward(length)
+    t.left(30)
+    tree(t, length * 0.6, depth - 1)
+    t.right(60)
+    tree(t, length * 0.6, depth - 1)
+    t.left(30)
+    t.penup()
+    t.forward(-length)  # walk back down the trunk without drawing over it
+    t.pendown()
+
+
+def tree_demo() -> None:
+    for depth in (1, 2, 3, 6):
+        t = RecordingTurtle()
+        t.left(90)  # face up
+        tree(t, 60, depth)
+        print(f"depth {depth}: {len(t.segments)} branches (2 ** {depth} - 1)")
+    t = RecordingTurtle()
+    t.left(90)
+    tree(t, 60, 5)
+    print(render(t.segments, width=41))
+
+
 def main() -> None:
     spiral_demo()
     print()
     star_demo()
+    print()
+    tree_demo()
 
 
 if __name__ == "__main__":
