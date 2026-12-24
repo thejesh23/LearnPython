@@ -120,3 +120,7 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Iterable**: Anything you can loop over with `for`: it returns an iterator from `iter()`. [Chapter 08](../basics/08_iterators/)
 
 **Iterator**: An object that yields the next value from `next()` and raises `StopIteration` when done. [Chapter 08](../basics/08_iterators/)
+
+## J
+
+**JSON**: JavaScript Object Notation, a text format for nested data, read and written with the `json` module. [Chapter 12](../basics/12_modules_io/)
