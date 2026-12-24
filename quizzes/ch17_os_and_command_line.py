@@ -171,6 +171,50 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What exit code means success by convention?',
+        choices=(
+            '0',
+            '1',
+            '-1',
+        ),
+        answer=0,
+        explain='Zero is success; any non-zero value signals failure.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '2',
+            'None',
+            'nothing',
+        ),
+        answer=0,
+        explain='sys.exit raises SystemExit carrying the code, which you can catch.',
+        code=(
+            'import sys\n'
+            'try:\n'
+            '    sys.exit(2)\n'
+            'except SystemExit as e:\n'
+            '    print(e.code)\n'
+        ),
+    ),
+    Question(
+        prompt='Which runs even when a script ends with sys.exit()?',
+        choices=(
+            'finally blocks and atexit handlers',
+            'Nothing',
+            'Only print statements',
+        ),
+        answer=0,
+        explain=(
+            'SystemExit is an exception, so finally runs; atexit '
+            'handlers run at shutdown.'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
