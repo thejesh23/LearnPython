@@ -51,6 +51,16 @@ Each category folder may hold one small working package that wraps its single-fi
   before its solutions file.
 - Use only what the chapter (and earlier chapters) taught.
 
+## Quizzes: `quizzes/`
+
+- One file per chapter, `chNN_<topic>.py`, using the same quiz engine block
+  (copy it from any existing quiz; do not edit it).
+- A question with `code` asks what the code prints. Its correct choice must be
+  exactly the code's printed output: the quiz runs the code and checks this
+  every time it starts, so a wrong answer key fails CI.
+- Without arguments the file prints every question and answer; `--play`
+  asks the reader. Link the quiz from the chapter README's "Quiz" section.
+
 ## Projects: `projects/`
 
 - One complete program per file, built up over a few commits.
