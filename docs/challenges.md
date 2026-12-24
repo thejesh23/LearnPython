@@ -102,3 +102,11 @@ Chapter: [`basics/11_errors/`](../basics/11_errors/)
 1. [`try_except.py`](../basics/11_errors/try_except.py): Add an `else` and a `finally` to one example and print which blocks ran.
 2. [`custom_exceptions.py`](../basics/11_errors/custom_exceptions.py): Add a subclass of the custom exception with an extra attribute, and catch it by its base class.
 3. [`raising_exceptions.py`](../basics/11_errors/raising_exceptions.py): Re-raise a `KeyError` as your own error with `raise ... from` and read the chained traceback.
+
+## 12 Modules and I/O
+
+Chapter: [`basics/12_modules_io/`](../basics/12_modules_io/)
+
+1. [`files_and_pathlib.py`](../basics/12_modules_io/files_and_pathlib.py): List every `.py` file in a temporary folder you create, sorted by size.
+2. [`json_io.py`](../basics/12_modules_io/json_io.py): Round-trip a dict containing a date by converting the date to an ISO string and back.
+3. [`context_managers.py`](../basics/12_modules_io/context_managers.py): Write a context manager class that prints how long its block took.
