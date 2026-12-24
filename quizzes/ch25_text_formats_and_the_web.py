@@ -176,6 +176,45 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='Why prefer ast.literal_eval to eval for data?',
+        choices=(
+            'eval runs any code, literal_eval only reads literals',
+            'literal_eval is faster',
+            'eval cannot read lists',
+        ),
+        answer=0,
+        explain='Never eval text you did not write.',
+    ),
+    Question(
+        prompt="What does importlib.resources.files('pkg') give you?",
+        choices=(
+            'A path-like Traversable for data files inside a package',
+            'A list of imports',
+            'The package version',
+        ),
+        answer=0,
+        explain='It finds data shipped with a package, even inside a zip.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'Module FunctionDef',
+            'Module Call',
+            'FunctionDef',
+        ),
+        answer=0,
+        explain='ast.parse returns a Module whose body holds statement nodes.',
+        code=(
+            'import ast\n'
+            "tree = ast.parse('def f(): pass')\n"
+            'print(type(tree).__name__, type(tree.body[0]).__name__)\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
