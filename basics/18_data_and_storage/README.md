@@ -25,6 +25,10 @@ Open [`exercises/ch18_data_and_storage.py`](../../exercises/ch18_data_and_storag
 
 Check what stuck: `python3 quizzes/ch18_data_and_storage.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch18_data_and_storage.py`](../../quizzes/ch18_data_and_storage.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 18](../../docs/challenges.md#18-data-and-storage).
+
 
 ## Going deeper
 
