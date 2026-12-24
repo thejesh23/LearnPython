@@ -182,3 +182,11 @@ Chapter: [`basics/21_pythonic_code/`](../basics/21_pythonic_code/)
 1. [`idiomatic_loops.py`](../basics/21_pythonic_code/idiomatic_loops.py): Rewrite a `range(len(...))` loop of your own using `enumerate` or `zip`.
 2. [`eafp_vs_lbyl.py`](../basics/21_pythonic_code/eafp_vs_lbyl.py): Write the same dict lookup both ways and decide which you prefer.
 3. [`common_mistakes.py`](../basics/21_pythonic_code/common_mistakes.py): Add another classic mistake (such as `is` with integers) with its fix.
+
+## 22 Packaging and projects
+
+Chapter: [`basics/22_packaging_and_projects/`](../basics/22_packaging_and_projects/)
+
+1. [`virtual_environments.py`](../basics/22_packaging_and_projects/virtual_environments.py): Create a virtual environment by hand following the file, and print `sys.prefix` inside it.
+2. [`pyproject_and_packages.py`](../basics/22_packaging_and_projects/pyproject_and_packages.py): Add a console script entry to the example `pyproject.toml` text.
+3. [`project_layout_and_tests.py`](../basics/22_packaging_and_projects/project_layout_and_tests.py): Add one more module and test to the generated example project.
