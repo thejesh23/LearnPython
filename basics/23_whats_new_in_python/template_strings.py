@@ -61,8 +61,36 @@ def anatomy_demo() -> None:
     run_on_314(ANATOMY, ANATOMY_OUTPUT)
 
 
+SAFE_HTML = """
+import html
+from string.templatelib import Interpolation, Template
+
+def render_html(template: Template) -> str:
+    parts = []
+    for part in template:
+        if isinstance(part, Interpolation):
+            parts.append(html.escape(str(part.value)))  # values get escaped
+        else:
+            parts.append(part)                          # our own text does not
+    return "".join(parts)
+
+comment = "<script>alert('hi')</script>"
+print(render_html(t"<p>{comment}</p>"))
+"""
+
+SAFE_HTML_OUTPUT = """
+<p>&lt;script&gt;alert(&#x27;hi&#x27;)&lt;/script&gt;</p>
+"""
+
+
+def safe_html_demo() -> None:
+    run_on_314(SAFE_HTML, SAFE_HTML_OUTPUT)
+
+
 def main() -> None:
     anatomy_demo()
+    print()
+    safe_html_demo()
 
 
 if __name__ == "__main__":
