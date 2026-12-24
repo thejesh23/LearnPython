@@ -14,6 +14,7 @@ line by line; if the tests pass, it is a valid solution.
 """
 
 
+import ast
 import runpy
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -74,10 +75,21 @@ def check_make_email() -> None:
     report("3. make_email", EXERCISES["test_make_email"], make_email)
 
 
+def parse_setting(line: str) -> tuple[str, object]:
+    name, _, value = line.partition("=")  # partition splits on the first "="
+    # literal_eval raises ValueError for anything that is not a literal.
+    return name.strip(), ast.literal_eval(value.strip())
+
+
+def check_parse_setting() -> None:
+    report("4. parse_setting", EXERCISES["test_parse_setting"], parse_setting)
+
+
 def main() -> None:
     check_extract_links()
     check_count_tags()
     check_make_email()
+    check_parse_setting()
 
 
 if __name__ == "__main__":
