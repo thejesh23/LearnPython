@@ -70,3 +70,11 @@ Chapter: [`basics/07_collections/`](../basics/07_collections/)
 1. [`comprehensions.py`](../basics/07_collections/comprehensions.py): Build a dict mapping each word in a sentence to its length, keeping only words longer than three letters.
 2. [`sorting.py`](../basics/07_collections/sorting.py): Sort a list of `(name, age)` tuples by age descending, then name ascending.
 3. [`copying_and_references.py`](../basics/07_collections/copying_and_references.py): Show a nested list changing through a shallow copy, then fix it with `copy.deepcopy`.
+
+## 08 Iterators and generators
+
+Chapter: [`basics/08_iterators/`](../basics/08_iterators/)
+
+1. [`generators.py`](../basics/08_iterators/generators.py): Write a generator that yields the Fibonacci numbers below a limit.
+2. [`itertools_tour.py`](../basics/08_iterators/itertools_tour.py): Use `itertools.groupby` to group a sorted list of words by their first letter.
+3. [`generator_pipelines.py`](../basics/08_iterators/generator_pipelines.py): Add a stage to the pipeline that skips blank lines, without building any list.
