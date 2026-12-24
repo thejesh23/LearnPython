@@ -18,3 +18,21 @@ def main() -> None:
 if __name__ == "__main__":   # run only when executed, not when imported
     main()
 ```
+
+## Variables and types ([01](../basics/01_variables/), [02](../basics/02_types/))
+
+```python
+count = 3                  # int (unbounded)
+price = 9.99               # float
+name = "Ada"               # str (immutable)
+ready = True               # bool: True / False
+nothing = None             # the "no value" value
+a, b = 1, 2                # unpacking;  a, b = b, a  swaps
+first, *rest = [1, 2, 3]   # first=1, rest=[2, 3]
+MAX_SIZE = 100             # constant by convention (UPPER_CASE)
+int("42"), float("1.5"), str(7), bool("")   # 42 1.5 '7' False
+type(x), isinstance(x, (int, float))
+from decimal import Decimal; Decimal("0.1") + Decimal("0.2")  # exact 0.3
+```
+
+Falsy values: `False`, `None`, `0`, `0.0`, `""`, `[]`, `{}`, `set()`, `()`.
