@@ -181,6 +181,58 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '1 3',
+            '1 2 3',
+            '1',
+        ),
+        answer=0,
+        explain='continue skips the rest of that pass.',
+        code=(
+            'out = []\n'
+            'for x in [1, 2, 3]:\n'
+            '    if x == 2:\n'
+            '        continue\n'
+            '    out.append(x)\n'
+            'print(*out)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'origin',
+            'x-axis 3',
+            'somewhere',
+        ),
+        answer=1,
+        explain='match tries cases top to bottom and binds names in the pattern.',
+        code=(
+            'point = (3, 0)\n'
+            'match point:\n'
+            '    case (0, 0):\n'
+            '        print("origin")\n'
+            '    case (x, 0):\n'
+            '        print("x-axis", x)\n'
+            '    case _:\n'
+            '        print("somewhere")\n'
+        ),
+    ),
+    Question(
+        prompt='What does case _: mean in a match statement?',
+        choices=(
+            'match an underscore string',
+            'a catch-all that matches anything',
+            'skip this case',
+        ),
+        answer=1,
+        explain='_ is the wildcard pattern.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
