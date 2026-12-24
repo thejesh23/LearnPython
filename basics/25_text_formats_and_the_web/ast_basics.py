@@ -83,12 +83,32 @@ def literal_eval_demo() -> None:
             print(f"refused {dangerous!r}: {type(exc).__name__}")
 
 
+class DoubleNumbers(ast.NodeTransformer):
+    """Replace every integer constant n with n * 2."""
+
+    def visit_Constant(self, node: ast.Constant) -> ast.AST:
+        if isinstance(node.value, int) and not isinstance(node.value, bool):
+            return ast.copy_location(ast.Constant(node.value * 2), node)
+        return node
+
+
+def transformer_demo() -> None:
+    source = "x = 10\nprint('x + 1 =', x + 1)"
+    tree = DoubleNumbers().visit(ast.parse(source))
+    ast.fix_missing_locations(tree)  # new nodes need line numbers
+    print(f"rewritten source: {ast.unparse(tree)!r}")
+    code = compile(tree, filename="<doubled>", mode="exec")
+    exec(code, {})  # runs the changed program
+
+
 def main() -> None:
     parse_demo()
     print()
     visitor_demo()
     print()
     literal_eval_demo()
+    print()
+    transformer_demo()
 
 
 if __name__ == "__main__":
