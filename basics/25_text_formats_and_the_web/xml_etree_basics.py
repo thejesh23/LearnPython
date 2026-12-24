@@ -72,6 +72,25 @@ def build_demo() -> None:
     print(ET.tostring(root, encoding="unicode"))
 
 
+FEED = """<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:media="http://search.yahoo.com/mrss/">
+  <entry><title>First</title><media:thumbnail url="a.png"/></entry>
+  <entry><title>Second</title><media:thumbnail url="b.png"/></entry>
+</feed>"""
+
+
+def namespace_demo() -> None:
+    root = ET.fromstring(FEED)
+    print(f"real tag name: {root.tag}")  # {namespace-uri}localname
+    ns = {"atom": "http://www.w3.org/2005/Atom",
+          "media": "http://search.yahoo.com/mrss/"}
+    for entry in root.findall("atom:entry", ns):
+        title = entry.findtext("atom:title", namespaces=ns)
+        thumb = entry.find("media:thumbnail", ns).get("url")
+        print(f"  {title}: {thumb}")
+    print("Untrusted XML? use defusedxml.ElementTree.fromstring instead.")
+
+
 def main() -> None:
     parse_demo()
     print()
@@ -80,6 +99,8 @@ def main() -> None:
     xpath_demo()
     print()
     build_demo()
+    print()
+    namespace_demo()
 
 
 if __name__ == "__main__":
