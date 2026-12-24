@@ -124,6 +124,49 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='Why never unpickle data from an untrusted source?',
+        choices=(
+            'Unpickling can run arbitrary code',
+            'It is slow',
+            'It loses types',
+        ),
+        answer=0,
+        explain='A pickle can tell Python to call any function while loading.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'True',
+            'False',
+            'TypeError',
+        ),
+        answer=0,
+        explain='pickle round-trips the object to an equal copy.',
+        code=(
+            'import pickle\n'
+            "data = {'a': [1, 2]}\n"
+            'print(pickle.loads(pickle.dumps(data)) == data)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '4 1',
+            '2 1',
+            '4 256',
+        ),
+        answer=0,
+        explain=(
+            "'<I' is a 4-byte little-endian unsigned int; it packs "
+            '1 as 01 00 00 00.'
+        ),
+        code="import struct\nb = struct.pack('<I', 1)\nprint(len(b), b[0])\n",
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
