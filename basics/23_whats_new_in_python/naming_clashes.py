@@ -13,7 +13,10 @@ our folder to `data_compression/` so the two can never be confused.
 """
 
 
+import subprocess
 import sys
+import tempfile
+from pathlib import Path
 
 
 def stdlib_names_demo() -> None:
@@ -27,8 +30,35 @@ def stdlib_names_demo() -> None:
         print("('compression' only joined the list in 3.14.)")
 
 
+SHOW_RANDOM = "import random; print('random came from:', random.__file__)"
+
+
+def run_in(folder: str, *flags: str) -> str:
+    """Run a one-liner with `folder` as the current directory."""
+    result = subprocess.run(
+        [sys.executable, *flags, "-c", SHOW_RANDOM],
+        cwd=folder,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    return (result.stdout + result.stderr).strip()
+
+
+def shadowing_demo() -> None:
+    with tempfile.TemporaryDirectory() as folder:
+        print(f"empty folder:    {Path(run_in(folder).split()[-1]).name}")
+        # Now plant our own random.py next to the code that imports random.
+        (Path(folder) / "random.py").write_text("__name__  # an impostor\n")
+        found = run_in(folder).split()[-1]
+        where = "our folder!" if Path(found).parent == Path(folder).resolve() else found
+        print(f"with random.py:  {Path(found).name} from {where}")
+
+
 def main() -> None:
     stdlib_names_demo()
+    print()
+    shadowing_demo()
 
 
 if __name__ == "__main__":
