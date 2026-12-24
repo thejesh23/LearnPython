@@ -254,6 +254,56 @@ def template_demo() -> None:
             print(f"wrote {path.relative_to(out).as_posix():<38} {size} bytes")
 
 
+def index_html(pages: list[Page]) -> str:
+    posts = sorted((p for p in pages if p.date), key=lambda p: p.date, reverse=True)
+    lines = [f"<h1>{SITE_NAME}</h1>", "<ul>"]
+    for post in posts:
+        tags = ", ".join(t.strip() for t in post.meta.get("tags", "").split(","))
+        lines.append(
+            f'  <li>{post.date} <a href="{output_name(post)}">'
+            f"{html.escape(post.title)}</a> <small>{tags}</small></li>"
+        )
+    lines.append("</ul>")
+    return "\n".join(lines)
+
+
+def build_site(src: Path, out: Path) -> list[Path]:
+    pages = load_pages(src)
+    written = write_pages(pages, out)
+    index = out / "index.html"
+    index.write_text(render("Home", index_html(pages), nav_html(pages, "")), "utf-8")
+    return [index, *written]
+
+
+def tree(root: Path) -> str:
+    lines = [root.name + "/"]
+    for path in sorted(root.rglob("*")):
+        depth = len(path.relative_to(root).parts)
+        lines.append("    " * depth + path.name + ("/" if path.is_dir() else ""))
+    return "\n".join(lines)
+
+
+def build_command(args: list[str]) -> None:
+    """--build SRC OUT: build a real folder of .md pages."""
+    if len(args) < 2:
+        raise SystemExit("usage: static_site_generator.py --build SRC_DIR OUT_DIR")
+    written = build_site(Path(args[0]), Path(args[1]))
+    print(f"wrote {len(written)} pages to {args[1]}")
+
+
+ENTRY_POINTS["--build"] = build_command
+
+
+def site_demo() -> None:
+    print("== stage 4: the finished site ==")
+    with sample_source() as src:
+        out = src.parent / "site"
+        build_site(src, out)
+        print(tree(out))
+        print()
+        print((out / "index.html").read_text("utf-8"))
+
+
 def main() -> None:
     for flag, run in ENTRY_POINTS.items():
         if flag in sys.argv:
@@ -264,6 +314,8 @@ def main() -> None:
     markdown_demo()
     print()
     template_demo()
+    print()
+    site_demo()
 
 
 if __name__ == "__main__":
