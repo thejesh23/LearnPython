@@ -30,6 +30,7 @@ Uses:
 
 
 import math
+import sys
 import tempfile
 from collections.abc import Callable
 from pathlib import Path
@@ -193,6 +194,47 @@ def svg_demo() -> None:
     print("(the files were in a temporary folder, now removed)")
 
 
+def ascii_preview(pen: RecordingPen, cols: int = 48, rows: int = 20) -> str:
+    """Rasterise the lines onto a grid of characters."""
+    x0, y0, x1, y1 = pen.bounds()
+    grid = [[" "] * cols for _ in range(rows)]
+    sx = (cols - 1) / ((x1 - x0) or 1)
+    sy = (rows - 1) / ((y1 - y0) or 1)
+    for ax, ay, bx, by in pen.segments:
+        steps = max(1, int(max(abs(bx - ax) * sx, abs(by - ay) * sy) * 2))
+        for i in range(steps + 1):
+            t = i / steps
+            col = round((ax + (bx - ax) * t - x0) * sx)
+            row = round((y1 - (ay + (by - ay) * t)) * sy)
+            grid[row][col] = "#"
+    return "\n".join("".join(r).rstrip() for r in grid)
+
+
+def draw_for_real(names: list[str]) -> None:
+    """--draw: the same functions, drawn by the real turtle module."""
+    import turtle  # imported here: it needs a display, the demo does not
+
+    screen = turtle.Screen()
+    screen.title("turtle_art.py")
+    pen = turtle.Turtle()
+    pen.speed(0)
+    for name in names or list(ARTWORKS):
+        pen.reset()
+        pen.speed(0)
+        pen.left(90)  # match RecordingPen: start facing up
+        ARTWORKS[name](pen)
+    screen.exitonclick()
+
+
+def ascii_demo() -> None:
+    print("== stage 5: ASCII previews (run with --draw for a window) ==")
+    for name in ["tree", "snowflake"]:
+        pen = RecordingPen()
+        ARTWORKS[name](pen)
+        print(f"-- {name} --")
+        print(ascii_preview(pen))
+
+
 def main() -> None:
     spiral_demo()
     print()
@@ -201,6 +243,11 @@ def main() -> None:
     snowflake_demo()
     print()
     svg_demo()
+    print()
+    if "--draw" in sys.argv:
+        draw_for_real(sys.argv[sys.argv.index("--draw") + 1 :])
+        return
+    ascii_demo()
 
 
 if __name__ == "__main__":
