@@ -198,3 +198,11 @@ Chapter: [`basics/23_whats_new_in_python/`](../basics/23_whats_new_in_python/)
 1. [`better_error_messages.py`](../basics/23_whats_new_in_python/better_error_messages.py): Trigger a `NameError` from a typo and read the "Did you mean" suggestion.
 2. [`template_strings.py`](../basics/23_whats_new_in_python/template_strings.py): Write your own t-string processor that upper-cases every interpolated value (3.14 only).
 3. [`naming_clashes.py`](../basics/23_whats_new_in_python/naming_clashes.py): Save a scratch file named after a stdlib module and see the warning, then delete it.
+
+## 24 GUI and graphics
+
+Chapter: [`basics/24_gui_and_graphics/`](../basics/24_gui_and_graphics/)
+
+1. [`tkinter_first_window.py`](../basics/24_gui_and_graphics/tkinter_first_window.py): Add a second button that changes the label's text, and run it with `--gui`.
+2. [`turtle_patterns.py`](../basics/24_gui_and_graphics/turtle_patterns.py): Change the pattern's angle and repeat count and draw a new shape with `--draw`.
+3. [`tkinter_events_and_canvas.py`](../basics/24_gui_and_graphics/tkinter_events_and_canvas.py): Make the canvas draw a dot wherever you click.
