@@ -111,6 +111,45 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does tracemalloc measure?',
+        choices=(
+            'Memory allocations',
+            'CPU time',
+            'Disk I/O',
+        ),
+        answer=0,
+        explain='It traces where Python allocates memory.',
+    ),
+    Question(
+        prompt='Membership test that stays fast as data grows?',
+        choices=(
+            'x in a_set',
+            'x in a_list',
+            'x in a_tuple',
+        ),
+        answer=0,
+        explain='Sets hash; lists and tuples scan item by item.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '1 2',
+            '2 1',
+            '1 1',
+        ),
+        answer=0,
+        explain='deque.popleft is O(1); the oldest item comes out first.',
+        code=(
+            'from collections import deque\n'
+            'd = deque([1, 2, 3])\n'
+            'print(d.popleft(), d.popleft())\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
