@@ -42,3 +42,19 @@ If typing `python` opens the Microsoft Store, either install from the Store
 or turn off the "App execution aliases" for `python.exe` in Settings and use
 `py`. Tick "Add python.exe to PATH" in the installer if you want `python` to
 work too. See [chapter 00](../basics/00_hello_world/).
+
+## My Mac says Python 3.9
+
+macOS ships an old `python3` (3.9) with the Xcode command-line tools. This
+course needs **3.12 or newer**. Install a current version from python.org (or
+`brew install python@3.13`), open a new terminal, and check which one runs:
+
+```bash
+which -a python3        # every python3 on your PATH, first one wins
+python3 --version
+python3.13 --version    # the versioned name always works
+```
+
+If the old one still comes first, run files with `python3.13` (or whichever
+version you installed), or put `/usr/local/bin` / `/opt/homebrew/bin` before
+`/usr/bin` in your `PATH`.
