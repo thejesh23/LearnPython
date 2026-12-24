@@ -146,6 +146,14 @@ $ python3 exercises/ch07_collections.py
 
 Every exercise file has a matching file in [`exercises/solutions/`](exercises/solutions/) that runs the same tests against an idiomatic answer.
 
+## Quizzes
+
+[`quizzes/`](quizzes/) has a quiz for every chapter: "what does this print?" questions and concept questions. Run one to see every answer explained (code questions check themselves by running the code), or add `--play` to answer them yourself:
+
+```bash
+python3 quizzes/ch07_collections.py --play
+```
+
 ## Projects
 
 [`projects/`](projects/) has twelve complete programs, from a quiz game and a text adventure to an expense tracker on SQLite and a URL shortener with its own web server. Each one lists the chapters it draws on, runs a scripted demo by default, and was built up commit by commit, so its history replays how it was made.
