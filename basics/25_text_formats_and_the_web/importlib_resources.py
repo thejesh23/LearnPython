@@ -65,6 +65,27 @@ def own_package_demo() -> None:
     print("temporary package removed")
 
 
+PYPROJECT = """
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plantdb"
+version = "0.1.0"
+
+[tool.setuptools.package-data]
+plantdb = ["data/*.csv"]
+"""
+
+
+def packaging_demo() -> None:
+    print("To ship data files, tell the build backend to include them:")
+    print(PYPROJECT.rstrip())
+    print("Then code reads them with files('plantdb') / 'data' / 'plants.csv',")
+    print("which works from a source checkout, a wheel or a zip alike.")
+
+
 def main() -> None:
     stdlib_demo()
     print()
@@ -73,6 +94,8 @@ def main() -> None:
     as_file_demo()
     print()
     own_package_demo()
+    print()
+    packaging_demo()
 
 
 if __name__ == "__main__":
