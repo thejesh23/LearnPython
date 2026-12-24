@@ -78,3 +78,11 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Exception group**: An exception bundling several others (`ExceptionGroup`), handled with `except*`. [Chapter 11](../basics/11_errors/)
 
 **Exit code**: The integer a program returns to the operating system: 0 means success, anything else a failure. [Chapter 17](../basics/17_os_and_command_line/)
+
+## F
+
+**f-string**: A string literal prefixed with `f` that evaluates `{expressions}` inside it: `f"{total:.2f}"`. [Chapter 04](../basics/04_strings/)
+
+**Float**: A 64-bit binary floating-point number. Fast but inexact: `0.1 + 0.2 != 0.3`. [Chapter 02](../basics/02_types/)
+
+**Function**: A named, reusable block of code defined with `def` that takes parameters and returns a value (or `None`). [Chapter 06](../basics/06_functions/)
