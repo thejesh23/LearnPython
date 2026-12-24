@@ -164,3 +164,22 @@ that interpreter.
 
 If pip refuses with `externally-managed-environment`, your system Python is
 managed by the OS. Make a virtual environment (above) and install there.
+
+## `UnicodeDecodeError` on Windows
+
+```text
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x9d ...
+```
+
+On Windows, `open()` without an encoding may use a legacy code page instead
+of UTF-8. Always say which encoding you mean:
+
+```python
+Path("notes.txt").read_text(encoding="utf-8")
+with open("data.csv", newline="", encoding="utf-8") as f: ...
+```
+
+You can also turn on UTF-8 mode for everything with `python -X utf8 file.py`
+or by setting the environment variable `PYTHONUTF8=1`. Garbled characters
+printed in the console usually go away in Windows Terminal, or after
+`chcp 65001`. See [chapter 04](../basics/04_strings/) on Unicode and bytes.
