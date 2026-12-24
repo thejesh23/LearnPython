@@ -68,8 +68,10 @@ That's the whole workflow. There is no build step, no virtualenv and no `pip ins
 |------------|----------|------|
 | **New to programming** | [`basics/00_hello_world/`](basics/00_hello_world/) | Go through the chapters in order, doing each chapter's exercises before moving on. |
 | **Coming from another language** (JavaScript, Java, C#, Go, Dart...) | [`basics/02_types/`](basics/02_types/) | Skim chapters 02–09 for Python's idioms (comprehensions, generators, decorators, context managers, `match`), then dig into 10–22. |
-| **Already writing Python** | [`basics/15_typing/`](basics/15_typing/) or any chapter from 13 on | Fill gaps with the later chapters, the [projects](projects/) and [`advanced/`](advanced/). |
+| **Already writing Python** | [`basics/23_whats_new_in_python/`](basics/23_whats_new_in_python/), [`basics/15_typing/`](basics/15_typing/) or any chapter from 13 on | Fill gaps with the later chapters, the [projects](projects/) and [`advanced/`](advanced/). |
 | **Preparing for interviews or CS classes** | The [algorithm categories](#going-deeper) | Each algorithm is one small, focused file that checks itself. |
+
+Prefer a guided route? [`docs/learning_tracks.md`](docs/learning_tracks.md) strings the chapters, exercises, quizzes and projects together for six goals, from absolute beginner to interview prep.
 
 ## How to study
 
