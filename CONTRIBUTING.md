@@ -69,6 +69,15 @@ Each category folder may hold one small working package that wraps its single-fi
   every file without input. An interactive mode may use `--play`.
 - Add it to the table in `projects/README.md` with the chapter it needs.
 
+## GUI and graphics files
+
+CI runs every file on a machine with no screen, and some Pythons ship
+without Tk. So a `turtle` or `tkinter` file must never open a window or
+import those modules at the top level unless asked: import them inside the
+function that runs with `--gui` (tkinter) or `--draw` (turtle), handle
+`ImportError`, and teach the same idea in default mode (a recording turtle,
+a model tested without its view).
+
 ## Naming
 
 - Directories: `snake_case`, numeric-prefixed only inside `basics/` (to enforce reading order).
