@@ -21,6 +21,11 @@ python3 basics/02_types/int_and_float.py
 
 Open [`exercises/ch02_types.py`](../../exercises/ch02_types.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch02_types.py`](../../exercises/solutions/ch02_types.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch02_types.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch02_types.py`](../../quizzes/ch02_types.py))
+
+
 ## Going deeper
 
 - [`advanced/decimal_and_precision.py`](../../advanced/decimal_and_precision.py)
