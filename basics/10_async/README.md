@@ -12,6 +12,7 @@ Read the files in this order; each one runs on its own:
 | 4 | [`async_queues.py`](async_queues.py) | `asyncio.Queue` — handing work from producers to consumers. |
 | 5 | [`timeouts_and_threads.py`](timeouts_and_threads.py) | Timeouts, and running blocking code without freezing the event loop. |
 | 6 | [`async_context_managers.py`](async_context_managers.py) | Async context managers — `async with` and the tools in `contextlib`. |
+| 7 | [`task_groups.py`](task_groups.py) | `asyncio.TaskGroup` — structured concurrency, `except*` and `asyncio.timeout`. |
 
 ```bash
 python3 basics/10_async/async_await.py
