@@ -89,3 +89,22 @@ match command.split():
     case {"type": "point", "x": x}: ...
     case _: print("unknown")
 ```
+
+## Collections ([07](../basics/07_collections/))
+
+```python
+nums = [3, 1, 2]                  # list: ordered, mutable
+nums.append(4); nums.extend([5]); nums.insert(0, 0); nums.pop(); nums.remove(3)
+sorted(nums), nums.sort(reverse=True), len(nums), sum(nums), min(nums)
+point = (1, 2)                    # tuple: immutable
+ages = {"ada": 36}                # dict: key -> value, keeps insertion order
+ages["bob"] = 25; ages.get("eve", 0); ages.pop("bob"); "ada" in ages
+for key, value in ages.items(): ...
+merged = ages | {"eve": 30}
+seen = {1, 2, 3}                  # set: unique, unordered
+seen & {2, 9}, seen | {9}, seen - {1}
+from collections import Counter, defaultdict, deque
+Counter("banana").most_common(1)  # [('a', 3)]
+sorted(people, key=lambda p: (p.age, p.name))
+copy = nums[:]; import copy as c; deep = c.deepcopy(nested)
+```
