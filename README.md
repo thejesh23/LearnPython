@@ -79,7 +79,7 @@ Each chapter follows the same loop:
 
 1. **Read** the chapter's `README.md`. It lists the files in reading order.
 2. **Run** each file and read it alongside its output. Change something and run it again.
-3. **Practise** with the chapter's exercise file until every line says `[solved]`.
+3. **Practise** with the chapter's exercise file until every line says `[solved]`, then take its quiz (`--play`) and try its [challenges](docs/challenges.md).
 4. **Build** a project once you reach the chapter it needs. See the "Ready after" column in [`projects/`](projects/).
 5. **Go deeper** with the chapter's links into `advanced/` and the algorithm folders, when you're curious.
 
