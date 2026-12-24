@@ -17,6 +17,11 @@ Read the files in this order; each one runs on its own:
 python3 basics/24_gui_and_graphics/turtle_first_steps.py
 ```
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch24_gui_and_graphics.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch24_gui_and_graphics.py`](../../quizzes/ch24_gui_and_graphics.py))
+
+
 ## Opening real windows
 
 By default no file opens a window, so they run anywhere, even on a machine
