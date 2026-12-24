@@ -40,3 +40,18 @@ Never programmed before. Go slowly, run everything, change things.
 15. [21 Pythonic code](../basics/21_pythonic_code/) to polish your style
 
 Keep the [cheat sheet](cheatsheet.md) and [glossary](glossary.md) open.
+
+## 2. Automation and scripting
+
+You want scripts that rename files, run commands and save you time.
+Assumes chapters 00–07 (or track 6).
+
+1. [12 Modules and I/O](../basics/12_modules_io/): `pathlib`, `with`, JSON, CSV, config files; [`ch12_modules_io.py`](../exercises/ch12_modules_io.py)
+2. [13 The standard library](../basics/13_standard_library/): `datetime`, `re`, `logging`; [`ch13_standard_library.py`](../exercises/ch13_standard_library.py)
+3. [17 The OS and the command line](../basics/17_os_and_command_line/): `argparse`, `subprocess`, exit codes; [`ch17_os_and_command_line.py`](../exercises/ch17_os_and_command_line.py)
+4. Project: [`todo_cli.py`](../projects/todo_cli.py)
+5. Project: [`log_analyzer.py`](../projects/log_analyzer.py)
+6. [16 Threads and processes](../basics/16_threads_and_processes/): run many jobs at once
+7. [11 Errors](../basics/11_errors/): fail loudly and clearly
+8. [22 Packaging and projects](../basics/22_packaging_and_projects/): turn a script into a tool
+9. Deeper: [`advanced/argparse_cli.py`](../advanced/argparse_cli.py), [`advanced/subprocess_and_processes.py`](../advanced/subprocess_and_processes.py), [`advanced/logging_setup.py`](../advanced/logging_setup.py)
