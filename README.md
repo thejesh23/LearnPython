@@ -165,6 +165,16 @@ python3 quizzes/ch07_collections.py --play
 
 `arrays/` · `sorts/` · `searches/` · `strings/` · `maths/` · `recursion/` · `data_structures/` · `linked_lists/` · `trees/` · `matrix/` · `dynamic_programming/` · `graphs/` · `greedy/` · `backtracking/` · `bit_manipulation/` · `number_theory/` · `numeric/` · `geometry/` · `conversions/` · `ciphers/` · `crypto/` · `data_compression/` · `concurrency/` · `distributed/` · `machine_learning/` · `probabilistic/` · `parsers/` · `project_euler/` · `puzzles/`
 
+## Guides and the website
+
+- [Cheat sheet](docs/cheatsheet.md): the whole language on one page, each part linked to its chapter.
+- [Glossary](docs/glossary.md): the words Python people use, A to Z.
+- [Troubleshooting](docs/troubleshooting.md): `python3` not found, old Python versions, tracebacks, missing tkinter and more.
+- [Learning tracks](docs/learning_tracks.md): ordered routes for six different goals.
+- [Challenges](docs/challenges.md): three try-it-yourself changes per chapter.
+
+The chapter pages and guides are also published as a website at [thejesh23.github.io/LearnPython](https://thejesh23.github.io/LearnPython/), built by `.github/scripts/build_site.py`.
+
 ## A taste of the code
 
 **Your first Python program**, from `basics/00_hello_world/hello_world.py`:
