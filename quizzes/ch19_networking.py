@@ -124,6 +124,48 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt="What does socket.bind(('127.0.0.1', 0)) do?",
+        choices=(
+            'Picks any free port on the local machine',
+            'Uses port 0 literally',
+            'Connects to a remote server',
+        ),
+        answer=0,
+        explain='Port 0 asks the OS for a free port; getsockname() tells you which.',
+    ),
+    Question(
+        prompt='Why must TCP code loop on recv()?',
+        choices=(
+            'One recv may return only part of the data',
+            'recv is asynchronous',
+            'Sockets drop the first packet',
+        ),
+        answer=0,
+        explain='TCP is a byte stream with no message boundaries.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "b'ping'",
+            "'ping'",
+            'ping',
+        ),
+        answer=0,
+        explain='Sockets carry bytes; socketpair gives two connected ends.',
+        code=(
+            'import socket\n'
+            'a, b = socket.socketpair()\n'
+            "a.sendall(b'ping')\n"
+            'print(b.recv(4))\n'
+            'a.close()\n'
+            'b.close()\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
