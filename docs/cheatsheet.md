@@ -246,3 +246,23 @@ data = json.loads('{"a": 1}'); json.dumps(data, indent=2)
 with open("rows.csv", newline="", encoding="utf-8") as f:
     for row in csv.DictReader(f): ...
 ```
+
+## Common standard library ([13](../basics/13_standard_library/) and later)
+
+| Need | Module | Example |
+|------|--------|---------|
+| Counting, grouping, queues | `collections` | `Counter`, `defaultdict(list)`, `deque` |
+| Caching, partials | `functools` | `@cache`, `partial`, `reduce` |
+| Dates and times | `datetime` | `date(2026, 1, 31)`, `timedelta(days=7)`, `.isoformat()` |
+| Regular expressions | `re` | `re.findall(r"\d+", s)`, `re.sub(r"\s+", " ", s)` |
+| Logging | `logging` | `logging.basicConfig(level=logging.INFO)` |
+| Randomness | `random`, `secrets` | `random.seed(1)`, `secrets.token_hex(16)` |
+| Maths, stats | `math`, `statistics` | `math.isclose`, `statistics.mean` |
+| Command line | `argparse`, `sys` | `sys.argv`, `sys.exit(1)` ([17](../basics/17_os_and_command_line/)) |
+| Running programs | `subprocess` | `subprocess.run([...], check=True)` |
+| Databases | `sqlite3` | `sqlite3.connect(":memory:")` ([18](../basics/18_data_and_storage/)) |
+| HTTP | `urllib.request`, `http.server` | ([19](../basics/19_networking/)) |
+| Timing | `timeit`, `cProfile` | ([20](../basics/20_performance/)) |
+| Testing | `unittest`, `doctest` | ([14](../basics/14_testing/)) |
+| Concurrency | `asyncio`, `threading`, `concurrent.futures` | ([10](../basics/10_async/), [16](../basics/16_threads_and_processes/)) |
+| Type hints | `typing` | `def first[T](xs: list[T]) -> T` ([15](../basics/15_typing/)) |
