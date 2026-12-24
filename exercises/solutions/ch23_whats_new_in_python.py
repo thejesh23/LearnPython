@@ -15,6 +15,7 @@ line by line; if the tests pass, it is a valid solution.
 
 
 import difflib
+import html
 import re
 import runpy
 import sys
@@ -64,10 +65,25 @@ def check_split_template() -> None:
     report("3. split_template", EXERCISES["test_split_template"], split_template)
 
 
+def render_escaped(strings: tuple[str, ...], values: tuple[object, ...]) -> str:
+    if len(strings) != len(values) + 1:
+        raise ValueError(f"{len(strings)} strings need {len(strings) - 1} values")
+    parts = [strings[0]]
+    for value, text in zip(values, strings[1:], strict=True):
+        parts.append(html.escape(str(value)))  # only the values are escaped
+        parts.append(text)
+    return "".join(parts)
+
+
+def check_render_escaped() -> None:
+    report("4. render_escaped", EXERCISES["test_render_escaped"], render_escaped)
+
+
 def main() -> None:
     check_suggest_name()
     check_clashes_with_stdlib()
     check_split_template()
+    check_render_escaped()
 
 
 if __name__ == "__main__":
