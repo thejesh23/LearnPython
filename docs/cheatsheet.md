@@ -200,3 +200,29 @@ class Color(Enum):
 
 Common dunders: `__init__ __repr__ __str__ __eq__ __hash__ __lt__ __len__
 __iter__ __getitem__ __contains__ __call__ __enter__ __exit__`.
+
+## Errors ([11](../basics/11_errors/))
+
+```python
+try:
+    value = int(text)
+except ValueError as err:
+    print("not a number:", err)
+except (KeyError, IndexError):
+    ...
+else:
+    print("no error")
+finally:
+    print("always runs")
+
+raise ValueError("bad input")
+raise RuntimeError("load failed") from err     # chain the cause
+
+class AppError(Exception):
+    """Base class for this program's errors."""
+
+try:
+    ...
+except* OSError as group:                      # exception groups
+    ...
+```
