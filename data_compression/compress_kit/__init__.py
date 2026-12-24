@@ -1,6 +1,6 @@
 """compress_kit: Huffman, LZ77, LZW, Burrows-Wheeler and delta + varint packing.
 
-    >>> from compression.compress_kit import compress, decompress, pack_ints
+    >>> from data_compression.compress_kit import compress, decompress, pack_ints
     >>> compress("TOBEORNOTTOBEORTOBEORNOT", "lzw")[:10]
     [84, 79, 66, 69, 79, 82, 78, 79, 84, 256]
     >>> decompress(compress("abracadabra", "huffman"), "huffman")

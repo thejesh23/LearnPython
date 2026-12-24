@@ -1,4 +1,4 @@
-"""Examples and self-check: python3 -m compression.compress_kit"""
+"""Examples and self-check: python3 -m data_compression.compress_kit"""
 
 import random
 import sys
