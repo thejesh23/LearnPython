@@ -164,6 +164,49 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does Final tell a type checker?',
+        choices=(
+            'The name must not be reassigned',
+            'The value is immutable',
+            'The class cannot be imported',
+        ),
+        answer=0,
+        explain='Final forbids rebinding; it does not freeze the object.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "{'x': <class 'int'>, 'return': <class 'str'>}",
+            "{'x': 'int'}",
+            '{}',
+        ),
+        answer=0,
+        explain="get_type_hints reads the annotations, including 'return'.",
+        code=(
+            'from typing import get_type_hints\n'
+            'def f(x: int) -> str:\n'
+            "    return ''\n"
+            'print(get_type_hints(f))\n'
+        ),
+    ),
+    Question(
+        prompt='Callable[[int, str], bool] describes...',
+        choices=(
+            'A function taking an int and a str and returning bool',
+            'A function returning a tuple (int, str, bool)',
+            'A list of three callables',
+        ),
+        answer=0,
+        explain=(
+            'The first list is the parameter types, the second item'
+            ' is the return type.'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
