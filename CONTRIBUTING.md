@@ -63,10 +63,11 @@ Each category folder may hold one small working package that wraps its single-fi
 
 - Directories: `snake_case`, numeric-prefixed only inside `basics/` (to enforce reading order).
 - Files: `snake_case.py`, descriptive over clever. `binary_search_recursive.py` beats `bsr.py`.
+- Never name a file or folder after a standard-library module (`random.py`, `email/`, `compression/`): it shadows the real module for every file run next to it. Check with `python3 -c "import sys; print('name' in sys.stdlib_module_names)"`. Python 3.14 added a `compression` package, which is why this repo's folder is `data_compression/`.
 
 ## Before opening a PR
 
 - Run the file: `python3 <path>`. It must print something, exit 0, and not read from standard input.
-- Run everything: `python3 .github/scripts/run_all.py`.
+- Run everything: `python3 .github/scripts/run_all.py`. CI runs it on Python 3.12, 3.13 and 3.14, so code that needs a newer version must still parse on 3.12 (guard it with `sys.version_info`).
 - Keep it PEP 8 clean (4-space indent, `snake_case`, ≤ 88 column soft limit).
 - Update `DIRECTORY.md` if you added new files: `python3 .github/scripts/gen_directory.py`.

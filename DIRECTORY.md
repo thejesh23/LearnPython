@@ -256,15 +256,6 @@ _501 runnable samples across 56 directories._
 - [vigenere_cipher](ciphers/vigenere_cipher.py)
 - [xor_cipher](ciphers/xor_cipher.py)
 
-## compression
-- [arithmetic_coding](compression/arithmetic_coding.py)
-- [burrows_wheeler](compression/burrows_wheeler.py)
-- [compress_kit](compression/compress_kit/) (package)
-- [delta_and_varint](compression/delta_and_varint.py)
-- [huffman_codec](compression/huffman_codec.py)
-- [lz77](compression/lz77.py)
-- [lzw](compression/lzw.py)
-
 ## concurrency
 - [actor_model](concurrency/actor_model.py)
 - [barrier_and_phaser](concurrency/barrier_and_phaser.py)
@@ -303,6 +294,15 @@ _501 runnable samples across 56 directories._
 - [schnorr_signature](crypto/schnorr_signature.py)
 - [sha256_from_scratch](crypto/sha256_from_scratch.py)
 - [shamir_secret_sharing](crypto/shamir_secret_sharing.py)
+
+## data_compression
+- [arithmetic_coding](data_compression/arithmetic_coding.py)
+- [burrows_wheeler](data_compression/burrows_wheeler.py)
+- [compress_kit](data_compression/compress_kit/) (package)
+- [delta_and_varint](data_compression/delta_and_varint.py)
+- [huffman_codec](data_compression/huffman_codec.py)
+- [lz77](data_compression/lz77.py)
+- [lzw](data_compression/lzw.py)
 
 ## data_structures
 - [avl_tree](data_structures/avl_tree.py)

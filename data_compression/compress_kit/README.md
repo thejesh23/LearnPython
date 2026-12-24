@@ -3,11 +3,11 @@
 Huffman, LZ77, LZW and the Burrows-Wheeler transform behind one `compress()` / `decompress()` pair, plus delta + varint packing for integer lists.
 
 ```bash
-python3 -m compression.compress_kit     # eight examples plus a round-trip self-check
+python3 -m data_compression.compress_kit     # eight examples plus a round-trip self-check
 ```
 
 ```python
-from compression.compress_kit import compress, decompress
+from data_compression.compress_kit import compress, decompress
 
 codes = compress("TOBEORNOTTOBEORTOBEORNOT", "lzw")    # [84, 79, 66, 69, ...]
 decompress(codes, "lzw")                               # 'TOBEORNOTTOBEORTOBEORNOT'
