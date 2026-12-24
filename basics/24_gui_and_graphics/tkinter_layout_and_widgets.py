@@ -12,6 +12,9 @@ plain class, tested here without a window. Pass --gui to open the form.
 """
 
 
+from collections.abc import Callable
+
+
 def sketch_grid(cells: list[tuple[int, int, str]], width: int = 14) -> str:
     """Draw where grid(row=, column=) would put each widget."""
     rows = 1 + max(row for row, _, _ in cells)
@@ -38,8 +41,38 @@ def layout_demo() -> None:
     print("Rule: never mix pack and grid inside the same parent widget.")
 
 
+class FakeStringVar:
+    """Acts like tk.StringVar so the idea can be shown without a window."""
+
+    def __init__(self, value: str = "") -> None:
+        self._value = value
+        self._watchers: list[Callable[[], None]] = []
+
+    def get(self) -> str:
+        return self._value
+
+    def set(self, value: str) -> None:
+        self._value = value
+        for watcher in self._watchers:  # tkinter calls these on every change
+            watcher()
+
+    def trace_add(self, mode: str, callback: Callable[[], None]) -> None:
+        self._watchers.append(callback)
+
+
+def stringvar_demo() -> None:
+    name = FakeStringVar()
+    # Entry(textvariable=name): typing calls name.set(...) for you.
+    name.trace_add("write", lambda: print(f"  name changed to {name.get()!r}"))
+    for typed in ("A", "Ad", "Ada"):
+        name.set(typed)
+    print(f"a Label(textvariable=name) would now show {name.get()!r}")
+
+
 def main() -> None:
     layout_demo()
+    print()
+    stringvar_demo()
 
 
 if __name__ == "__main__":
