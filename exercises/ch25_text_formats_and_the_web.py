@@ -170,11 +170,44 @@ def check_parse_setting() -> None:
     report("4. parse_setting", test_parse_setting, parse_setting)
 
 
+# --- Exercise 5 -------------------------------------------------------------
+
+def function_names(source: str) -> list[str]:
+    """Return the names of all functions defined in source, in line order.
+
+    Include nested functions, methods and async functions. ast.parse plus
+    ast.walk (or an ast.NodeVisitor) finds FunctionDef and AsyncFunctionDef
+    nodes; sort by their lineno.
+
+    >>> function_names("def a():\n    def b(): pass")
+    ['a', 'b']
+    """
+    raise NotImplementedError
+
+
+def test_function_names(impl: Callable[[str], list[str]]) -> None:
+    assert impl("def a():\n    def b(): pass") == ["a", "b"]
+    source = (
+        "class K:\n    def m(self): pass\n"
+        "async def fetch(): pass\n"
+        "x = lambda: 0\n"
+        "def last(): pass\n"
+    )
+    got = impl(source)
+    assert got == ["m", "fetch", "last"], f"got {got} (lambdas have no name)"
+    assert impl("x = 1") == [], "no functions gives []"
+
+
+def check_function_names() -> None:
+    report("5. function_names", test_function_names, function_names)
+
+
 def main() -> None:
     check_extract_links()
     check_count_tags()
     check_make_email()
     check_parse_setting()
+    check_function_names()
 
 
 if __name__ == "__main__":
