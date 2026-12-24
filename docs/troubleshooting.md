@@ -136,3 +136,21 @@ so their default run still works.
 - **Fedora:** `sudo dnf install python3-tkinter`.
 
 Check with `python3 -m tkinter`, which opens a tiny test window.
+
+## Activating a virtual environment
+
+This course needs no virtual environment, but
+[chapter 22](../basics/22_packaging_and_projects/) shows you how they work.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # macOS / Linux (bash, zsh)
+.venv\Scripts\activate.bat         # Windows cmd
+.venv\Scripts\Activate.ps1         # Windows PowerShell
+deactivate                         # leave it
+```
+
+If PowerShell says running scripts is disabled, run
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or use cmd. You
+can always skip activation and call the environment's interpreter directly:
+`.venv/bin/python file.py` (Windows: `.venv\Scripts\python file.py`).
