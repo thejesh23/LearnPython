@@ -12,6 +12,8 @@ watch the real turtle draw the tree.
 
 
 import math
+import sys
+from collections import Counter
 
 
 Point = tuple[float, float]
@@ -139,12 +141,60 @@ def tree_demo() -> None:
     print(render(t.segments, width=41))
 
 
+RAINBOW = ["red", "orange", "gold", "green", "blue", "purple"]
+
+
+def rainbow_hexagons(t: RecordingTurtle, count: int) -> None:
+    for i in range(count):
+        t.color(RAINBOW[i % len(RAINBOW)])  # % wraps round the list
+        for _ in range(6):
+            t.forward(40)
+            t.left(60)
+        t.left(360 / count)
+
+
+def draw_for_real() -> None:
+    try:
+        import turtle
+    except ImportError as exc:
+        print(f"turtle needs Tk, which this Python lacks ({exc}).")
+        return
+    screen = turtle.Screen()
+    pen = turtle.Turtle()
+    pen.speed(0)  # fastest
+    rainbow_hexagons(pen, 12)
+    pen.penup()
+    pen.goto(0, -150)
+    pen.pendown()
+    pen.color("brown")
+    pen.left(90)
+    tree(pen, 80, 6)
+    print("Click the window to close it.")
+    screen.exitonclick()
+
+
+def colour_demo() -> None:
+    if "--draw" in sys.argv:
+        draw_for_real()
+        return
+    t = RecordingTurtle()
+    rainbow_hexagons(t, 12)
+    used = Counter(colour for _, _, colour in t.segments)
+    print(f"12 hexagons, {len(t.segments)} lines, by colour:")
+    for colour in RAINBOW:
+        print(f"  {colour:<7} {used[colour]} lines")
+    print(render(t.segments, width=31))
+    print("Run with --draw to see it in colour.")
+
+
 def main() -> None:
     spiral_demo()
     print()
     star_demo()
     print()
     tree_demo()
+    print()
+    colour_demo()
 
 
 if __name__ == "__main__":
