@@ -26,6 +26,11 @@ the project relies on.
 | 10 | [`todo_cli.py`](todo_cli.py) | A to-do list you drive from the command line, stored as JSON | 17 |
 | 11 | [`expense_tracker.py`](expense_tracker.py) | An expense tracker on SQLite with monthly reports | 18 |
 | 12 | [`url_shortener.py`](url_shortener.py) | A URL shortener: short codes, a database and a tiny web server | 19 |
+| 13 | [`chat_server.py`](chat_server.py) | A multi-client chat server over TCP sockets: nicknames, `/list`, `/msg` | 19 |
+| 14 | [`library_manager.py`](library_manager.py) | The capstone: a book library with SQLite, argparse subcommands, a JSON API and its own tests | 22 |
+| 15 | [`turtle_art.py`](turtle_art.py) | Generative art: spirals, a fractal tree and a snowflake, as SVG or with `--draw` | 24 |
+| 16 | [`web_scraper.py`](web_scraper.py) | A polite crawler: robots.txt, page limits, titles, word counts and broken links | 25 |
+| 17 | [`static_site_generator.py`](static_site_generator.py) | Markdown-ish pages with front matter turned into a website with nav and an index | 25 |
 
 ## How to get the most out of a project
 
