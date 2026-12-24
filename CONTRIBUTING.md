@@ -84,6 +84,13 @@ a model tested without its view).
 - Files: `snake_case.py`, descriptive over clever. `binary_search_recursive.py` beats `bsr.py`.
 - Never name a file or folder after a standard-library module (`random.py`, `email/`, `compression/`): it shadows the real module for every file run next to it. Check with `python3 -c "import sys; print('name' in sys.stdlib_module_names)"`. Python 3.14 added a `compression` package, which is why this repo's folder is `data_compression/`.
 
+## How changes land
+
+Every change starts with an issue that says what it adds and why, and lands
+through a pull request that links it. The PR keeps the small commits
+(it is merged, not squashed), so the history still replays how each file was
+built. CI must be green before merging.
+
 ## Before opening a PR
 
 - Run the file: `python3 <path>`. It must print something, exit 0, and not read from standard input.
