@@ -69,3 +69,17 @@ You want to read, clean, summarise and store data with nothing but Python.
 7. [25 Text formats and the web](../basics/25_text_formats_and_the_web/)
 8. [20 Performance](../basics/20_performance/): measure before you optimise
 9. Deeper: [`advanced/csv_data_processing.py`](../advanced/csv_data_processing.py), [`advanced/sqlite_basics.py`](../advanced/sqlite_basics.py), [`advanced/decimal_and_precision.py`](../advanced/decimal_and_precision.py)
+
+## 4. Web and networking
+
+You want to understand HTTP, talk to APIs and serve pages.
+Assumes chapters 00–09.
+
+1. [11 Errors](../basics/11_errors/): network code fails often
+2. [12 Modules and I/O](../basics/12_modules_io/): JSON
+3. [10 Async](../basics/10_async/): `async`/`await`; [`ch10_async.py`](../exercises/ch10_async.py)
+4. [19 Networking](../basics/19_networking/): URLs, sockets, HTTP server and client; [`ch19_networking.py`](../exercises/ch19_networking.py)
+5. [25 Text formats and the web](../basics/25_text_formats_and_the_web/)
+6. Projects: [`url_shortener.py`](../projects/url_shortener.py), [`markdown_to_html.py`](../projects/markdown_to_html.py)
+7. [16 Threads and processes](../basics/16_threads_and_processes/): serving many clients
+8. Deeper: [`advanced/asyncio_patterns.py`](../advanced/asyncio_patterns.py), [`advanced/futures_concurrency.py`](../advanced/futures_concurrency.py)
