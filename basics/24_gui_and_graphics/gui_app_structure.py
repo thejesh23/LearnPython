@@ -12,6 +12,9 @@ tested right here with no window. That is how real GUI apps stay testable.
 """
 
 
+import sys
+
+
 def c_to_f(celsius: float) -> float:
     return celsius * 9 / 5 + 32
 
@@ -89,12 +92,79 @@ def tests_demo() -> None:
     print(f"model tests: {test_model()} checks passed, no window needed")
 
 
+class ConverterView:
+    """Thin tkinter layer: every callback just asks the model and redraws."""
+
+    def __init__(self, model: ConverterModel) -> None:
+        import tkinter as tk
+
+        self.model = model
+        self.root = tk.Tk()
+        self.root.title("Temperature converter")
+        self.entry = tk.StringVar()
+        self.result = tk.StringVar(value="Type a temperature")
+        self.direction = tk.StringVar()
+        tk.Entry(self.root, textvariable=self.entry, width=12).grid(
+            row=0, column=0, padx=8, pady=8)
+        tk.Button(self.root, textvariable=self.direction,
+                  command=self.on_toggle).grid(row=0, column=1)
+        tk.Button(self.root, text="Convert", command=self.on_convert).grid(
+            row=0, column=2, padx=8)
+        tk.Label(self.root, textvariable=self.result).grid(
+            row=1, column=0, columnspan=3)
+        self.history = tk.Listbox(self.root, height=5)
+        self.history.grid(row=2, column=0, columnspan=3, sticky="we", padx=8)
+        self.root.bind("<Return>", lambda event: self.on_convert())
+        self.refresh()
+
+    def refresh(self) -> None:
+        source, target = self.model.units()
+        self.direction.set(f"{source} -> {target}")
+
+    def on_toggle(self) -> None:
+        self.model.toggle()
+        self.refresh()
+
+    def on_convert(self) -> None:
+        before = len(self.model.history)
+        self.result.set(self.model.convert(self.entry.get()))
+        if len(self.model.history) > before:
+            self.history.insert(0, self.model.history[-1])
+
+
+def scripted_session() -> None:
+    """Show, as text, what the window would display after each action."""
+    model = ConverterModel()
+    for action, value in [("type", "25"), ("type", "x"), ("toggle", ""),
+                          ("type", "50")]:
+        if action == "toggle":
+            model.toggle()
+            shown = "units now {} -> {}".format(*model.units())
+        else:
+            shown = model.convert(value)
+        print(f"  {action:<6} {value!r:<5} | window shows: {shown}")
+    print(f"  history list: {model.history}")
+
+
+def app_demo() -> None:
+    if "--gui" in sys.argv:
+        try:
+            ConverterView(ConverterModel()).root.mainloop()
+        except ImportError as exc:
+            print(f"No tkinter here ({exc}); see the README.")
+        return
+    scripted_session()
+    print("Run with --gui to use the real window (Enter converts).")
+
+
 def main() -> None:
     formulas_demo()
     print()
     model_demo()
     print()
     tests_demo()
+    print()
+    app_demo()
 
 
 if __name__ == "__main__":
