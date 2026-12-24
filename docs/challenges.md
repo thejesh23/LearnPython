@@ -142,3 +142,11 @@ Chapter: [`basics/16_threads_and_processes/`](../basics/16_threads_and_processes
 1. [`race_conditions_and_locks.py`](../basics/16_threads_and_processes/race_conditions_and_locks.py): Increase the thread count and show the unlocked counter going wrong more often.
 2. [`thread_and_process_pools.py`](../basics/16_threads_and_processes/thread_and_process_pools.py): Swap a thread pool for a process pool on CPU work and compare the times.
 3. [`thread_safe_queues.py`](../basics/16_threads_and_processes/thread_safe_queues.py): Add a second consumer thread and print which consumer handled each item.
+
+## 17 The OS and the command line
+
+Chapter: [`basics/17_os_and_command_line/`](../basics/17_os_and_command_line/)
+
+1. [`command_line_arguments.py`](../basics/17_os_and_command_line/command_line_arguments.py): Add a `--verbose` flag and print extra output only when it is passed.
+2. [`environment_and_platform.py`](../basics/17_os_and_command_line/environment_and_platform.py): Read a custom environment variable with a default, and run it once with the variable set.
+3. [`exit_codes_and_cleanup.py`](../basics/17_os_and_command_line/exit_codes_and_cleanup.py): Make the script exit with code 2 on bad input and check `$?` (or `%ERRORLEVEL%`).
