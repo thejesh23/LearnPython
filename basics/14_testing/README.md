@@ -19,6 +19,11 @@ python3 basics/14_testing/assert_and_doctest.py
 
 Open [`exercises/ch14_testing.py`](../../exercises/ch14_testing.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch14_testing.py`](../../exercises/solutions/ch14_testing.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch14_testing.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch14_testing.py`](../../quizzes/ch14_testing.py))
+
+
 ## Going deeper
 
 - [`advanced/testing_with_unittest.py`](../../advanced/testing_with_unittest.py)
