@@ -21,6 +21,11 @@ python3 basics/18_data_and_storage/sqlite3_basics.py
 
 Open [`exercises/ch18_data_and_storage.py`](../../exercises/ch18_data_and_storage.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch18_data_and_storage.py`](../../exercises/solutions/ch18_data_and_storage.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch18_data_and_storage.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch18_data_and_storage.py`](../../quizzes/ch18_data_and_storage.py))
+
+
 ## Going deeper
 
 - [`advanced/sqlite_basics.py`](../../advanced/sqlite_basics.py)
