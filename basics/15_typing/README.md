@@ -20,6 +20,11 @@ python3 basics/15_typing/generics.py
 
 Open [`exercises/ch15_typing.py`](../../exercises/ch15_typing.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch15_typing.py`](../../exercises/solutions/ch15_typing.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch15_typing.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch15_typing.py`](../../quizzes/ch15_typing.py))
+
+
 ## Going deeper
 
 - [`advanced/typing_generics.py`](../../advanced/typing_generics.py)
