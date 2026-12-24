@@ -151,10 +151,55 @@ def check_bounding_box() -> None:
     report("3. bounding_box", test_bounding_box, bounding_box)
 
 
+# --- Exercise 4 -------------------------------------------------------------
+
+class TemperatureModel:
+    """The model behind a converter window: no tkinter needed.
+
+    - to_fahrenheit starts True (Celsius in, Fahrenheit out).
+    - toggle() flips the direction.
+    - convert(text) strips the text, parses it as a float and returns a
+      string like "100 C = 212.0 F" (input with :g, result with :.1f), or
+      "F" and "C" swapped when converting the other way.
+      Text that is not a number returns "not a number" instead of raising.
+    Formulas: F = C * 9 / 5 + 32 and C = (F - 32) * 5 / 9.
+    """
+
+    def __init__(self) -> None:
+        raise NotImplementedError
+
+    def toggle(self) -> None:
+        raise NotImplementedError
+
+    def convert(self, text: str) -> str:
+        raise NotImplementedError
+
+
+def test_temperature_model(impl: type) -> None:
+    model = impl()
+    assert model.to_fahrenheit is True, "start by converting C to F"
+    for typed, expected in [("100", "100 C = 212.0 F"), (" -40 ", "-40 C = -40.0 F"),
+                            ("37", "37 C = 98.6 F"), ("warm", "not a number"),
+                            ("", "not a number")]:
+        got = model.convert(typed)
+        assert got == expected, f"convert({typed!r}) gave {got!r}, not {expected!r}"
+    model.toggle()
+    assert model.to_fahrenheit is False, "toggle() should flip to_fahrenheit"
+    got = model.convert("212")
+    assert got == "212 F = 100.0 C", f"after toggle, convert('212') gave {got!r}"
+    model.toggle()
+    assert model.convert("0") == "0 C = 32.0 F", "toggling twice goes back"
+
+
+def check_temperature_model() -> None:
+    report("4. TemperatureModel", test_temperature_model, TemperatureModel)
+
+
 def main() -> None:
     check_turn_angle()
     check_square_path()
     check_bounding_box()
+    check_temperature_model()
 
 
 if __name__ == "__main__":
