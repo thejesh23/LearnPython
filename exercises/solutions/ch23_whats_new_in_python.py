@@ -79,11 +79,25 @@ def check_render_escaped() -> None:
     report("4. render_escaped", EXERCISES["test_render_escaped"], render_escaped)
 
 
+def features_for(version: str) -> list[str]:
+    parts = version.split(".")
+    if len(parts) < 2 or not all(part.isdigit() for part in parts[:2]):
+        raise ValueError(f"not a version: {version!r}")
+    wanted = (int(parts[0]), int(parts[1]))  # tuples compare item by item
+    features = EXERCISES["FEATURES"]
+    return sorted(name for name, since in features.items() if since <= wanted)
+
+
+def check_features_for() -> None:
+    report("5. features_for", EXERCISES["test_features_for"], features_for)
+
+
 def main() -> None:
     check_suggest_name()
     check_clashes_with_stdlib()
     check_split_template()
     check_render_escaped()
+    check_features_for()
 
 
 if __name__ == "__main__":
