@@ -22,3 +22,11 @@ Chapter: [`basics/01_variables/`](../basics/01_variables/)
 1. [`assignment.py`](../basics/01_variables/assignment.py): Add a variable that counts something in your day and print it in a sentence.
 2. [`multiple_assignment.py`](../basics/01_variables/multiple_assignment.py): Swap three variables in a cycle (`a, b, c = b, c, a`) and print before and after.
 3. [`constants_and_naming.py`](../basics/01_variables/constants_and_naming.py): Rename one badly named example variable to a clear `snake_case` name and add a new `UPPER_CASE` constant.
+
+## 02 Types
+
+Chapter: [`basics/02_types/`](../basics/02_types/)
+
+1. [`type_conversion.py`](../basics/02_types/type_conversion.py): Try converting `"3.5"` straight to `int` and catch the `ValueError`; then fix it by going through `float`.
+2. [`int_and_float.py`](../basics/02_types/int_and_float.py): Show that `0.1 + 0.2 == 0.3` is false, then compare with `math.isclose`.
+3. [`decimal_and_fractions.py`](../basics/02_types/decimal_and_fractions.py): Add a shopping-bill example that sums three prices with `Decimal` and with `float`, and print both.
