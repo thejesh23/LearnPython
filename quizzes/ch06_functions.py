@@ -177,6 +177,70 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '120',
+            '24',
+            'an error',
+        ),
+        answer=0,
+        explain='fact(5) = 5 * 4 * 3 * 2 * 1.',
+        code=(
+            'def fact(n):\n'
+            '    return 1 if n <= 1 else n * fact(n - 1)\n'
+            'print(fact(5))\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "['bb', 'a', 'ccc']",
+            "['a', 'bb', 'ccc']",
+            "['ccc', 'bb', 'a']",
+        ),
+        answer=1,
+        explain='key=len sorts by length.',
+        code=(
+            'print(sorted(["bb", "a", "ccc"], key=len))\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '<hi>',
+            'hi',
+            '<hi',
+        ),
+        answer=0,
+        explain='The decorator replaces greet with a wrapper that adds the brackets.',
+        code=(
+            'def tag(fn):\n'
+            '    def wrapper():\n'
+            "        return '<' + fn() + '>'\n"
+            '    return wrapper\n'
+            '@tag\n'
+            'def greet():\n'
+            "    return 'hi'\n"
+            'print(greet())\n'
+        ),
+    ),
+    Question(
+        prompt='Why use functools.wraps in a decorator?',
+        choices=(
+            'It makes the wrapper faster',
+            'It copies the name and docstring onto the wrapper',
+            'It is required for decorators to work',
+        ),
+        answer=1,
+        explain=(
+            'Without it, help() and __name__ show the wrapper instead of the original.'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
