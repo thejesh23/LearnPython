@@ -31,10 +31,38 @@ async def many_tasks() -> None:
     print([t.result() for t in tasks])
 
 
+async def fail_after(delay: float) -> None:
+    await asyncio.sleep(delay)
+    raise ValueError("bad data")
+
+
+async def slow(log: list[str]) -> None:
+    try:
+        await asyncio.sleep(1)
+        log.append("slow finished")
+    except asyncio.CancelledError:
+        log.append("slow was cancelled")
+        raise  # always let cancellation continue
+
+
+async def failing_group() -> None:
+    log: list[str] = []
+    try:
+        async with asyncio.TaskGroup() as tg:
+            tg.create_task(slow(log))
+            tg.create_task(fail_after(0.01))
+    except* ValueError as group:
+        # except* handles the matching errors inside an ExceptionGroup.
+        print(f"caught: {[str(e) for e in group.exceptions]}")
+    print(f"sibling: {log}")
+
+
 def main() -> None:
     asyncio.run(basic_group())
     print()
     asyncio.run(many_tasks())
+    print()
+    asyncio.run(failing_group())
 
 
 if __name__ == "__main__":
