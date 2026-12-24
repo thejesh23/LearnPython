@@ -62,3 +62,11 @@ Chapter: [`basics/06_functions/`](../basics/06_functions/)
 1. [`default_arguments.py`](../basics/06_functions/default_arguments.py): Write a function with a `None` default that appends to a fresh list each call, and show it beats `[]`.
 2. [`decorators.py`](../basics/06_functions/decorators.py): Write a `@timed` decorator that prints how long the wrapped function took.
 3. [`recursion.py`](../basics/06_functions/recursion.py): Add a recursive function that sums the digits of a number, with its base case clearly commented.
+
+## 07 Collections
+
+Chapter: [`basics/07_collections/`](../basics/07_collections/)
+
+1. [`comprehensions.py`](../basics/07_collections/comprehensions.py): Build a dict mapping each word in a sentence to its length, keeping only words longer than three letters.
+2. [`sorting.py`](../basics/07_collections/sorting.py): Sort a list of `(name, age)` tuples by age descending, then name ascending.
+3. [`copying_and_references.py`](../basics/07_collections/copying_and_references.py): Show a nested list changing through a shallow copy, then fix it with `copy.deepcopy`.
