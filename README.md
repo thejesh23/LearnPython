@@ -216,10 +216,12 @@ class Stack[T]:
 
 ```text
 LearnPython/
-├── basics/                 the course: chapters 00_ ... 22_, each with a README
+├── basics/                 the course: chapters 00_ ... 25_, each with a README
 ├── exercises/              one practice file per chapter
 │   └── solutions/          worked answers that run the same tests
+├── quizzes/                a multiple-choice quiz per chapter
 ├── projects/               complete programs that combine many chapters
+├── docs/                   cheat sheet, glossary, troubleshooting, tracks, challenges
 ├── advanced/               single-file deep dives
 ├── sorts/ graphs/ ...      29 algorithm categories, each with a *_kit package
 ├── DIRECTORY.md            flat index of every runnable file
