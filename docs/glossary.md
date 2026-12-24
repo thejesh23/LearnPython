@@ -102,3 +102,21 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Hashable**: An object with a hash that never changes during its life, so it can be a dict key or set member; tuples yes, lists no. [Chapter 09](../basics/09_classes/)
 
 **Higher-order function**: A function that takes or returns other functions, such as `map`, `sorted(key=...)` or a decorator. [Chapter 06](../basics/06_functions/)
+
+## I
+
+**Identity**: Which object a name refers to, compared with `is`; two equal objects can be different objects. [Chapter 03](../basics/03_operators/)
+
+**Immutable**: Cannot be changed after creation: `int`, `str`, `tuple`, `frozenset`. Changing means making a new object. [Chapter 02](../basics/02_types/)
+
+**Import**: Loading a module so its names can be used: `import json`, `from pathlib import Path`. [Chapter 12](../basics/12_modules_io/)
+
+**Indentation**: Leading whitespace that marks blocks in Python. Use 4 spaces; mixing tabs and spaces is an error. [Chapter 00](../basics/00_hello_world/)
+
+**Inheritance**: Defining a class as a specialised version of another, reusing and overriding its methods. [Chapter 09](../basics/09_classes/)
+
+**Interpreter**: The program (`python3`) that reads and runs Python code, as a script or interactively in the REPL. [Chapter 00](../basics/00_hello_world/)
+
+**Iterable**: Anything you can loop over with `for`: it returns an iterator from `iter()`. [Chapter 08](../basics/08_iterators/)
+
+**Iterator**: An object that yields the next value from `next()` and raises `StopIteration` when done. [Chapter 08](../basics/08_iterators/)
