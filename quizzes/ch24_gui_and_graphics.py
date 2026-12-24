@@ -111,6 +111,40 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does root.after(1000, tick) do?',
+        choices=(
+            'Calls tick once after about 1000 ms',
+            'Calls tick every second forever',
+            'Sleeps the program for 1 s',
+        ),
+        answer=0,
+        explain='To repeat, tick schedules itself again with after.',
+    ),
+    Question(
+        prompt='Can you mix pack and grid in the same container?',
+        choices=(
+            'No: use one geometry manager per container',
+            'Yes, freely',
+            'Only on Windows',
+        ),
+        answer=0,
+        explain='Mixing them in one parent makes Tk hang or raise an error.',
+    ),
+    Question(
+        prompt="What does widget.bind('<Key>', handler) pass to handler?",
+        choices=(
+            'An event object with details like event.char',
+            'Nothing',
+            'The widget only',
+        ),
+        answer=0,
+        explain='Bound handlers receive an Event.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
