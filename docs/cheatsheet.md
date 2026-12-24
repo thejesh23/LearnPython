@@ -266,3 +266,11 @@ with open("rows.csv", newline="", encoding="utf-8") as f:
 | Testing | `unittest`, `doctest` | ([14](../basics/14_testing/)) |
 | Concurrency | `asyncio`, `threading`, `concurrent.futures` | ([10](../basics/10_async/), [16](../basics/16_threads_and_processes/)) |
 | Type hints | `typing` | `def first[T](xs: list[T]) -> T` ([15](../basics/15_typing/)) |
+
+## Style in one breath ([21](../basics/21_pythonic_code/))
+
+4-space indents, `snake_case` names, `CapWords` classes, lines under ~88
+columns, `is None` not `== None`, iterate directly instead of `range(len(x))`,
+ask forgiveness (`try`) when it reads better than checking first.
+
+See also: [glossary](glossary.md), [troubleshooting](troubleshooting.md).
