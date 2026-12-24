@@ -11,6 +11,7 @@ The suite runs from main() and prints a summary, so `python3 file.py` works.
 
 import asyncio
 import unittest
+from unittest.mock import AsyncMock
 
 
 async def double_later(x: int) -> int:
@@ -59,6 +60,28 @@ class SetUpTests(unittest.IsolatedAsyncioTestCase):
 
 
 TEST_CASES.append(SetUpTests)
+
+
+async def greet_user(client: object, user_id: int) -> str:
+    profile = await client.get_profile(user_id)  # type: ignore[attr-defined]
+    return f"Hello, {profile['name']}!"
+
+
+class AsyncMockTests(unittest.IsolatedAsyncioTestCase):
+    async def test_greet(self) -> None:
+        client = AsyncMock()
+        client.get_profile.return_value = {"name": "Ana"}
+        self.assertEqual(await greet_user(client, 7), "Hello, Ana!")
+        client.get_profile.assert_awaited_once_with(7)
+
+    async def test_error(self) -> None:
+        client = AsyncMock()
+        client.get_profile.side_effect = ConnectionError("offline")
+        with self.assertRaises(ConnectionError):
+            await greet_user(client, 7)
+
+
+TEST_CASES.append(AsyncMockTests)
 
 
 def main() -> None:
