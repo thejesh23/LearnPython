@@ -28,6 +28,14 @@ python3 basics/09_classes/basic_class.py
 
 Open [`exercises/ch09_classes.py`](../../exercises/ch09_classes.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch09_classes.py`](../../exercises/solutions/ch09_classes.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch09_classes.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch09_classes.py`](../../quizzes/ch09_classes.py))
+
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 09](../../docs/challenges.md#09-classes).
+
 ## Going deeper
 
 - [`advanced/dataclass_patterns.py`](../../advanced/dataclass_patterns.py)

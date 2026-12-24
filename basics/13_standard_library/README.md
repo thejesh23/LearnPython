@@ -23,6 +23,14 @@ python3 basics/13_standard_library/collections_module.py
 
 Open [`exercises/ch13_standard_library.py`](../../exercises/ch13_standard_library.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch13_standard_library.py`](../../exercises/solutions/ch13_standard_library.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch13_standard_library.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch13_standard_library.py`](../../quizzes/ch13_standard_library.py))
+
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 13](../../docs/challenges.md#13-the-standard-library).
+
 ## Going deeper
 
 - [`advanced/collections_module.py`](../../advanced/collections_module.py)

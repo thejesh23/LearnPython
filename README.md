@@ -1,6 +1,6 @@
 # LearnPython
 
-> Everything you need to learn Python in one place: a 23-chapter course from `Hello, world!` to packaging, 121 exercises with solutions, 12 complete projects, and a library of 280+ runnable algorithm and deep-dive samples.
+> Everything you need to learn Python in one place: a 26-chapter course from `Hello, world!` to packaging, GUIs and the web, 136 exercises with solutions, a quiz for every chapter, 17 complete projects, and a library of 280+ runnable algorithm and deep-dive samples.
 
 [![Python](https://img.shields.io/badge/Python-%5E3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -19,8 +19,10 @@ Every file in this repository is a self-contained lesson: open it, read it top t
 - [How to study](#how-to-study)
 - [The course (basics/)](#the-course-basics)
 - [Exercises](#exercises)
+- [Quizzes](#quizzes)
 - [Projects](#projects)
 - [Going deeper](#going-deeper)
+- [Guides and the website](#guides-and-the-website)
 - [A taste of the code](#a-taste-of-the-code)
 - [How this repo is organized](#how-this-repo-is-organized)
 - [Repository conventions](#repository-conventions)
@@ -36,6 +38,7 @@ Most tutorials either bury you in features before you can write a program, or ha
 
 - **Learn**: a numbered course in [`basics/`](basics/), with plain-English explanations in every file.
 - **Practise**: an exercise file for every chapter in [`exercises/`](exercises/), which checks your answers and has worked solutions.
+- **Check yourself**: a multiple-choice quiz for every chapter in [`quizzes/`](quizzes/).
 - **Build**: complete programs in [`projects/`](projects/) that combine many chapters.
 - **Go deeper**: dense deep dives in [`advanced/`](advanced/) and 29 categories of classic algorithms.
 
@@ -65,8 +68,10 @@ That's the whole workflow. There is no build step, no virtualenv and no `pip ins
 |------------|----------|------|
 | **New to programming** | [`basics/00_hello_world/`](basics/00_hello_world/) | Go through the chapters in order, doing each chapter's exercises before moving on. |
 | **Coming from another language** (JavaScript, Java, C#, Go, Dart...) | [`basics/02_types/`](basics/02_types/) | Skim chapters 02–09 for Python's idioms (comprehensions, generators, decorators, context managers, `match`), then dig into 10–22. |
-| **Already writing Python** | [`basics/15_typing/`](basics/15_typing/) or any chapter from 13 on | Fill gaps with the later chapters, the [projects](projects/) and [`advanced/`](advanced/). |
+| **Already writing Python** | [`basics/23_whats_new_in_python/`](basics/23_whats_new_in_python/), [`basics/15_typing/`](basics/15_typing/) or any chapter from 13 on | Fill gaps with the later chapters, the [projects](projects/) and [`advanced/`](advanced/). |
 | **Preparing for interviews or CS classes** | The [algorithm categories](#going-deeper) | Each algorithm is one small, focused file that checks itself. |
+
+Prefer a guided route? [`docs/learning_tracks.md`](docs/learning_tracks.md) strings the chapters, exercises, quizzes and projects together for six goals, from absolute beginner to interview prep.
 
 ## How to study
 
@@ -74,7 +79,7 @@ Each chapter follows the same loop:
 
 1. **Read** the chapter's `README.md`. It lists the files in reading order.
 2. **Run** each file and read it alongside its output. Change something and run it again.
-3. **Practise** with the chapter's exercise file until every line says `[solved]`.
+3. **Practise** with the chapter's exercise file until every line says `[solved]`, then take its quiz (`--play`) and try its [challenges](docs/challenges.md).
 4. **Build** a project once you reach the chapter it needs. See the "Ready after" column in [`projects/`](projects/).
 5. **Go deeper** with the chapter's links into `advanced/` and the algorithm folders, when you're curious.
 
@@ -120,6 +125,14 @@ Each chapter folder has its own README with the reading order, the exercises, an
 | 21 | [Pythonic code](basics/21_pythonic_code/) | The Zen of Python, idiomatic loops, EAFP vs LBYL, common mistakes, style and PEP 8 |
 | 22 | [Packaging and projects](basics/22_packaging_and_projects/) | Virtual environments, installing packages, `pyproject.toml`, project layout and tests |
 
+### Part 4: Beyond the basics
+
+| # | Chapter | You'll learn |
+|---|---------|--------------|
+| 23 | [What's new in Python](basics/23_whats_new_in_python/) | Python 3.13 and 3.14: better error messages, the new REPL, t-strings, lazy annotations, free-threading, name clashes |
+| 24 | [GUI and graphics](basics/24_gui_and_graphics/) | `turtle` and `tkinter`: drawing, windows, widgets, events, canvas, keeping logic apart from the UI |
+| 25 | [Text formats and the web](basics/25_text_formats_and_the_web/) | `html.parser`, scraping, `xml.etree`, email messages and `smtplib`, `ast`, `importlib.resources` |
+
 ## Exercises
 
 [`exercises/`](exercises/) has one file per chapter, 121 tasks in all. Each task is a stub with a docstring and a test underneath:
@@ -133,9 +146,17 @@ $ python3 exercises/ch07_collections.py
 
 Every exercise file has a matching file in [`exercises/solutions/`](exercises/solutions/) that runs the same tests against an idiomatic answer.
 
+## Quizzes
+
+[`quizzes/`](quizzes/) has a quiz for every chapter: "what does this print?" questions and concept questions. Run one to see every answer explained (code questions check themselves by running the code), or add `--play` to answer them yourself:
+
+```bash
+python3 quizzes/ch07_collections.py --play
+```
+
 ## Projects
 
-[`projects/`](projects/) has twelve complete programs, from a quiz game and a text adventure to an expense tracker on SQLite and a URL shortener with its own web server. Each one lists the chapters it draws on, runs a scripted demo by default, and was built up commit by commit, so its history replays how it was made.
+[`projects/`](projects/) has seventeen complete programs, from a quiz game and a text adventure to a web scraper, a chat server, a static-site generator and turtle art. The capstone, `library_manager.py`, combines dataclasses, SQLite, a command-line interface, a JSON API and its own tests. Each one lists the chapters it draws on, runs a scripted demo by default, and was built up commit by commit, so its history replays how it was made.
 
 ## Going deeper
 
@@ -143,6 +164,16 @@ Every exercise file has a matching file in [`exercises/solutions/`](exercises/so
 - **Algorithms**: 29 categories, each with one algorithm per file and a `main()` that checks it. Each category also has a `*_kit` package that puts its samples together behind a clean API.
 
 `arrays/` · `sorts/` · `searches/` · `strings/` · `maths/` · `recursion/` · `data_structures/` · `linked_lists/` · `trees/` · `matrix/` · `dynamic_programming/` · `graphs/` · `greedy/` · `backtracking/` · `bit_manipulation/` · `number_theory/` · `numeric/` · `geometry/` · `conversions/` · `ciphers/` · `crypto/` · `data_compression/` · `concurrency/` · `distributed/` · `machine_learning/` · `probabilistic/` · `parsers/` · `project_euler/` · `puzzles/`
+
+## Guides and the website
+
+- [Cheat sheet](docs/cheatsheet.md): the whole language on one page, each part linked to its chapter.
+- [Glossary](docs/glossary.md): the words Python people use, A to Z.
+- [Troubleshooting](docs/troubleshooting.md): `python3` not found, old Python versions, tracebacks, missing tkinter and more.
+- [Learning tracks](docs/learning_tracks.md): ordered routes for six different goals.
+- [Challenges](docs/challenges.md): three try-it-yourself changes per chapter.
+
+The chapter pages and guides are also published as a website at [thejesh23.github.io/LearnPython](https://thejesh23.github.io/LearnPython/), built by `.github/scripts/build_site.py`.
 
 ## A taste of the code
 
@@ -185,10 +216,12 @@ class Stack[T]:
 
 ```text
 LearnPython/
-├── basics/                 the course: chapters 00_ ... 22_, each with a README
+├── basics/                 the course: chapters 00_ ... 25_, each with a README
 ├── exercises/              one practice file per chapter
 │   └── solutions/          worked answers that run the same tests
+├── quizzes/                a multiple-choice quiz per chapter
 ├── projects/               complete programs that combine many chapters
+├── docs/                   cheat sheet, glossary, troubleshooting, tracks, challenges
 ├── advanced/               single-file deep dives
 ├── sorts/ graphs/ ...      29 algorithm categories, each with a *_kit package
 ├── DIRECTORY.md            flat index of every runnable file

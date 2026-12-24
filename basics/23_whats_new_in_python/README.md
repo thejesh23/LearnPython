@@ -22,6 +22,14 @@ python3 basics/23_whats_new_in_python/better_error_messages.py
 
 Open [`exercises/ch23_whats_new_in_python.py`](../../exercises/ch23_whats_new_in_python.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch23_whats_new_in_python.py`](../../exercises/solutions/ch23_whats_new_in_python.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch23_whats_new_in_python.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch23_whats_new_in_python.py`](../../quizzes/ch23_whats_new_in_python.py))
+
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 23](../../docs/challenges.md#23-whats-new-in-python).
+
 ## Going deeper
 
 - [`basics/11_errors/debugging_tools.py`](../11_errors/debugging_tools.py)

@@ -1,7 +1,7 @@
 # Exercises
 
-Practice for every chapter of the course in [`basics/`](../basics/): 121 exercises
-across 22 files, from warm-ups to small puzzles.
+Practice for every chapter of the course in [`basics/`](../basics/): 136 exercises
+across 25 files, from warm-ups to small puzzles.
 
 ## How it works
 
@@ -27,6 +27,9 @@ idiomatic answer with comments. It runs the *same* tests, so
 
 Tip: copy the folder (or use `git stash` afterwards) if you want to keep the
 original stubs to retry later.
+
+Each chapter also has a multiple-choice quiz in [`quizzes/`](../quizzes/)
+for the ideas a test cannot check.
 
 ## The exercises
 
@@ -54,3 +57,6 @@ original stubs to retry later.
 | 20 | [`ch20_performance.py`](ch20_performance.py) | [solution](solutions/ch20_performance.py) | [lesson](../basics/20_performance/) | `has_duplicates`, `common_words`, `parse_readings`, `memoize`, `most_called` |
 | 21 | [`ch21_pythonic_code.py`](ch21_pythonic_code.py) | [solution](solutions/ch21_pythonic_code.py) | [lesson](../basics/21_pythonic_code/) | `scoreboard`, `remove_short`, `make_multipliers`, `load_port`, `get_nested` |
 | 22 | [`ch22_packaging_and_projects.py`](ch22_packaging_and_projects.py) | [solution](solutions/ch22_packaging_and_projects.py) | [lesson](../basics/22_packaging_and_projects/) | `bump_version`, `parse_requirement`, `read_project`, `load_entry_point`, `run_tests` |
+| 23 | [`ch23_whats_new_in_python.py`](ch23_whats_new_in_python.py) | [solution](solutions/ch23_whats_new_in_python.py) | [lesson](../basics/23_whats_new_in_python/) | `suggest_name`, `clashes_with_stdlib`, `split_template`, `render_escaped`, `features_for` |
+| 24 | [`ch24_gui_and_graphics.py`](ch24_gui_and_graphics.py) | [solution](solutions/ch24_gui_and_graphics.py) | [lesson](../basics/24_gui_and_graphics/) | `turn_angle`, `square_path`, `bounding_box`, `TemperatureModel`, `parse_colour` |
+| 25 | [`ch25_text_formats_and_the_web.py`](ch25_text_formats_and_the_web.py) | [solution](solutions/ch25_text_formats_and_the_web.py) | [lesson](../basics/25_text_formats_and_the_web/) | `extract_links`, `count_tags`, `make_email`, `parse_setting`, `function_names` |

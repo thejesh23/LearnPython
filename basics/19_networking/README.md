@@ -19,6 +19,14 @@ python3 basics/19_networking/urls_and_query_strings.py
 
 Open [`exercises/ch19_networking.py`](../../exercises/ch19_networking.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch19_networking.py`](../../exercises/solutions/ch19_networking.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch19_networking.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch19_networking.py`](../../quizzes/ch19_networking.py))
+
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 19](../../docs/challenges.md#19-networking).
+
 ## Going deeper
 
 - [`distributed/`](../../distributed/)

@@ -51,6 +51,16 @@ Each category folder may hold one small working package that wraps its single-fi
   before its solutions file.
 - Use only what the chapter (and earlier chapters) taught.
 
+## Quizzes: `quizzes/`
+
+- One file per chapter, `chNN_<topic>.py`, using the same quiz engine block
+  (copy it from any existing quiz; do not edit it).
+- A question with `code` asks what the code prints. Its correct choice must be
+  exactly the code's printed output: the quiz runs the code and checks this
+  every time it starts, so a wrong answer key fails CI.
+- Without arguments the file prints every question and answer; `--play`
+  asks the reader. Link the quiz from the chapter README's "Quiz" section.
+
 ## Projects: `projects/`
 
 - One complete program per file, built up over a few commits.
@@ -59,11 +69,27 @@ Each category folder may hold one small working package that wraps its single-fi
   every file without input. An interactive mode may use `--play`.
 - Add it to the table in `projects/README.md` with the chapter it needs.
 
+## GUI and graphics files
+
+CI runs every file on a machine with no screen, and some Pythons ship
+without Tk. So a `turtle` or `tkinter` file must never open a window or
+import those modules at the top level unless asked: import them inside the
+function that runs with `--gui` (tkinter) or `--draw` (turtle), handle
+`ImportError`, and teach the same idea in default mode (a recording turtle,
+a model tested without its view).
+
 ## Naming
 
 - Directories: `snake_case`, numeric-prefixed only inside `basics/` (to enforce reading order).
 - Files: `snake_case.py`, descriptive over clever. `binary_search_recursive.py` beats `bsr.py`.
 - Never name a file or folder after a standard-library module (`random.py`, `email/`, `compression/`): it shadows the real module for every file run next to it. Check with `python3 -c "import sys; print('name' in sys.stdlib_module_names)"`. Python 3.14 added a `compression` package, which is why this repo's folder is `data_compression/`.
+
+## How changes land
+
+Every change starts with an issue that says what it adds and why, and lands
+through a pull request that links it. The PR keeps the small commits
+(it is merged, not squashed), so the history still replays how each file was
+built. CI must be green before merging.
 
 ## Before opening a PR
 
@@ -71,3 +97,4 @@ Each category folder may hold one small working package that wraps its single-fi
 - Run everything: `python3 .github/scripts/run_all.py`. CI runs it on Python 3.12, 3.13 and 3.14, so code that needs a newer version must still parse on 3.12 (guard it with `sys.version_info`).
 - Keep it PEP 8 clean (4-space indent, `snake_case`, ≤ 88 column soft limit).
 - Update `DIRECTORY.md` if you added new files: `python3 .github/scripts/gen_directory.py`.
+- If you changed any Markdown, check the website's links: `python3 .github/scripts/build_site.py --check`.

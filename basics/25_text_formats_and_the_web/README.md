@@ -26,6 +26,14 @@ Nothing here touches the internet: the web and email lessons run their own serve
 
 Open [`exercises/ch25_text_formats_and_the_web.py`](../../exercises/ch25_text_formats_and_the_web.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch25_text_formats_and_the_web.py`](../../exercises/solutions/ch25_text_formats_and_the_web.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch25_text_formats_and_the_web.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch25_text_formats_and_the_web.py`](../../quizzes/ch25_text_formats_and_the_web.py))
+
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 25](../../docs/challenges.md#25-text-formats-and-the-web).
+
 ## Going deeper
 
 - [`basics/19_networking/`](../19_networking/) for sockets, HTTP servers and clients

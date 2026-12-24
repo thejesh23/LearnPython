@@ -20,6 +20,14 @@ python3 basics/20_performance/measuring_with_timeit.py
 
 Open [`exercises/ch20_performance.py`](../../exercises/ch20_performance.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch20_performance.py`](../../exercises/solutions/ch20_performance.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch20_performance.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch20_performance.py`](../../quizzes/ch20_performance.py))
+
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 20](../../docs/challenges.md#20-performance).
+
 ## Going deeper
 
 - [`advanced/profiling_and_benchmarking.py`](../../advanced/profiling_and_benchmarking.py)

@@ -24,6 +24,14 @@ python3 basics/07_collections/list_basics.py
 
 Open [`exercises/ch07_collections.py`](../../exercises/ch07_collections.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch07_collections.py`](../../exercises/solutions/ch07_collections.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch07_collections.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch07_collections.py`](../../quizzes/ch07_collections.py))
+
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 07](../../docs/challenges.md#07-collections).
+
 ## Going deeper
 
 - [`advanced/collections_module.py`](../../advanced/collections_module.py)
