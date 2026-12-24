@@ -57,10 +57,37 @@ def import_and_self_demo() -> None:
     run_and_show("forgot self.:", source)
 
 
+def syntax_line(source: str) -> str:
+    """Compile source (never run it) and return the SyntaxError message."""
+    try:
+        compile(source, "<demo>", "exec")
+    except SyntaxError as error:
+        return last_line(error)
+    return "(compiled fine)"
+
+
+def keyword_typos_demo() -> None:
+    cases = {
+        "misspelled while:": "whille True:\n    pass\n",
+        "misspelled import:": "improt os\n",
+        "elif after else:": (
+            "if x:\n    pass\nelse:\n    pass\nelif y:\n    pass\n"
+        ),
+    }
+    for label, source in cases.items():
+        print(f"{label:<22} {syntax_line(source)}")
+    if sys.version_info < (3, 14):
+        print("Python 3.14 adds hints here, for example:")
+        print("    SyntaxError: invalid syntax. Did you mean 'while'?")
+        print("    SyntaxError: 'elif' block follows an 'else' block")
+
+
 def main() -> None:
     name_suggestions_demo()
     print()
     import_and_self_demo()
+    print()
+    keyword_typos_demo()
 
 
 if __name__ == "__main__":
