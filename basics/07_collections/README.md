@@ -28,6 +28,10 @@ Open [`exercises/ch07_collections.py`](../../exercises/ch07_collections.py), fil
 
 Check what stuck: `python3 quizzes/ch07_collections.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch07_collections.py`](../../quizzes/ch07_collections.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 07](../../docs/challenges.md#07-collections).
+
 
 ## Going deeper
 
