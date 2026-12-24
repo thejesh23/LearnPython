@@ -35,8 +35,22 @@ def parse_demo() -> None:
         print(f"  child <{child.tag}> id={child.get('id')}")
 
 
+def find_demo() -> None:
+    root = ET.fromstring(LIBRARY)
+    first = root.find("book")             # first direct child named book
+    print(f"first book: {first.findtext('title')}")
+    for book in root.findall("book"):     # all direct children named book
+        year = int(book.findtext("year", default="0"))
+        print(f"  {book.get('id')}: {book.findtext('title')} ({year})")
+    # iter() searches the whole tree, at any depth.
+    titles = [element.text for element in root.iter("title")]
+    print(f"every title: {titles}")
+
+
 def main() -> None:
     parse_demo()
+    print()
+    find_demo()
 
 
 if __name__ == "__main__":
