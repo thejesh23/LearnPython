@@ -156,7 +156,7 @@ python3 quizzes/ch07_collections.py --play
 
 ## Projects
 
-[`projects/`](projects/) has twelve complete programs, from a quiz game and a text adventure to an expense tracker on SQLite and a URL shortener with its own web server. Each one lists the chapters it draws on, runs a scripted demo by default, and was built up commit by commit, so its history replays how it was made.
+[`projects/`](projects/) has seventeen complete programs, from a quiz game and a text adventure to a web scraper, a chat server, a static-site generator and turtle art. The capstone, `library_manager.py`, combines dataclasses, SQLite, a command-line interface, a JSON API and its own tests. Each one lists the chapters it draws on, runs a scripted demo by default, and was built up commit by commit, so its history replays how it was made.
 
 ## Going deeper
 
