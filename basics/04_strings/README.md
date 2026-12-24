@@ -21,6 +21,11 @@ python3 basics/04_strings/slicing.py
 
 Open [`exercises/ch04_strings.py`](../../exercises/ch04_strings.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch04_strings.py`](../../exercises/solutions/ch04_strings.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch04_strings.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch04_strings.py`](../../quizzes/ch04_strings.py))
+
+
 ## Going deeper
 
 - [`advanced/string_internals.py`](../../advanced/string_internals.py)
