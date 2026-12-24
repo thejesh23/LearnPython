@@ -128,3 +128,13 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 ## K
 
 **Keyword argument**: An argument passed by name, `f(size=3)`. Parameters after `*` must be passed this way. [Chapter 06](../basics/06_functions/)
+
+## L
+
+**Lambda**: A small anonymous function written as one expression: `lambda x: x * 2`. [Chapter 06](../basics/06_functions/)
+
+**List**: An ordered, mutable sequence: `[1, 2, 3]`. The everyday container. [Chapter 07](../basics/07_collections/)
+
+**Lock**: A synchronisation object that lets only one thread at a time run a critical section. [Chapter 16](../basics/16_threads_and_processes/)
+
+**Logging**: Recording what a program does at levels such as DEBUG, INFO and ERROR, with the `logging` module. [Chapter 13](../basics/13_standard_library/)
