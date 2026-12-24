@@ -60,3 +60,21 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Duck typing**: Using an object by what it can do rather than what class it is: if it has `.read()`, treat it like a file. [Chapter 09](../basics/09_classes/)
 
 **Dunder method**: A "double underscore" special method such as `__init__` or `__len__` that Python calls for built-in syntax. [Chapter 09](../basics/09_classes/)
+
+## E
+
+**EAFP**: "Easier to ask forgiveness than permission": try the operation and handle the exception, instead of checking first (LBYL). [Chapter 21](../basics/21_pythonic_code/)
+
+**Encoding**: A rule for turning text into bytes and back; UTF-8 is the one to use unless told otherwise. [Chapter 04](../basics/04_strings/)
+
+**Enum**: A class whose members are a fixed set of named constants, from the `enum` module. [Chapter 09](../basics/09_classes/)
+
+**Environment variable**: A named string the operating system passes to every program, read with `os.environ`. [Chapter 17](../basics/17_os_and_command_line/)
+
+**Event loop**: The scheduler at the heart of `asyncio` that runs coroutines and switches between them while they wait. [Chapter 10](../basics/10_async/)
+
+**Exception**: An object signalling an error; raising one unwinds the call stack until a matching `except` handles it. [Chapter 11](../basics/11_errors/)
+
+**Exception group**: An exception bundling several others (`ExceptionGroup`), handled with `except*`. [Chapter 11](../basics/11_errors/)
+
+**Exit code**: The integer a program returns to the operating system: 0 means success, anything else a failure. [Chapter 17](../basics/17_os_and_command_line/)
