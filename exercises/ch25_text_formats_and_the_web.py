@@ -137,10 +137,44 @@ def check_make_email() -> None:
     report("3. make_email", test_make_email, make_email)
 
 
+# --- Exercise 4 -------------------------------------------------------------
+
+def parse_setting(line: str) -> tuple[str, object]:
+    """Parse a config line "name = <python literal>" safely.
+
+    Split on the first "=", strip both sides, and turn the value into a
+    Python object with ast.literal_eval (never eval). If the value is not a
+    literal, raise ValueError.
+
+    >>> parse_setting("ports = [80, 443]")
+    ('ports', [80, 443])
+    """
+    raise NotImplementedError
+
+
+def test_parse_setting(impl: Callable[[str], tuple[str, object]]) -> None:
+    assert impl("ports = [80, 443]") == ("ports", [80, 443])
+    got = impl("  debug=True ")
+    assert got == ("debug", True), f"got {got}"
+    got = impl("names = {'a': 'x=y'}")
+    assert got == ("names", {"a": "x=y"}), f"split on the first '=' only, got {got}"
+    try:
+        impl("evil = __import__('os').system('echo hi')")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a non-literal value should raise ValueError")
+
+
+def check_parse_setting() -> None:
+    report("4. parse_setting", test_parse_setting, parse_setting)
+
+
 def main() -> None:
     check_extract_links()
     check_count_tags()
     check_make_email()
+    check_parse_setting()
 
 
 if __name__ == "__main__":
