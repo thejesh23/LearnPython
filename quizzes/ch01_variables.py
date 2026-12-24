@@ -127,6 +127,54 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '2 1',
+            '1 2',
+            '2 2',
+        ),
+        answer=0,
+        explain=(
+            'The right side is built as a tuple first, then unpacked, so the swap '
+            'works.'
+        ),
+        code=(
+            'a, b = 1, 2\n'
+            'a, b = b, a\n'
+            'print(a, b)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '1 [2, 3] 4',
+            '1 2 [3, 4]',
+            '[1, 2] 3 4',
+        ),
+        answer=0,
+        explain='The starred name collects everything the other names do not take.',
+        code=(
+            'first, *middle, last = [1, 2, 3, 4]\n'
+            'print(first, middle, last)\n'
+        ),
+    ),
+    Question(
+        prompt='How do you mark a constant by convention?',
+        choices=(
+            'const max_size = 10',
+            'MAX_SIZE = 10',
+            'final max_size = 10',
+        ),
+        answer=1,
+        explain=(
+            "Python has no const keyword; UPPER_CASE names signal 'do not change'."
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
