@@ -127,6 +127,60 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '1 a\n2 b',
+            '0 a\n1 b',
+            'a 1\nb 2',
+        ),
+        answer=0,
+        explain='enumerate(..., start=1) numbers from 1.',
+        code=(
+            'for i, ch in enumerate("ab", start=1):\n'
+            '    print(i, ch)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '3',
+            '4',
+            '2',
+        ),
+        answer=0,
+        explain=(
+            'The loop doubles n until it is 8 or more: 1, 2, 4, 8 is three doublings.'
+        ),
+        code=(
+            'n, steps = 1, 0\n'
+            'while n < 8:\n'
+            '    n *= 2\n'
+            '    steps += 1\n'
+            'print(steps)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'no break',
+            '',
+            '2',
+        ),
+        answer=0,
+        explain="A loop's else runs when the loop finished without break.",
+        code=(
+            'for x in [1, 3, 5]:\n'
+            '    if x % 2 == 0:\n'
+            '        break\n'
+            'else:\n'
+            '    print("no break")\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
