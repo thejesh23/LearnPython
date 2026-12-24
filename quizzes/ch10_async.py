@@ -118,6 +118,60 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[1, 2]',
+            '[2, 1]',
+            '(1, 2)',
+        ),
+        answer=0,
+        explain='gather returns results in argument order, whatever finishes first.',
+        code=(
+            'import asyncio\n'
+            'async def v(x, d):\n'
+            '    await asyncio.sleep(d)\n'
+            '    return x\n'
+            'async def main():\n'
+            '    return await asyncio.gather(v(1, 0.02), v(2, 0))\n'
+            'print(asyncio.run(main()))\n'
+        ),
+    ),
+    Question(
+        prompt='What does asyncio.create_task do?',
+        choices=(
+            'Schedules a coroutine to run concurrently',
+            'Runs it in a new process',
+            'Awaits it immediately',
+        ),
+        answer=0,
+        explain='The task starts as soon as the loop gets control.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'timeout',
+            'done',
+            'an error',
+        ),
+        answer=0,
+        explain=(
+            'wait_for cancels the coroutine and raises TimeoutError when time is up.'
+        ),
+        code=(
+            'import asyncio\n'
+            'async def main():\n'
+            '    try:\n'
+            '        await asyncio.wait_for(asyncio.sleep(1), 0.01)\n'
+            '    except TimeoutError:\n'
+            "        print('timeout')\n"
+            'asyncio.run(main())\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
