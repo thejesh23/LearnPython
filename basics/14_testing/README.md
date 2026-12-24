@@ -23,6 +23,10 @@ Open [`exercises/ch14_testing.py`](../../exercises/ch14_testing.py), fill in eac
 
 Check what stuck: `python3 quizzes/ch14_testing.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch14_testing.py`](../../quizzes/ch14_testing.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 14](../../docs/challenges.md#14-testing).
+
 
 ## Going deeper
 
