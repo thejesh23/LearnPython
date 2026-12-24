@@ -116,6 +116,54 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[1, 1] [1, 1]',
+            '[1] [1, 1]',
+            '[1] [1]',
+        ),
+        answer=0,
+        explain=(
+            'The default list is created once and shared: both '
+            'calls return the same list. Use None as the default '
+            'instead.'
+        ),
+        code=(
+            'def add(x, items=[]):\n'
+            '    items.append(x)\n'
+            '    return items\n'
+            'print(add(1), add(1))\n'
+        ),
+    ),
+    Question(
+        prompt='Best way to compare with None?',
+        choices=(
+            'x is None',
+            'x == None',
+            'not x',
+        ),
+        answer=0,
+        explain=(
+            'None is a singleton; `is` checks identity and `not x` '
+            "also catches 0 and ''."
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '2 2 2',
+            '0 1 2',
+            '2 1 0',
+        ),
+        answer=0,
+        explain='Closures look up i when called, after the loop ended at 2.',
+        code='fs = [lambda: i for i in range(3)]\nprint(*[f() for f in fs])\n',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
