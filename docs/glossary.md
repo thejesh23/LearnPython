@@ -24,3 +24,21 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Bytecode**: The low-level instructions CPython compiles your source into before running it; inspect it with `dis`. [Chapter 20](../basics/20_performance/)
 
 **Bytes**: An immutable sequence of integers 0–255, written `b"..."`. Text becomes bytes by encoding it. [Chapter 04](../basics/04_strings/)
+
+## C
+
+**Call stack**: The chain of active function calls; a traceback prints it from the outermost call to where the error happened. [Chapter 11](../basics/11_errors/)
+
+**Class**: A blueprint for objects, bundling data (attributes) and behaviour (methods). [Chapter 09](../basics/09_classes/)
+
+**Closure**: An inner function that remembers variables from the scope it was created in, even after that scope has finished. [Chapter 06](../basics/06_functions/)
+
+**Comprehension**: A compact expression that builds a list, dict or set from an iterable: `[x * 2 for x in xs if x]`. [Chapter 07](../basics/07_collections/)
+
+**Context manager**: An object used with `with` that sets something up and reliably tears it down, such as closing a file. [Chapter 12](../basics/12_modules_io/)
+
+**Coroutine**: The object an `async def` function returns; it runs when awaited or scheduled as a task. [Chapter 10](../basics/10_async/)
+
+**CPython**: The reference implementation of Python, written in C, that you download from python.org. [Chapter 00](../basics/00_hello_world/)
+
+**CSV**: Comma-separated values, a plain-text table format read and written with the `csv` module. [Chapter 12](../basics/12_modules_io/)
