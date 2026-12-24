@@ -23,8 +23,58 @@ def parse_demo() -> None:
           f"target: {assign.targets[0].id}")
 
 
+SOURCE = """
+import math
+
+def area(radius):
+    return math.pi * radius ** 2
+
+def describe(shape, size):
+    def helper(x):
+        return round(x, 2)
+    print(shape, helper(area(size)))
+
+class Circle:
+    def __init__(self, r):
+        self.r = r
+"""
+
+
+class Inspector(ast.NodeVisitor):
+    def __init__(self) -> None:
+        self.functions: list[str] = []
+        self.names: set[str] = set()
+        self.calls: list[str] = []
+
+    def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+        self.functions.append(f"{node.name} (line {node.lineno})")
+        self.generic_visit(node)  # keep going into the body
+
+    def visit_Name(self, node: ast.Name) -> None:
+        self.names.add(node.id)
+
+    def visit_Call(self, node: ast.Call) -> None:
+        if isinstance(node.func, ast.Name):
+            self.calls.append(node.func.id)
+        self.generic_visit(node)
+
+
+def visitor_demo() -> None:
+    inspector = Inspector()
+    inspector.visit(ast.parse(SOURCE))
+    print(f"{len(inspector.functions)} function defs: {inspector.functions}")
+    print(f"names used: {sorted(inspector.names)}")
+    print(f"calls: {inspector.calls}")
+    # ast.walk visits every node without a class, in no particular order.
+    classes = [n.name for n in ast.walk(ast.parse(SOURCE))
+               if isinstance(n, ast.ClassDef)]
+    print(f"classes: {classes}")
+
+
 def main() -> None:
     parse_demo()
+    print()
+    visitor_demo()
 
 
 if __name__ == "__main__":
