@@ -39,10 +39,13 @@ import sqlite3
 import sys
 import tempfile
 import threading
+from collections import Counter
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
+from datetime import date, timedelta
 from pathlib import Path
+from typing import Any, TypedDict
 
 
 log = logging.getLogger("library")
@@ -168,6 +171,110 @@ def model_demo() -> None:
             print(f"get(99) -> LibraryError: {exc}")
 
 
+LOANS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS loans (
+    book_id  INTEGER PRIMARY KEY REFERENCES books(id),
+    borrower TEXT NOT NULL,
+    lent_on  TEXT NOT NULL,
+    due_on   TEXT NOT NULL
+);
+"""
+LOAN_DAYS = 14
+
+
+class Loan(TypedDict):
+    book: str
+    borrower: str
+    due_on: str
+    days_overdue: int
+
+
+class LendingLibrary(Library):
+    """A Library that also knows who borrowed what."""
+
+    def __init__(self, path: Path | str) -> None:
+        super().__init__(path)
+        self.db.executescript(LOANS_SCHEMA)
+
+    def lend(self, book_id: int, borrower: str, on: date) -> date:
+        book = self.get(book_id)  # raises LibraryError for unknown ids
+        due = on + timedelta(days=LOAN_DAYS)
+        try:
+            with self.lock, self.db:
+                self.db.execute(
+                    "INSERT INTO loans VALUES (?, ?, ?, ?)",
+                    (book_id, borrower, on.isoformat(), due.isoformat()),
+                )
+        except sqlite3.IntegrityError:
+            raise LibraryError(f"{book.title!r} is already lent out") from None
+        log.info("lent %r to %s, due %s", book.title, borrower, due)
+        return due
+
+    def give_back(self, book_id: int) -> str:
+        book = self.get(book_id)
+        with self.lock, self.db:
+            cur = self.db.execute("DELETE FROM loans WHERE book_id = ?", (book_id,))
+        if cur.rowcount == 0:
+            raise LibraryError(f"{book.title!r} was not lent out")
+        log.info("%r is back on the shelf", book.title)
+        return book.title
+
+    def loans(self, today: date) -> list[Loan]:
+        with self.lock:
+            rows = self.db.execute(
+                "SELECT title, borrower, due_on FROM loans"
+                " JOIN books ON books.id = loans.book_id ORDER BY due_on"
+            ).fetchall()
+        return [
+            Loan(book=r["title"], borrower=r["borrower"], due_on=r["due_on"],
+                 days_overdue=max(0, (today - date.fromisoformat(r["due_on"])).days))
+            for r in rows
+        ]
+
+    def report(self, today: date) -> dict[str, Any]:
+        books = self.books()
+        loans = self.loans(today)
+        authors = Counter(b.author for b in books)
+        return {
+            "books": len(books),
+            "on_loan": len(loans),
+            "on_shelf": len(books) - len(loans),
+            "overdue": [l for l in loans if l["days_overdue"] > 0],
+            "top_tags": Counter(t for b in books for t in b.tags).most_common(3),
+            "authors": len(authors),
+        }
+
+
+@contextmanager
+def temp_lending_library() -> Iterator[LendingLibrary]:
+    with tempfile.TemporaryDirectory() as tmp:
+        library = LendingLibrary(Path(tmp) / "library.db")
+        try:
+            yield library
+        finally:
+            library.close()
+
+
+def lending_demo() -> None:
+    print("== stage 2: lending, a report, and logging ==")
+    with temp_lending_library() as library:
+        for book in STARTER_BOOKS:
+            library.add(replace(book))
+        library.lend(1, "Sam", on=date(2026, 11, 25))
+        library.lend(3, "Priya", on=date(2026, 12, 15))
+        try:
+            library.lend(1, "Alex", on=date(2026, 12, 1))
+        except LibraryError as exc:
+            print(f"lend again -> {exc}")
+        report = library.report(today=date(2026, 12, 24))
+        print(f"{report['books']} books, {report['on_loan']} on loan")
+        for loan in report["overdue"]:
+            print(f"OVERDUE: {loan['book']} ({loan['borrower']}),"
+                  f" {loan['days_overdue']} days late")
+        print(f"top tags: {report['top_tags']}")
+        library.give_back(1)
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, stream=sys.stdout,
                         format="  [log] %(message)s")
@@ -175,6 +282,8 @@ def main() -> None:
         logging.getLogger().setLevel(logging.WARNING)  # real use: quieter
         sys.exit(ENTRY_POINTS[sys.argv[1]](sys.argv[1:]))
     model_demo()
+    print()
+    lending_demo()
 
 
 if __name__ == "__main__":
