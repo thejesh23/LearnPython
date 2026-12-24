@@ -168,6 +168,57 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[[1, 9], [2]]',
+            '[[1], [2]]',
+            '[[9], [2]]',
+        ),
+        answer=0,
+        explain=(
+            'A shallow copy shares the inner lists; use copy.deepcopy to separate '
+            'them.'
+        ),
+        code=(
+            'import copy\n'
+            'a = [[1], [2]]\n'
+            'b = copy.copy(a)\n'
+            'b[0].append(9)\n'
+            'print(a)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "{'a': 2, 'b': 1}",
+            "{'a': 1, 'b': 1}",
+            "{'b': 1, 'a': 2}",
+        ),
+        answer=0,
+        explain='Counter tallies items; dicts keep insertion order.',
+        code=(
+            'from collections import Counter\n'
+            'print(dict(Counter("aba")))\n'
+        ),
+    ),
+    Question(
+        prompt='Which is fast for popping from the left end?',
+        choices=(
+            'list.pop(0)',
+            'collections.deque.popleft()',
+            'list.remove(list[0])',
+        ),
+        answer=1,
+        explain=(
+            'deque pops from both ends in constant time; list.pop(0) shifts every '
+            'item.'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
