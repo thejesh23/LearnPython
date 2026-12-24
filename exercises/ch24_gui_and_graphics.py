@@ -115,9 +115,46 @@ def check_square_path() -> None:
     report("2. square_path", test_square_path, square_path)
 
 
+# --- Exercise 3 -------------------------------------------------------------
+
+Segment = tuple[tuple[float, float], tuple[float, float]]
+
+
+def bounding_box(segments: list[Segment]) -> tuple[float, float, float, float]:
+    """The smallest box holding every drawn line: (min_x, min_y, max_x, max_y).
+
+    Each segment is ((x1, y1), (x2, y2)). With no segments there is nothing
+    to frame: raise ValueError.
+
+    >>> bounding_box([((0, 0), (4, 1)), ((4, 1), (-2, 3))])
+    (-2, 0, 4, 3)
+    """
+    raise NotImplementedError
+
+
+def test_bounding_box(impl: Callable[[list[Segment]], tuple]) -> None:
+    got = impl([((0, 0), (4, 1)), ((4, 1), (-2, 3))])
+    assert got == (-2, 0, 4, 3), f"got {got}"
+    got = impl([((5, 5), (5, 5))])
+    assert got == (5, 5, 5, 5), f"a single point gives a zero-size box, got {got}"
+    got = impl([((1.5, -1), (0, 2)), ((10, 0), (3, -7))])
+    assert got == (0, -7, 10, 2), f"got {got}"
+    try:
+        impl([])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("no segments should raise ValueError")
+
+
+def check_bounding_box() -> None:
+    report("3. bounding_box", test_bounding_box, bounding_box)
+
+
 def main() -> None:
     check_turn_angle()
     check_square_path()
+    check_bounding_box()
 
 
 if __name__ == "__main__":
