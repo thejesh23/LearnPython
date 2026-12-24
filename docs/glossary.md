@@ -150,3 +150,9 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Module**: A `.py` file; importing it runs it once and gives you its names. [Chapter 12](../basics/12_modules_io/)
 
 **Mutable**: Can be changed in place: `list`, `dict`, `set`. Two names for the same mutable object see each other's changes. [Chapter 07](../basics/07_collections/)
+
+## N
+
+**Namespace**: A mapping from names to objects, such as a module's globals or a function's locals. [Chapter 06](../basics/06_functions/)
+
+**None**: The single object meaning "no value"; functions without `return` return it. Test with `is None`. [Chapter 02](../basics/02_types/)
