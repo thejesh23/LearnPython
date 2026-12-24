@@ -13,7 +13,9 @@ file runs on 3.12 too and says what you are missing.
 
 import copy
 import sys
+import tempfile
 from dataclasses import dataclass
+from pathlib import Path
 
 
 def version_text() -> str:
@@ -80,6 +82,20 @@ def zstd_demo() -> None:
     print(f"round trip ok: {zstd.decompress(packed) == data}")
 
 
+def path_copy_move_demo() -> None:
+    if not hasattr(Path, "copy"):
+        print(f"Path.copy() and Path.move() need 3.14 (this is {version_text()});")
+        print("use shutil.copy2() and shutil.move() instead.")
+        return
+    with tempfile.TemporaryDirectory() as folder:
+        original = Path(folder) / "notes.txt"
+        original.write_text("remember the milk\n")
+        backup = original.copy(Path(folder) / "notes.bak")
+        moved = backup.move(Path(folder) / "old_notes.txt")
+        names = sorted(path.name for path in Path(folder).iterdir())
+        print(f"copied, then moved the copy to {moved.name}: {names}")
+
+
 def main() -> None:
     copy_replace_demo()
     print()
@@ -88,6 +104,8 @@ def main() -> None:
     map_strict_demo()
     print()
     zstd_demo()
+    print()
+    path_copy_move_demo()
 
 
 if __name__ == "__main__":
