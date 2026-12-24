@@ -26,6 +26,7 @@ Uses:
 """
 
 
+import html
 import re
 import sys
 import unicodedata
@@ -117,12 +118,68 @@ def front_matter_demo() -> None:
         print(f"{'':<20} meta={page.meta}")
 
 
+def inline(text: str) -> str:
+    """Escape HTML first, then add `code`, **bold**, *em* and [links](url)."""
+    text = html.escape(text, quote=False)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', text)
+
+
+def to_html(body: str) -> str:
+    """Headings, bullet lists and paragraphs, one line at a time."""
+    out: list[str] = []
+    paragraph: list[str] = []
+    in_list = False
+
+    def flush() -> None:
+        nonlocal in_list
+        if paragraph:
+            out.append(f"<p>{inline(' '.join(paragraph))}</p>")
+            paragraph.clear()
+        if in_list:
+            out.append("</ul>")
+            in_list = False
+
+    for line in body.splitlines():
+        stripped = line.strip()
+        if heading := re.match(r"(#{1,6}) (.*)", stripped):
+            flush()
+            level = len(heading[1])
+            out.append(f"<h{level}>{inline(heading[2])}</h{level}>")
+        elif stripped.startswith("- "):
+            if paragraph:
+                flush()
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            out.append(f"  <li>{inline(stripped[2:])}</li>")
+        elif not stripped:
+            flush()
+        else:
+            if in_list:
+                flush()
+            paragraph.append(stripped)
+    flush()
+    return "\n".join(out)
+
+
+def markdown_demo() -> None:
+    print("== stage 2: Markdown-ish to HTML ==")
+    page = parse_page("posts/first-post.md", SAMPLE_PAGES["posts/first-post.md"])
+    print(to_html(page.body))
+    print(inline("1 < 2 & **safe**"))
+
+
 def main() -> None:
     for flag, run in ENTRY_POINTS.items():
         if flag in sys.argv:
             run(sys.argv[sys.argv.index(flag) + 1 :])
             return
     front_matter_demo()
+    print()
+    markdown_demo()
 
 
 if __name__ == "__main__":
