@@ -1,0 +1,43 @@
+"""`xml.etree.ElementTree` — reading and writing XML.
+
+An XML document is a tree of elements. Each Element has:
+
+    .tag       its name, e.g. "book"
+    .attrib    a dict of its attributes
+    .text      the text right inside it
+    children   iterate over it, or index it like a list
+
+Safety: never parse XML from untrusted sources with the standard library
+parsers. Crafted files can blow up memory ("billion laughs") or worse. Use
+the third-party defusedxml package, which offers the same API, safely.
+"""
+
+
+import xml.etree.ElementTree as ET
+
+
+LIBRARY = """<library city="Leeds">
+  <book id="b1" lang="en">
+    <title>Dune</title><author>Frank Herbert</author><year>1965</year>
+  </book>
+  <book id="b2" lang="fr">
+    <title>Le Petit Prince</title><author>Antoine de Saint-Exupery</author>
+    <year>1943</year>
+  </book>
+  <magazine id="m1"><title>Byte</title><year>1984</year></magazine>
+</library>"""
+
+
+def parse_demo() -> None:
+    root = ET.fromstring(LIBRARY)  # ET.parse(path) for a file
+    print(f"root tag: {root.tag}, attributes: {root.attrib}")
+    for child in root:
+        print(f"  child <{child.tag}> id={child.get('id')}")
+
+
+def main() -> None:
+    parse_demo()
+
+
+if __name__ == "__main__":
+    main()
