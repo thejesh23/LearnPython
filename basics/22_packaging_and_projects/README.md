@@ -21,4 +21,4 @@ Open [`exercises/ch22_packaging_and_projects.py`](../../exercises/ch22_packaging
 
 ---
 
-← [21_pythonic_code](../21_pythonic_code/)
+← [21_pythonic_code](../21_pythonic_code/) · [23_whats_new_in_python](../23_whats_new_in_python/) →
