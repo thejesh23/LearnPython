@@ -97,3 +97,4 @@ built. CI must be green before merging.
 - Run everything: `python3 .github/scripts/run_all.py`. CI runs it on Python 3.12, 3.13 and 3.14, so code that needs a newer version must still parse on 3.12 (guard it with `sys.version_info`).
 - Keep it PEP 8 clean (4-space indent, `snake_case`, ≤ 88 column soft limit).
 - Update `DIRECTORY.md` if you added new files: `python3 .github/scripts/gen_directory.py`.
+- If you changed any Markdown, check the website's links: `python3 .github/scripts/build_site.py --check`.
