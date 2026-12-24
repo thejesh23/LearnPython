@@ -110,3 +110,11 @@ Chapter: [`basics/12_modules_io/`](../basics/12_modules_io/)
 1. [`files_and_pathlib.py`](../basics/12_modules_io/files_and_pathlib.py): List every `.py` file in a temporary folder you create, sorted by size.
 2. [`json_io.py`](../basics/12_modules_io/json_io.py): Round-trip a dict containing a date by converting the date to an ISO string and back.
 3. [`context_managers.py`](../basics/12_modules_io/context_managers.py): Write a context manager class that prints how long its block took.
+
+## 13 The standard library
+
+Chapter: [`basics/13_standard_library/`](../basics/13_standard_library/)
+
+1. [`collections_module.py`](../basics/13_standard_library/collections_module.py): Use `Counter` to find the three most common letters in a paragraph.
+2. [`datetime_basics.py`](../basics/13_standard_library/datetime_basics.py): Print how many days remain from a fixed date until the next New Year.
+3. [`regex_basics.py`](../basics/13_standard_library/regex_basics.py): Write a pattern that pulls every email-like address out of a block of text.
