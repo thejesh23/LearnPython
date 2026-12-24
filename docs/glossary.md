@@ -124,3 +124,7 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 ## J
 
 **JSON**: JavaScript Object Notation, a text format for nested data, read and written with the `json` module. [Chapter 12](../basics/12_modules_io/)
+
+## K
+
+**Keyword argument**: An argument passed by name, `f(size=3)`. Parameters after `*` must be passed this way. [Chapter 06](../basics/06_functions/)
