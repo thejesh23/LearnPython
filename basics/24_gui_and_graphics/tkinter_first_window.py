@@ -15,6 +15,7 @@ default. Pass --gui to open the real window.
 
 
 import importlib.util
+import inspect
 import sys
 from collections.abc import Callable
 
@@ -103,6 +104,40 @@ def event_loop_demo() -> None:
     print(f"final label: {counter.label_text()!r}")
 
 
+def build_window(counter: ClickCounter) -> None:
+    """The view: widgets that show the model and forward clicks to it."""
+    import tkinter as tk
+
+    root = tk.Tk()
+    root.title("Click counter")
+    label = tk.Label(root, text=counter.label_text(), font=("Helvetica", 18))
+    label.pack(padx=20, pady=10)
+
+    def on_add() -> None:  # a callback: change the model, then redraw
+        counter.click()
+        label.config(text=counter.label_text())
+
+    def on_reset() -> None:
+        counter.reset()
+        label.config(text=counter.label_text())
+
+    tk.Button(root, text="Add one", command=on_add).pack(fill="x", padx=20)
+    tk.Button(root, text="Reset", command=on_reset).pack(fill="x", padx=20)
+    tk.Button(root, text="Quit", command=root.destroy).pack(pady=10)
+    root.mainloop()  # blocks here until the window closes
+
+
+def window_demo() -> None:
+    if "--gui" in sys.argv:
+        if not tk_available():
+            print("No tkinter in this Python; see the README.")
+            return
+        build_window(ClickCounter())
+        return
+    print("With --gui this code would open a window with a label and buttons:")
+    print(inspect.getsource(build_window))
+
+
 def main() -> None:
     availability_demo()
     print()
@@ -111,6 +146,8 @@ def main() -> None:
     model_demo()
     print()
     event_loop_demo()
+    print()
+    window_demo()
 
 
 if __name__ == "__main__":
