@@ -22,6 +22,11 @@ python3 basics/12_modules_io/modules_and_imports.py
 
 Open [`exercises/ch12_modules_io.py`](../../exercises/ch12_modules_io.py), fill in each function, and run the file until every line says `[solved]`. Stuck? Compare with [`exercises/solutions/ch12_modules_io.py`](../../exercises/solutions/ch12_modules_io.py).
 
+## Quiz
+
+Check what stuck: `python3 quizzes/ch12_modules_io.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch12_modules_io.py`](../../quizzes/ch12_modules_io.py))
+
+
 ## Going deeper
 
 - [`advanced/dynamic_imports.py`](../../advanced/dynamic_imports.py)
