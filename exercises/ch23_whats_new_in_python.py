@@ -184,11 +184,60 @@ def check_render_escaped() -> None:
     report("4. render_escaped", test_render_escaped, render_escaped)
 
 
+# --- Exercise 5 -------------------------------------------------------------
+
+# The Python version each feature first appeared in.
+FEATURES = {
+    "walrus operator": (3, 8),
+    "match statement": (3, 10),
+    "type statement": (3, 12),
+    "new REPL": (3, 13),
+    "copy.replace": (3, 13),
+    "t-strings": (3, 14),
+    "except without parentheses": (3, 14),
+}
+
+
+def features_for(version: str) -> list[str]:
+    """Names from FEATURES available in `version`, sorted alphabetically.
+
+    version looks like "3.13" or "3.14.2": compare only (major, minor) as a
+    tuple of ints. Anything that is not at least "major.minor" made of
+    digits (like "three" or "3") should raise ValueError.
+
+    >>> features_for("3.12.4")
+    ['match statement', 'type statement', 'walrus operator']
+    """
+    raise NotImplementedError
+
+
+def test_features_for(impl: Callable[[str], list[str]]) -> None:
+    got = impl("3.12.4")
+    expected = ["match statement", "type statement", "walrus operator"]
+    assert got == expected, f"3.12.4: expected {expected}, got {got}"
+    got = impl("3.14")
+    assert got == sorted(FEATURES), f"3.14 has everything, got {got}"
+    got = impl("3.13.0")
+    assert "copy.replace" in got and "t-strings" not in got, f"3.13.0: got {got}"
+    assert impl("3.7") == [], "3.7 predates every feature in the table"
+    for bad in ["three", "3", "3.x"]:
+        try:
+            impl(bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"{bad!r} is not a version: raise ValueError")
+
+
+def check_features_for() -> None:
+    report("5. features_for", test_features_for, features_for)
+
+
 def main() -> None:
     check_suggest_name()
     check_clashes_with_stdlib()
     check_split_template()
     check_render_escaped()
+    check_features_for()
 
 
 if __name__ == "__main__":
