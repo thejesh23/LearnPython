@@ -116,12 +116,46 @@ def canvas_demo() -> None:
     print(canvas.ascii())
 
 
+class Ball:
+    """Moves by (dx, dy) each frame and bounces off the walls."""
+
+    def __init__(self, x: int, y: int, dx: int, dy: int, size: int,
+                 width: int, height: int) -> None:
+        self.x, self.y, self.dx, self.dy = x, y, dx, dy
+        self.size, self.width, self.height = size, width, height
+
+    def step(self) -> None:
+        self.x += self.dx
+        self.y += self.dy
+        if self.x <= 0 or self.x + self.size >= self.width:
+            self.dx = -self.dx
+        if self.y <= 0 or self.y + self.size >= self.height:
+            self.dy = -self.dy
+
+    def box(self) -> tuple[int, int, int, int]:
+        return self.x, self.y, self.x + self.size, self.y + self.size
+
+
+def animation_demo() -> None:
+    # In a window: def tick(): ball.step(); canvas.coords(...); root.after(30, tick)
+    canvas = RecordingCanvas(120, 50)
+    ball = Ball(10, 10, 20, 10, 10, 120, 50)
+    item = canvas.create_oval(*ball.box())
+    for frame in range(1, 7):
+        ball.step()
+        canvas.coords(item, *ball.box())
+        print(f"frame {frame}: ball at {ball.box()[:2]}, moving ({ball.dx}, {ball.dy})")
+    print(canvas.ascii())
+
+
 def main() -> None:
     keyboard_demo()
     print()
     mouse_demo()
     print()
     canvas_demo()
+    print()
+    animation_demo()
 
 
 if __name__ == "__main__":
