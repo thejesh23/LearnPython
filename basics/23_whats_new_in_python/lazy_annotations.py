@@ -38,8 +38,52 @@ def forward_reference_demo() -> None:
         print("Before 3.14 you had to write quotes: left: 'Node'")
 
 
+def run_on_314(source: str, would_print: str) -> None:
+    """Run source on Python 3.14+, otherwise explain what it would print."""
+    if sys.version_info >= (3, 14):
+        exec(source, {})
+    else:
+        print("(annotationlib needs Python 3.14; it would print:)")
+        print(would_print.strip("\n"))
+
+
+FORMATS = """
+from annotationlib import Format, get_annotations
+
+def area(shape: Shape, scale: float = 1.0) -> float:
+    return 0.0
+
+print("STRING:    ", get_annotations(area, format=Format.STRING))
+refs = get_annotations(area, format=Format.FORWARDREF)
+shape = refs["shape"]
+print("FORWARDREF:", type(shape).__name__, repr(shape.__forward_arg__), refs["scale"])
+try:
+    get_annotations(area, format=Format.VALUE)
+except NameError as error:
+    print("VALUE:      NameError:", error)
+
+class Shape:
+    pass
+
+print("VALUE now:  shape ->", get_annotations(area, format=Format.VALUE)["shape"])
+"""
+
+FORMATS_OUTPUT = """
+STRING:     {'shape': 'Shape', 'scale': 'float', 'return': 'float'}
+FORWARDREF: ForwardRef 'Shape' <class 'float'>
+VALUE:      NameError: name 'Shape' is not defined
+VALUE now:  shape -> <class 'Shape'>
+"""
+
+
+def formats_demo() -> None:
+    run_on_314(FORMATS, FORMATS_OUTPUT)
+
+
 def main() -> None:
     forward_reference_demo()
+    print()
+    formats_demo()
 
 
 if __name__ == "__main__":
