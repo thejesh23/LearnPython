@@ -232,3 +232,17 @@ method, or the value is `None`), `IndexError` / `KeyError` (missing
 position or key), `ValueError` (right type, bad value). See
 [chapter 11](../basics/11_errors/), including `debugging_tools.py` for
 `breakpoint()` and `pdb`.
+
+## Where to ask for help
+
+1. Re-read the lesson file and its chapter README, then the
+   [glossary](glossary.md) and [cheat sheet](cheatsheet.md).
+2. Use Python's built-in help: `help(str.split)`, `dir(obj)`, and the
+   official docs at [docs.python.org](https://docs.python.org/3/).
+3. Search the exact last line of the traceback.
+4. Ask on the [Python Discourse](https://discuss.python.org/c/users/7) "Python
+   Help" category. Include your Python version, operating system, the
+   smallest code that shows the problem, and the full traceback.
+5. Found a mistake in this course? Open an issue on
+   [GitHub](https://github.com/thejesh23/LearnPython/issues); see
+   [CONTRIBUTING.md](../CONTRIBUTING.md).
