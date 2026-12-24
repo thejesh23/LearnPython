@@ -16,6 +16,7 @@ line by line; if the tests pass, it is a valid solution.
 
 import difflib
 import runpy
+import sys
 from pathlib import Path
 
 
@@ -37,8 +38,23 @@ def check_suggest_name() -> None:
     report("1. suggest_name", EXERCISES["test_suggest_name"], suggest_name)
 
 
+def clashes_with_stdlib(filename: str) -> bool:
+    name = filename.removesuffix(".py")
+    top = name.split(".")[0]  # "email.parser" lives inside the email package
+    return top in sys.stdlib_module_names
+
+
+def check_clashes_with_stdlib() -> None:
+    report(
+        "2. clashes_with_stdlib",
+        EXERCISES["test_clashes_with_stdlib"],
+        clashes_with_stdlib,
+    )
+
+
 def main() -> None:
     check_suggest_name()
+    check_clashes_with_stdlib()
 
 
 if __name__ == "__main__":
