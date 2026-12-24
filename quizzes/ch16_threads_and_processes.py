@@ -174,6 +174,44 @@ QUESTIONS += [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt="Why does multiprocessing code need `if __name__ == '__main__':`?",
+        choices=(
+            'Child processes may re-import the main module',
+            'It makes processes faster',
+            'Pickle requires it',
+        ),
+        answer=0,
+        explain=(
+            'Under the spawn start method each child imports your '
+            'script; the guard stops it from launching processes '
+            'again.'
+        ),
+    ),
+    Question(
+        prompt='Best tool for CPU-heavy pure-Python work on many cores?',
+        choices=(
+            'ProcessPoolExecutor',
+            'ThreadPoolExecutor',
+            'asyncio',
+        ),
+        answer=0,
+        explain='Separate processes each have their own interpreter and GIL.',
+    ),
+    Question(
+        prompt='What does a daemon thread do when the main program ends?',
+        choices=(
+            'It is stopped abruptly',
+            'It keeps the program alive',
+            'It raises an error',
+        ),
+        answer=0,
+        explain='Python does not wait for daemon threads at exit.',
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
