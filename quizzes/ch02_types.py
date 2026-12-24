@@ -120,6 +120,46 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'True True',
+            'False False',
+            'True False',
+        ),
+        answer=2,
+        explain='Empty strings are falsy, but a non-empty string like "0" is truthy.',
+        code=(
+            'print(bool("0"), bool(""))\n'
+        ),
+    ),
+    Question(
+        prompt='How should you test whether x is None?',
+        choices=(
+            'x == None',
+            'x is None',
+            'type(x) == None',
+        ),
+        answer=1,
+        explain='None is a singleton, so identity with `is` is the idiom.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '3',
+            '3.9',
+            '4',
+        ),
+        answer=0,
+        explain='int() truncates toward zero; it does not round.',
+        code=(
+            'print(int(3.9))\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
