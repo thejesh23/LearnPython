@@ -36,8 +36,23 @@ def check_turn_angle() -> None:
     report("1. turn_angle", EXERCISES["test_turn_angle"], turn_angle)
 
 
+def square_path(x: int, y: int, size: int) -> list[tuple[int, int]]:
+    # Headings east, north, west, south as (dx, dy) steps: each left(90)
+    # moves on to the next one.
+    points = [(x, y)]
+    for dx, dy in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
+        x, y = x + dx * size, y + dy * size
+        points.append((x, y))
+    return points
+
+
+def check_square_path() -> None:
+    report("2. square_path", EXERCISES["test_square_path"], square_path)
+
+
 def main() -> None:
     check_turn_angle()
+    check_square_path()
 
 
 if __name__ == "__main__":
