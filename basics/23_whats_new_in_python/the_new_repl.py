@@ -16,6 +16,7 @@ features and checks what your Python has. Try them yourself in `python3`.
 """
 
 
+import importlib.util
 import sys
 
 
@@ -35,8 +36,19 @@ def keys_table() -> None:
         print(f"{key:<10} {feature:<14} {detail}")
 
 
+def which_repl() -> None:
+    has_new = importlib.util.find_spec("_pyrepl") is not None
+    version = f"{sys.version_info.major}.{sys.version_info.minor}"
+    if has_new:
+        print(f"Python {version} ships the new REPL (the _pyrepl module).")
+    else:
+        print(f"Python {version} has only the classic REPL; 3.13+ has the new one.")
+
+
 def main() -> None:
     keys_table()
+    print()
+    which_repl()
 
 
 if __name__ == "__main__":
