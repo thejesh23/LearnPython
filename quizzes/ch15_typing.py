@@ -112,6 +112,58 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            "{'name': 'Ada'}",
+            "Movie(name='Ada')",
+            'TypeError',
+        ),
+        answer=0,
+        explain=(
+            'A TypedDict is a plain dict at runtime; it only guides'
+            ' type checkers.'
+        ),
+        code=(
+            'from typing import TypedDict\n'
+            'class Movie(TypedDict):\n'
+            '    name: str\n'
+            "print(Movie(name='Ada'))\n"
+        ),
+    ),
+    Question(
+        prompt="Which hint says a value must be exactly 'r' or 'w'?",
+        choices=(
+            "Literal['r', 'w']",
+            "str['r', 'w']",
+            "Union['r', 'w']",
+        ),
+        answer=0,
+        explain='Literal lists the allowed exact values.',
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '5 int',
+            '5 UserId',
+            'UserId(5) UserId',
+        ),
+        answer=0,
+        explain=(
+            'NewType returns the value unchanged at runtime; it is '
+            'still an int.'
+        ),
+        code=(
+            'from typing import NewType\n'
+            "UserId = NewType('UserId', int)\n"
+            'u = UserId(5)\n'
+            'print(u, type(u).__name__)\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
