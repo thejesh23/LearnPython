@@ -19,8 +19,10 @@ Every file in this repository is a self-contained lesson: open it, read it top t
 - [How to study](#how-to-study)
 - [The course (basics/)](#the-course-basics)
 - [Exercises](#exercises)
+- [Quizzes](#quizzes)
 - [Projects](#projects)
 - [Going deeper](#going-deeper)
+- [Guides and the website](#guides-and-the-website)
 - [A taste of the code](#a-taste-of-the-code)
 - [How this repo is organized](#how-this-repo-is-organized)
 - [Repository conventions](#repository-conventions)
@@ -36,6 +38,7 @@ Most tutorials either bury you in features before you can write a program, or ha
 
 - **Learn**: a numbered course in [`basics/`](basics/), with plain-English explanations in every file.
 - **Practise**: an exercise file for every chapter in [`exercises/`](exercises/), which checks your answers and has worked solutions.
+- **Check yourself**: a multiple-choice quiz for every chapter in [`quizzes/`](quizzes/).
 - **Build**: complete programs in [`projects/`](projects/) that combine many chapters.
 - **Go deeper**: dense deep dives in [`advanced/`](advanced/) and 29 categories of classic algorithms.
 
