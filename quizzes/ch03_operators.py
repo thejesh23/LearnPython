@@ -121,6 +121,54 @@ QUESTIONS: list[Question] = [
 ]
 
 
+QUESTIONS += [
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '0',
+            'hi',
+            'False',
+        ),
+        answer=1,
+        explain='or returns the first truthy operand, not a bool.',
+        code=(
+            'print(0 or "hi")\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            '[]',
+            '3',
+            'False',
+        ),
+        answer=0,
+        explain='and returns the first falsy operand.',
+        code=(
+            'print([] and 3)\n'
+        ),
+    ),
+    Question(
+        prompt='What does this print?',
+        choices=(
+            'True False',
+            'True True',
+            'False True',
+        ),
+        answer=0,
+        explain=(
+            '== compares values; `is` compares identity, and two lists are separate '
+            'objects.'
+        ),
+        code=(
+            'a = [1]\n'
+            'b = [1]\n'
+            'print(a == b, a is b)\n'
+        ),
+    ),
+]
+
+
 def main() -> None:
     run_quiz(QUESTIONS, '--play' in sys.argv)
 
