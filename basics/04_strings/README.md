@@ -25,6 +25,10 @@ Open [`exercises/ch04_strings.py`](../../exercises/ch04_strings.py), fill in eac
 
 Check what stuck: `python3 quizzes/ch04_strings.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch04_strings.py`](../../quizzes/ch04_strings.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 04](../../docs/challenges.md#04-strings).
+
 
 ## Going deeper
 
