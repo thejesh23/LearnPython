@@ -28,12 +28,14 @@ Uses:
 """
 
 
+import re
 import sys
 import tempfile
 import threading
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from functools import partial
+from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -118,12 +120,59 @@ def site_demo() -> None:
             print(f"GET /{path:<13} -> {status}, {len(text)} characters")
 
 
+class PageParser(HTMLParser):
+    """Collect the <title>, every <a href>, and the visible words."""
+
+    SKIP = {"script", "style"}
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.title = ""
+        self.links: list[str] = []
+        self.words: list[str] = []
+        self._stack: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._stack.append(tag)
+        href = dict(attrs).get("href")
+        if tag == "a" and href:
+            self.links.append(href)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in self._stack:
+            while self._stack.pop() != tag:
+                pass
+
+    def handle_data(self, data: str) -> None:
+        if self._stack and self._stack[-1] == "title":
+            self.title += data.strip()
+        elif not self.SKIP.intersection(self._stack):
+            self.words += re.findall(r"[A-Za-z']+", data)
+
+
+def parse(html: str) -> PageParser:
+    parser = PageParser()
+    parser.feed(html)
+    parser.close()
+    return parser
+
+
+def parser_demo() -> None:
+    print("== stage 2: parsing HTML ==")
+    page = parse(SITE["index.html"])
+    print(f"title: {page.title!r}")
+    print(f"links: {page.links}")
+    print(f"{len(page.words)} words, first five: {page.words[:5]}")
+
+
 def main() -> None:
     for flag, run in ENTRY_POINTS.items():
         if flag in sys.argv:
             run(sys.argv[sys.argv.index(flag) + 1 :])
             return
     site_demo()
+    print()
+    parser_demo()
 
 
 if __name__ == "__main__":
