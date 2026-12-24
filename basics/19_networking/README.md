@@ -27,7 +27,6 @@ Check what stuck: `python3 quizzes/ch19_networking.py --play` asks you the quest
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 19](../../docs/challenges.md#19-networking).
 
-
 ## Going deeper
 
 - [`distributed/`](../../distributed/)

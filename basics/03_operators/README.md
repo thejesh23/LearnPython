@@ -28,7 +28,6 @@ Check what stuck: `python3 quizzes/ch03_operators.py --play` asks you the questi
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 03](../../docs/challenges.md#03-operators).
 
-
 ---
 
 ← [02_types](../02_types/) · [04_strings](../04_strings/) →

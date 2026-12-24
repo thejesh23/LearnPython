@@ -36,7 +36,6 @@ Check what stuck: `python3 quizzes/ch09_classes.py --play` asks you the question
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 09](../../docs/challenges.md#09-classes).
 
-
 ## Going deeper
 
 - [`advanced/dataclass_patterns.py`](../../advanced/dataclass_patterns.py)

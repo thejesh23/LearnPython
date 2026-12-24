@@ -31,7 +31,6 @@ Check what stuck: `python3 quizzes/ch13_standard_library.py --play` asks you the
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 13](../../docs/challenges.md#13-the-standard-library).
 
-
 ## Going deeper
 
 - [`advanced/collections_module.py`](../../advanced/collections_module.py)

@@ -28,7 +28,6 @@ Check what stuck: `python3 quizzes/ch16_threads_and_processes.py --play` asks yo
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 16](../../docs/challenges.md#16-threads-and-processes).
 
-
 ## Going deeper
 
 - [`advanced/gil_threads_processes.py`](../../advanced/gil_threads_processes.py)

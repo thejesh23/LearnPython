@@ -28,7 +28,6 @@ Check what stuck: `python3 quizzes/ch08_iterators.py --play` asks you the questi
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 08](../../docs/challenges.md#08-iterators-and-generators).
 
-
 ## Going deeper
 
 - [`advanced/generators_as_coroutines.py`](../../advanced/generators_as_coroutines.py)

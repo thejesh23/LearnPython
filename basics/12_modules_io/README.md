@@ -30,7 +30,6 @@ Check what stuck: `python3 quizzes/ch12_modules_io.py --play` asks you the quest
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 12](../../docs/challenges.md#12-modules-and-io).
 
-
 ## Going deeper
 
 - [`advanced/dynamic_imports.py`](../../advanced/dynamic_imports.py)

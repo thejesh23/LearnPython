@@ -29,7 +29,6 @@ Check what stuck: `python3 quizzes/ch02_types.py --play` asks you the questions;
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 02](../../docs/challenges.md#02-types).
 
-
 ## Going deeper
 
 - [`advanced/decimal_and_precision.py`](../../advanced/decimal_and_precision.py)

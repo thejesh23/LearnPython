@@ -33,7 +33,6 @@ Check what stuck: `python3 quizzes/ch06_functions.py --play` asks you the questi
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 06](../../docs/challenges.md#06-functions).
 
-
 ## Going deeper
 
 - [`advanced/functools_toolkit.py`](../../advanced/functools_toolkit.py)

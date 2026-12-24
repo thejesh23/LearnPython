@@ -34,7 +34,6 @@ Check what stuck: `python3 quizzes/ch25_text_formats_and_the_web.py --play` asks
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 25](../../docs/challenges.md#25-text-formats-and-the-web).
 
-
 ## Going deeper
 
 - [`basics/19_networking/`](../19_networking/) for sockets, HTTP servers and clients

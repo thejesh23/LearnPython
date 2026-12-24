@@ -29,7 +29,6 @@ Check what stuck: `python3 quizzes/ch05_control_flow.py --play` asks you the que
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 05](../../docs/challenges.md#05-control-flow).
 
-
 ---
 
 ← [04_strings](../04_strings/) · [06_functions](../06_functions/) →

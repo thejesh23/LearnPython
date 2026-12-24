@@ -32,7 +32,6 @@ Check what stuck: `python3 quizzes/ch07_collections.py --play` asks you the ques
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 07](../../docs/challenges.md#07-collections).
 
-
 ## Going deeper
 
 - [`advanced/collections_module.py`](../../advanced/collections_module.py)

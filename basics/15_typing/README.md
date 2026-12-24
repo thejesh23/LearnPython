@@ -28,7 +28,6 @@ Check what stuck: `python3 quizzes/ch15_typing.py --play` asks you the questions
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 15](../../docs/challenges.md#15-typing).
 
-
 ## Going deeper
 
 - [`advanced/typing_generics.py`](../../advanced/typing_generics.py)

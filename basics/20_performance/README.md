@@ -28,7 +28,6 @@ Check what stuck: `python3 quizzes/ch20_performance.py --play` asks you the ques
 
 Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 20](../../docs/challenges.md#20-performance).
 
-
 ## Going deeper
 
 - [`advanced/profiling_and_benchmarking.py`](../../advanced/profiling_and_benchmarking.py)
