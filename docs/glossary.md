@@ -216,3 +216,7 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Unicode**: The standard that gives every character a number (code point); Python strings are sequences of them. [Chapter 04](../basics/04_strings/)
 
 **Unpacking**: Assigning the items of an iterable to several names at once: `x, y = point`, `first, *rest = items`. [Chapter 01](../basics/01_variables/)
+
+## V
+
+**Virtual environment**: An isolated folder with its own interpreter link and installed packages, made with `python -m venv`. [Chapter 22](../basics/22_packaging_and_projects/)
