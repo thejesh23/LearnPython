@@ -24,6 +24,10 @@ Open [`exercises/ch17_os_and_command_line.py`](../../exercises/ch17_os_and_comma
 
 Check what stuck: `python3 quizzes/ch17_os_and_command_line.py --play` asks you the questions; run it without `--play` to see every answer explained. ([`quizzes/ch17_os_and_command_line.py`](../../quizzes/ch17_os_and_command_line.py))
 
+## Try it yourself
+
+Three small changes to make to this chapter's files, from easy to harder: [challenges for chapter 17](../../docs/challenges.md#17-the-os-and-the-command-line).
+
 
 ## Going deeper
 
