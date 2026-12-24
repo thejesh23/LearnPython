@@ -122,12 +122,32 @@ def send_message_demo() -> None:
             print(f"  {line}")
 
 
+REAL_SERVER_EXAMPLE = """
+import smtplib, ssl
+
+context = ssl.create_default_context()
+with smtplib.SMTP("smtp.example.com", 587) as client:
+    client.starttls(context=context)   # encrypt before sending a password
+    client.login("you@example.com", app_password)
+    client.send_message(message)
+"""
+
+
+def real_server_demo() -> None:
+    print("A real server needs encryption and a login, roughly:")
+    print(REAL_SERVER_EXAMPLE.rstrip())
+    print("Use an app password (Gmail, Outlook, ...), never your main password,")
+    print("and read it from an environment variable, not from your code.")
+
+
 def main() -> None:
     server_demo()
     print()
     raw_demo()
     print()
     send_message_demo()
+    print()
+    real_server_demo()
 
 
 if __name__ == "__main__":
