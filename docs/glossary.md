@@ -176,3 +176,13 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Protocol**: A structural type: any class with the right methods matches, no inheritance needed (`typing.Protocol`). [Chapter 15](../basics/15_typing/)
 
 **pyproject.toml**: The configuration file that describes a Python project: name, version, dependencies and build tool. [Chapter 22](../basics/22_packaging_and_projects/)
+
+## R
+
+**Race condition**: A bug where the result depends on the timing of threads touching shared data. [Chapter 16](../basics/16_threads_and_processes/)
+
+**Recursion**: A function calling itself on a smaller problem until it reaches a base case. [Chapter 06](../basics/06_functions/)
+
+**Regular expression**: A pattern language for matching text, used through the `re` module. [Chapter 13](../basics/13_standard_library/)
+
+**REPL**: Read-eval-print loop: the interactive `>>>` prompt you get by running `python3` with no file. [Chapter 00](../basics/00_hello_world/)
