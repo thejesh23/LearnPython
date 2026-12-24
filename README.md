@@ -125,6 +125,14 @@ Each chapter folder has its own README with the reading order, the exercises, an
 | 21 | [Pythonic code](basics/21_pythonic_code/) | The Zen of Python, idiomatic loops, EAFP vs LBYL, common mistakes, style and PEP 8 |
 | 22 | [Packaging and projects](basics/22_packaging_and_projects/) | Virtual environments, installing packages, `pyproject.toml`, project layout and tests |
 
+### Part 4: Beyond the basics
+
+| # | Chapter | You'll learn |
+|---|---------|--------------|
+| 23 | [What's new in Python](basics/23_whats_new_in_python/) | Python 3.13 and 3.14: better error messages, the new REPL, t-strings, lazy annotations, free-threading, name clashes |
+| 24 | [GUI and graphics](basics/24_gui_and_graphics/) | `turtle` and `tkinter`: drawing, windows, widgets, events, canvas, keeping logic apart from the UI |
+| 25 | [Text formats and the web](basics/25_text_formats_and_the_web/) | `html.parser`, scraping, `xml.etree`, email messages and `smtplib`, `ast`, `importlib.resources` |
+
 ## Exercises
 
 [`exercises/`](exercises/) has one file per chapter, 121 tasks in all. Each task is a stub with a docstring and a test underneath:
