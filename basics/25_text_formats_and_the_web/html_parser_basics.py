@@ -98,12 +98,27 @@ def entities_demo() -> None:
     print(f"unescape: {html.unescape('a &lt; b &amp;&amp; c &gt; d')}")
 
 
+def malformed_demo() -> None:
+    # Unclosed tags, a stray </div> and an unquoted attribute: no exception.
+    broken = "<h1>Title<p>para <a href=/x>one<a href='/y'>two</div>"
+    links = LinkCollector()
+    links.feed(broken)
+    links.close()  # flush anything still buffered
+    print(f"links from broken HTML: {links.links}")
+    outline = OutlineParser()
+    outline.feed(broken)
+    print(f"headings from broken HTML: {outline.headings}")
+    print("HTMLParser is forgiving, not validating: check what you extract.")
+
+
 def main() -> None:
     links_demo()
     print()
     outline_demo()
     print()
     entities_demo()
+    print()
+    malformed_demo()
 
 
 if __name__ == "__main__":
