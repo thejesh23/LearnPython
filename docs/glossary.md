@@ -96,3 +96,9 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Generic**: A class or function parametrised by a type, such as `list[int]` or `def first[T](xs: list[T]) -> T`. [Chapter 15](../basics/15_typing/)
 
 **GIL**: The global interpreter lock: in standard CPython only one thread runs Python bytecode at a time. Free-threaded builds remove it. [Chapter 16](../basics/16_threads_and_processes/)
+
+## H
+
+**Hashable**: An object with a hash that never changes during its life, so it can be a dict key or set member; tuples yes, lists no. [Chapter 09](../basics/09_classes/)
+
+**Higher-order function**: A function that takes or returns other functions, such as `map`, `sorted(key=...)` or a decorator. [Chapter 06](../basics/06_functions/)
