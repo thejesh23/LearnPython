@@ -86,8 +86,38 @@ def check_turn_angle() -> None:
     report("1. turn_angle", test_turn_angle, turn_angle)
 
 
+# --- Exercise 2 -------------------------------------------------------------
+
+def square_path(x: int, y: int, size: int) -> list[tuple[int, int]]:
+    """The corners a turtle visits drawing a square, in order.
+
+    The turtle starts at (x, y) facing east (x grows) and repeats
+    "forward(size), left(90)" four times; left turns go anticlockwise, so it
+    heads north (y grows) next. Return all 5 points, start and end included.
+
+    >>> square_path(0, 0, 10)
+    [(0, 0), (10, 0), (10, 10), (0, 10), (0, 0)]
+    """
+    raise NotImplementedError
+
+
+def test_square_path(impl: Callable[[int, int, int], list[tuple[int, int]]]) -> None:
+    got = impl(0, 0, 10)
+    expected = [(0, 0), (10, 0), (10, 10), (0, 10), (0, 0)]
+    assert got == expected, f"square_path(0, 0, 10) gave {got}"
+    got = impl(5, -2, 3)
+    expected = [(5, -2), (8, -2), (8, 1), (5, 1), (5, -2)]
+    assert got == expected, f"square_path(5, -2, 3) gave {got}"
+    assert impl(1, 1, 0) == [(1, 1)] * 5, "size 0 stays on the spot"
+
+
+def check_square_path() -> None:
+    report("2. square_path", test_square_path, square_path)
+
+
 def main() -> None:
     check_turn_angle()
+    check_square_path()
 
 
 if __name__ == "__main__":
