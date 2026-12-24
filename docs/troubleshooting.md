@@ -121,3 +121,18 @@ print(random.__file__)
 ```
 
 See [chapter 12](../basics/12_modules_io/).
+
+## `tkinter` is missing
+
+`ModuleNotFoundError: No module named '_tkinter'` (or `tkinter`) means your
+Python was built without Tk, which
+[chapter 24](../basics/24_gui_and_graphics/) uses for windows and turtle
+graphics. Those lessons only open a window when you pass `--gui` / `--draw`,
+so their default run still works.
+
+- **python.org installers** (Windows, macOS) include Tk. Prefer them.
+- **Homebrew:** `brew install python-tk@3.13` (match your version).
+- **Debian / Ubuntu:** `sudo apt install python3-tk`.
+- **Fedora:** `sudo dnf install python3-tkinter`.
+
+Check with `python3 -m tkinter`, which opens a tiny test window.
