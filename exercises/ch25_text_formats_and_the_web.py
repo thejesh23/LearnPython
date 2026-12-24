@@ -19,6 +19,7 @@ The lessons for this chapter are in basics/25_text_formats_and_the_web/.
 
 
 from collections.abc import Callable
+from email.message import EmailMessage
 from typing import Any
 
 
@@ -109,9 +110,37 @@ def check_count_tags() -> None:
     report("2. count_tags", test_count_tags, count_tags)
 
 
+# --- Exercise 3 -------------------------------------------------------------
+
+def make_email(sender: str, to: list[str], subject: str, body: str) -> EmailMessage:
+    """Build an EmailMessage with From, To (comma-separated), Subject and body.
+
+    Use email.message.EmailMessage, header assignment and set_content().
+
+    >>> make_email("a@x.org", ["b@y.org"], "Hi", "Hello")["To"]
+    'b@y.org'
+    """
+    raise NotImplementedError
+
+
+def test_make_email(impl: Callable[[str, list[str], str, str], Any]) -> None:
+    message = impl("a@x.org", ["b@y.org", "c@z.org"], "Hi there", "Hello!\n")
+    assert isinstance(message, EmailMessage), "return an EmailMessage"
+    assert message["From"] == "a@x.org", f"From is {message['From']!r}"
+    assert message["To"] == "b@y.org, c@z.org", f"To is {message['To']!r}"
+    assert message["Subject"] == "Hi there", f"Subject is {message['Subject']!r}"
+    assert message.get_content_type() == "text/plain", "body should be plain text"
+    assert message.get_content() == "Hello!\n", f"body is {message.get_content()!r}"
+
+
+def check_make_email() -> None:
+    report("3. make_email", test_make_email, make_email)
+
+
 def main() -> None:
     check_extract_links()
     check_count_tags()
+    check_make_email()
 
 
 if __name__ == "__main__":
