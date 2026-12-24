@@ -190,3 +190,11 @@ Chapter: [`basics/22_packaging_and_projects/`](../basics/22_packaging_and_projec
 1. [`virtual_environments.py`](../basics/22_packaging_and_projects/virtual_environments.py): Create a virtual environment by hand following the file, and print `sys.prefix` inside it.
 2. [`pyproject_and_packages.py`](../basics/22_packaging_and_projects/pyproject_and_packages.py): Add a console script entry to the example `pyproject.toml` text.
 3. [`project_layout_and_tests.py`](../basics/22_packaging_and_projects/project_layout_and_tests.py): Add one more module and test to the generated example project.
+
+## 23 What's new in Python
+
+Chapter: [`basics/23_whats_new_in_python/`](../basics/23_whats_new_in_python/)
+
+1. [`better_error_messages.py`](../basics/23_whats_new_in_python/better_error_messages.py): Trigger a `NameError` from a typo and read the "Did you mean" suggestion.
+2. [`template_strings.py`](../basics/23_whats_new_in_python/template_strings.py): Write your own t-string processor that upper-cases every interpolated value (3.14 only).
+3. [`naming_clashes.py`](../basics/23_whats_new_in_python/naming_clashes.py): Save a scratch file named after a stdlib module and see the warning, then delete it.
