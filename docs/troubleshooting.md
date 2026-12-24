@@ -183,3 +183,21 @@ You can also turn on UTF-8 mode for everything with `python -X utf8 file.py`
 or by setting the environment variable `PYTHONUTF8=1`. Garbled characters
 printed in the console usually go away in Windows Terminal, or after
 `chcp 65001`. See [chapter 04](../basics/04_strings/) on Unicode and bytes.
+
+## `KeyboardInterrupt` when I press Ctrl+C
+
+That is expected: Ctrl+C raises `KeyboardInterrupt` to stop a running
+program, and Python prints a traceback ending in it. To exit cleanly, catch it
+at the top of your program:
+
+```python
+try:
+    main()
+except KeyboardInterrupt:
+    print("\nbye")
+```
+
+A program stuck waiting for `input()` can also be ended with Ctrl+D
+(macOS / Linux) or Ctrl+Z then Enter (Windows). Exiting the REPL works the
+same way, or type `exit()`. See
+[chapter 17](../basics/17_os_and_command_line/) on exit codes and signals.
