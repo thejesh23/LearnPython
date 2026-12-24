@@ -158,3 +158,11 @@ Chapter: [`basics/18_data_and_storage/`](../basics/18_data_and_storage/)
 1. [`sqlite3_queries.py`](../basics/18_data_and_storage/sqlite3_queries.py): Add a query that groups rows and counts them with `GROUP BY`.
 2. [`binary_data_and_struct.py`](../basics/18_data_and_storage/binary_data_and_struct.py): Pack a record with a new field and unpack it again.
 3. [`hashing_and_secrets.py`](../basics/18_data_and_storage/hashing_and_secrets.py): Generate a URL-safe token and check that two tokens are never equal over 1,000 tries.
+
+## 19 Networking
+
+Chapter: [`basics/19_networking/`](../basics/19_networking/)
+
+1. [`urls_and_query_strings.py`](../basics/19_networking/urls_and_query_strings.py): Build a URL with three query parameters, one containing spaces, using `urlencode`.
+2. [`sockets_echo_server.py`](../basics/19_networking/sockets_echo_server.py): Make the server reply in upper case and adjust the client's expected output.
+3. [`http_server_and_client.py`](../basics/19_networking/http_server_and_client.py): Add a new path to the handler that returns JSON, and fetch it from the client.
