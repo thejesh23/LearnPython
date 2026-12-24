@@ -1,6 +1,6 @@
 # LearnPython
 
-> Everything you need to learn Python in one place: a 23-chapter course from `Hello, world!` to packaging, 121 exercises with solutions, 12 complete projects, and a library of 280+ runnable algorithm and deep-dive samples.
+> Everything you need to learn Python in one place: a 26-chapter course from `Hello, world!` to packaging, GUIs and the web, 136 exercises with solutions, a quiz for every chapter, 17 complete projects, and a library of 280+ runnable algorithm and deep-dive samples.
 
 [![Python](https://img.shields.io/badge/Python-%5E3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
