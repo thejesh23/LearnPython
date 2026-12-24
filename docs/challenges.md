@@ -150,3 +150,11 @@ Chapter: [`basics/17_os_and_command_line/`](../basics/17_os_and_command_line/)
 1. [`command_line_arguments.py`](../basics/17_os_and_command_line/command_line_arguments.py): Add a `--verbose` flag and print extra output only when it is passed.
 2. [`environment_and_platform.py`](../basics/17_os_and_command_line/environment_and_platform.py): Read a custom environment variable with a default, and run it once with the variable set.
 3. [`exit_codes_and_cleanup.py`](../basics/17_os_and_command_line/exit_codes_and_cleanup.py): Make the script exit with code 2 on bad input and check `$?` (or `%ERRORLEVEL%`).
+
+## 18 Data and storage
+
+Chapter: [`basics/18_data_and_storage/`](../basics/18_data_and_storage/)
+
+1. [`sqlite3_queries.py`](../basics/18_data_and_storage/sqlite3_queries.py): Add a query that groups rows and counts them with `GROUP BY`.
+2. [`binary_data_and_struct.py`](../basics/18_data_and_storage/binary_data_and_struct.py): Pack a record with a new field and unpack it again.
+3. [`hashing_and_secrets.py`](../basics/18_data_and_storage/hashing_and_secrets.py): Generate a URL-safe token and check that two tokens are never equal over 1,000 tries.
