@@ -210,3 +210,9 @@ that teaches it. See also the [cheat sheet](cheatsheet.md).
 **Tuple**: An ordered, immutable sequence: `(1, 2)`. Often used for fixed records and multiple return values. [Chapter 07](../basics/07_collections/)
 
 **Type hint**: An annotation such as `def f(x: int) -> str` that documents types for readers and checkers; not enforced at run time. [Chapter 15](../basics/15_typing/)
+
+## U
+
+**Unicode**: The standard that gives every character a number (code point); Python strings are sequences of them. [Chapter 04](../basics/04_strings/)
+
+**Unpacking**: Assigning the items of an iterable to several names at once: `x, y = point`, `first, *rest = items`. [Chapter 01](../basics/01_variables/)
